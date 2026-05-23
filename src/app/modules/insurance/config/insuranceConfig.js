@@ -3,7 +3,8 @@ const insuranceConfig = {
   ownership:
     "Insurance contributors should keep provider ranking, card presentation, and details-panel logic inside this module.",
   workspace: {
-    threadContainerClass: "pt-6 sm:pt-8 lg:pt-12 pb-[110px] lg:pb-[132px]",
+    threadContainerClass: "category-page-top-spacing pb-[110px] lg:pb-[132px]",
+    searchFeedMaxWidth: "1040px",
   },
   conversation: {
     wrapperClass: "gap-6",
@@ -16,17 +17,19 @@ const insuranceConfig = {
     headerGapClass: "gap-3",
     introMarginTopClass: "mt-2",
     sectionsGapClass: "space-y-8",
+    showAssistantLabel: false,
     sectionDividerClass:
       "my-8 h-px w-full max-w-[1020px] bg-[linear-gradient(90deg,rgba(203,213,225,0),rgba(203,213,225,0.95),rgba(203,213,225,0))]",
   },
   row: {},
   rightPanel: {
-    desktopWidth: 390,
-    desktopInnerWidthClass: "w-[390px]",
+    minDesktopWidth: 280,
+    desktopWidth: 360,
+    maxDesktopWidth: 520,
     mobilePanelClass:
-      "fixed inset-x-2 bottom-2 top-14 z-50 overflow-hidden rounded-[28px] border border-[#DCE5F2] bg-white shadow-[0_24px_70px_rgba(15,23,42,0.18)] backdrop-blur-xl lg:hidden",
+      "fixed inset-x-0 bottom-0 top-auto z-50 max-h-[84vh] overflow-hidden rounded-t-[32px] border-t border-[#DCE5F2] bg-white shadow-[0_-24px_60px_rgba(15,23,42,0.16)] backdrop-blur-xl lg:hidden",
     desktopPanelClass:
-      "hidden h-screen shrink-0 overflow-hidden bg-transparent lg:flex",
+      "hidden sticky top-3 h-[calc(100vh-24px)] self-start shrink-0 overflow-hidden rounded-l-[32px] border border-[#E6ECF5] bg-white shadow-[0_18px_44px_rgba(15,23,42,0.08)] transition-all duration-300 ease-in-out lg:flex",
   },
 };
 
