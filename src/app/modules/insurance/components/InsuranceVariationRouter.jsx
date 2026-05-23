@@ -1,17 +1,16 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Sparkles } from "lucide-react";
 
 import { useSearchUI } from "@/app/core/state/SearchUIContext";
-import {
-  getInsuranceComparisonUrl,
-} from "../routing/variation.js";
-import InsuranceComparisonPage from "./InsuranceComparisonPage";
 
+import InsuranceComparisonPage from "./InsuranceComparisonPage";
+import InsuranceAnsiHeader from "./InsuranceAnsiHeader";
 import InsurancePreferenceSection from "./InsurancePreferenceSection";
 import InsuranceProviderCard from "./InsuranceProviderCard";
+import InsuranceSponsoredPicksView from "./InsuranceSponsoredPicksView";
 
 function reorderProvidersForPreferences(providers, selectedTags) {
   if (!selectedTags.length) {
@@ -86,25 +85,24 @@ function reorderProvidersForPreferences(providers, selectedTags) {
 function SectionHeading({ title, description, helperLabel }) {
   return (
     <div className="space-y-2">
-      <div className="flex min-w-0 flex-wrap items-center gap-2">
-        <h3 className="text-[22px] font-medium leading-[33px] text-[#09090B]">
-          {title}
-        </h3>
-        {helperLabel ? (
-          <div className="flex items-center gap-1 text-[14px] font-semibold text-[#2563EB]">
-            <Sparkles size={16} />
-            <span>{helperLabel}</span>
-          </div>
-        ) : null}
-      </div>
-      {description ? (
-        <p className="text-[14px] leading-[21px] text-[#6A7282]">{description}</p>
+      <InsuranceAnsiHeader
+        title={title}
+        subtitle={description}
+        iconSize={30}
+        titleClassName="text-[22px] font-bold leading-[33px] text-[#09090B]"
+        subtitleClassName="text-[14px] leading-[21px] text-[#6A7282]"
+      />
+      {helperLabel ? (
+        <div className="flex items-center gap-1 text-[14px] font-semibold text-[#2563EB]">
+          <Sparkles size={16} />
+          <span>{helperLabel}</span>
+        </div>
       ) : null}
     </div>
   );
 }
 
-function ProviderGrid({ providers, selectedProviderId, onSelect }) {
+function ProviderGrid({ providers, selectedProviderId, onSelect, query }) {
   return (
     <div className="mt-5 grid min-w-0 grid-cols-1 gap-[14px] md:grid-cols-2 xl:grid-cols-4">
       {providers.map((provider, index) => (
@@ -114,24 +112,35 @@ function ProviderGrid({ providers, selectedProviderId, onSelect }) {
           index={index}
           isSelected={selectedProviderId === provider.id}
           onSelect={onSelect}
+          query={query}
         />
       ))}
     </div>
   );
 }
 
-
 export default function InsuranceVariationRouter({
   content,
   query,
+  onSearch,
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { selectedProduct, openRightPanel } = useSearchUI();
   const [preferenceSelections, setPreferenceSelections] = useState([]);
   const pageMode = searchParams.get("insurancePage") || "results";
-  const providerId = searchParams.get("provider");
   const variation = content.variation || "comparison";
+  const isSponsoredPicksResult = content.resultMode === "sponsored-picks";
+  const sponsoredProviderIds = useMemo(
+    () =>
+      new Set(
+        [
+          content.sponsoredTopPick?.id,
+          ...(content.sponsoredOtherProviders || []).map((provider) => provider.id),
+        ].filter(Boolean)
+      ),
+    [content.sponsoredOtherProviders, content.sponsoredTopPick]
+  );
 
   const providers = useMemo(() => {
     if (variation !== "preference") {
@@ -144,10 +153,21 @@ export default function InsuranceVariationRouter({
     );
   }, [content.providers, content.topRatedProducts, preferenceSelections, variation]);
 
-  const activeProvider =
-    (content.providers || []).find((provider) => provider.id === providerId) ||
-    selectedProduct ||
-    null;
+  useEffect(() => {
+    if (!isSponsoredPicksResult || !content.sponsoredTopPick) {
+      return;
+    }
+
+    if (!selectedProduct || !sponsoredProviderIds.has(selectedProduct.id)) {
+      openRightPanel(content.sponsoredTopPick, { expanded: true });
+    }
+  }, [
+    content.sponsoredTopPick,
+    isSponsoredPicksResult,
+    openRightPanel,
+    selectedProduct,
+    sponsoredProviderIds,
+  ]);
 
   if (pageMode === "comparison") {
     return (
@@ -155,6 +175,18 @@ export default function InsuranceVariationRouter({
         comparisonRows={content.comparisonRows || []}
         query={query}
         onBack={() => router.push(`/?q=${encodeURIComponent(query)}`)}
+      />
+    );
+  }
+
+  if (isSponsoredPicksResult) {
+    return (
+      <InsuranceSponsoredPicksView
+        content={content}
+        query={query}
+        onSearch={onSearch}
+        selectedProviderId={selectedProduct?.id || null}
+        onSelectProvider={(provider) => openRightPanel(provider, { expanded: true })}
       />
     );
   }
@@ -170,12 +202,13 @@ export default function InsuranceVariationRouter({
       {variation === "preference" ? (
         <div className="mt-6">
           <InsurancePreferenceSection
-            title="Which best describes you?"
+            title="Which best describes your situation"
             subtitle="Choose the profile that best matches your insurance shopping needs."
-            chips={content.situationChips || []}
+            chips={content.situationOptions || []}
             selectionMode="single"
             selected={preferenceSelections}
             onChange={setPreferenceSelections}
+            onOptionClick={(option) => onSearch?.(option.prompt || option.label)}
           />
         </div>
       ) : null}
@@ -184,6 +217,7 @@ export default function InsuranceVariationRouter({
         providers={providers}
         selectedProviderId={selectedProduct?.id || null}
         onSelect={openRightPanel}
+        query={query}
       />
 
       {variation === "preference" ? (
@@ -191,10 +225,11 @@ export default function InsuranceVariationRouter({
           <InsurancePreferenceSection
             title="What matters most to you?"
             subtitle="These choices can influence which provider feels like the best fit."
-            chips={content.priorityChips || []}
-            selectionMode="multiple"
+            chips={content.priorityOptions || []}
+            selectionMode="single"
             selected={preferenceSelections}
             onChange={setPreferenceSelections}
+            onOptionClick={(option) => onSearch?.(option.prompt || option.label)}
           />
         </div>
       ) : null}

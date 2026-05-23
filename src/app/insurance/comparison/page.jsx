@@ -7,6 +7,7 @@ import { useSearchUI } from "@/app/core/state/SearchUIContext";
 import InsuranceComparisonPage from "@/app/modules/insurance/components/InsuranceComparisonPage";
 import insuranceData from "@/app/modules/insurance/data/insuranceData";
 import InsuranceLayout from "@/app/modules/insurance/layouts/InsuranceLayout";
+import { getInsuranceDetailUrl } from "@/app/modules/insurance/routing/variation.js";
 import { resolveQuery } from "@/lib/query/resolver";
 
 function InsuranceComparisonRouteContent() {
@@ -27,11 +28,14 @@ function InsuranceComparisonRouteContent() {
   }, [resetRightPanel, setActiveCategory]);
 
   return (
-    <InsuranceLayout>
+    <InsuranceLayout title={query}>
       <InsuranceComparisonPage
         comparisonRows={content.comparisonRows || []}
         query={query}
         onBack={() => router.push(`/?q=${encodeURIComponent(query)}`)}
+        onSelectProvider={(providerId) =>
+          router.push(getInsuranceDetailUrl(query, providerId))
+        }
       />
     </InsuranceLayout>
   );

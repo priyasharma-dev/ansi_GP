@@ -1,61 +1,12 @@
 "use client";
 
-import { ArrowRight, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
-
-import { getInsuranceComparisonUrl } from "../routing/variation.js";
+import { useMemo, useState } from "react";
 
 import InsurancePreferenceSection from "./InsurancePreferenceSection";
+import InsuranceQuickComparisonSection from "./InsuranceQuickComparisonSection";
 import WhyAnsiPickedSection from "./WhyAnsiPickedSection";
-
-function QuickComparisonTable({ rows, query }) {
-  const router = useRouter();
-
-  return (
-    <section className="mt-10">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h3 className="text-[22px] font-medium text-[#111827]">Quick Comparison</h3>
-          <p className="mt-1 text-[14px] text-[#6A7282]">A side-by-side look at our top picks.</p>
-        </div>
-        <button
-          type="button"
-          onClick={() => router.push(getInsuranceComparisonUrl(query))}
-          aria-label="Open full comparison page"
-          className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D1D5DC] bg-white text-[#0B57D0] transition hover:border-[#B8C8E8] hover:bg-[#F8FBFF]"
-        >
-          <ExternalLink size={16} />
-        </button>
-      </div>
-      <div className="mt-5 overflow-hidden rounded-[20px] border border-[#E5E7EB] bg-white">
-        <div className="grid grid-cols-[1.2fr_1fr_1fr_2fr] gap-4 border-b border-[#EEF2F6] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.12em] text-[#98A2B3]">
-          <p>Provider</p>
-          <p>Best For</p>
-          <p>Est. Monthly Rate</p>
-          <p>Highlights</p>
-        </div>
-        {rows.map((row, index) => (
-          <div
-            key={row.provider}
-            className={`grid grid-cols-[1.2fr_1fr_1fr_2fr] gap-4 px-5 py-4 text-[13px] ${
-              index < rows.length - 1 ? "border-b border-[#F2F4F7]" : ""
-            }`}
-          >
-            <p className={`font-bold ${row.logoStyle === "statefarm" ? "text-[#DC2626]" : row.logoStyle === "progressive" ? "text-[#1D4ED8]" : "text-[#1E40AF]"}`}>
-              {row.provider}
-            </p>
-            <p className="text-[#344054]">{row.bestFor}</p>
-            <p className="font-semibold text-[#101828]">
-              {row.rate}
-              <span className="ml-1 text-[11px] font-normal text-[#6A7282]">/mo</span>
-            </p>
-            <p className="text-[#667085]">{row.highlights}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 
 function RelatedInsuranceGrid({ items }) {
   const toneMap = {
@@ -88,21 +39,81 @@ function RelatedInsuranceGrid({ items }) {
   );
 }
 
-export default function InsuranceSupplementalContent({ content, query = "" }) {
+function getActiveOptionLabels(options = [], query = "") {
+  const normalized = String(query || "").toLowerCase();
+  const matched = options.find((option) => {
+    const prompt = String(option.prompt || option.label || "").toLowerCase();
+    const label = String(option.label || "").toLowerCase();
+
+    return normalized === prompt || normalized === label;
+  });
+
+  return matched ? [matched.label] : [];
+}
+
+export default function InsuranceSupplementalContent({
+  content,
+  query = "",
+  onSearch,
+}) {
   const variation = content.variation || "comparison";
+  const router = useRouter();
+  const [activeSituationPrompt, setActiveSituationPrompt] = useState(null);
+  const [activePriorityPrompt, setActivePriorityPrompt] = useState(null);
+  const activeSituationLabels = useMemo(
+    () =>
+      activeSituationPrompt
+        ? [activeSituationPrompt]
+        : getActiveOptionLabels(content.situationOptions || [], query),
+    [activeSituationPrompt, content.situationOptions, query]
+  );
+  const activePriorityLabels = useMemo(
+    () =>
+      activePriorityPrompt
+        ? [activePriorityPrompt]
+        : getActiveOptionLabels(content.priorityOptions || [], query),
+    [activePriorityPrompt, content.priorityOptions, query]
+  );
+
+  const handlePromptOptionClick = (option, section) => {
+    if (section === "situation") {
+      setActiveSituationPrompt(option.label);
+    } else {
+      setActivePriorityPrompt(option.label);
+    }
+
+    const promptText = option.prompt || option.label;
+
+    if (onSearch) {
+      onSearch(promptText);
+      return;
+    }
+
+    router.push(`/?q=${encodeURIComponent(promptText)}`);
+  };
+
+  if (content?.resultMode === "sponsored-picks") {
+    return null;
+  }
 
   return (
     <div className="mt-10 max-w-[900px]">
       {variation !== "preference" ? (
         <InsurancePreferenceSection
-          title="Which best describes your situation?"
+          title="Which best describes your situation"
           subtitle="This helps ANSI personalize the best recommendations for you."
-          chips={content.situationChips || []}
+          chips={content.situationOptions || []}
           selectionMode="single"
+          selected={activeSituationLabels}
+          onOptionClick={(option) => handlePromptOptionClick(option, "situation")}
         />
       ) : null}
 
-      <QuickComparisonTable rows={content.comparisonRows || []} query={query} />
+      <InsuranceQuickComparisonSection
+        rows={content.comparisonRows || []}
+        query={query}
+        category="insurance"
+      />
 
       <WhyAnsiPickedSection reasons={content.ansiReasons || []} />
 
@@ -110,8 +121,10 @@ export default function InsuranceSupplementalContent({ content, query = "" }) {
         <InsurancePreferenceSection
           title="What Matters The Most To You"
           subtitle="This helps ANSI personalize the best recommendations for you."
-          chips={content.priorityChips || []}
-          selectionMode="multiple"
+          chips={content.priorityOptions || []}
+          selectionMode="single"
+          selected={activePriorityLabels}
+          onOptionClick={(option) => handlePromptOptionClick(option, "priority")}
         />
       </div>
 
