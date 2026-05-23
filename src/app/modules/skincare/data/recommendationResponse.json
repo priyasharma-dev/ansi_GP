@@ -1,0 +1,2541 @@
+[
+    {
+        "catalog_title": "Because Of Your Recent Skincare History",
+        "catalog_type": "history_match",
+        "theme": "minimal",
+        "layout": "comparison",
+        "total_products": 4,
+        "products": [
+            {
+                "product_id": "SK1023",
+                "title": "Oil Control Niacinamide Serum",
+                "brand": "The Ordinary",
+                "category": "skincare",
+                "subcategory": "Serum",
+                "product_type": "serum",
+                "score": 323.54,
+                "price": 650.0,
+                "price_tier": "mid",
+                "discount_percentage": 0.0,
+                "rating": 4.6,
+                "review_count": 5062,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "oil-control",
+                    "pores",
+                    "acne",
+                    "lightweight",
+                    "niacinamide",
+                    "zinc",
+                    "panthenol",
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "ingredients": [
+                    "niacinamide",
+                    "zinc",
+                    "panthenol"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "night",
+                "routine_step": "treat",
+                "texture": "water serum",
+                "finish": "matte",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 323.54,
+                    "recommendation": 0.809,
+                    "personalization": 0.729,
+                    "history_affinity": 0.902,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.815,
+                    "ingredient_affinity": 0.411
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "minimal",
+                    "rank_position": 7
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": false,
+                    "purchased": false,
+                    "added_to_cart": false,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 181,
+                    "hover_time_seconds": 26,
+                    "scroll_depth": 67,
+                    "dwell_time_seconds": 239,
+                    "feedback_rating": null,
+                    "conversion": false,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "salicylic acid for acne",
+                        "oily skin cleanser",
+                        "skincare for acne"
+                    ],
+                    "previous_hovered_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask",
+                        "retinol renewal night serum",
+                        "oil control niacinamide serum"
+                    ],
+                    "previous_clicked_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask"
+                    ],
+                    "previous_clicked_tags": [
+                        "aloe",
+                        "barrier",
+                        "calming",
+                        "cleanse",
+                        "cucumber",
+                        "gentle",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "kaolin",
+                        "mask",
+                        "oat",
+                        "oil-control",
+                        "panthenol",
+                        "pores",
+                        "sensitive",
+                        "summer",
+                        "travel",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "offer discount"
+            },
+            {
+                "product_id": "SK1023",
+                "title": "Green Tea Balancing Toner",
+                "brand": "Isntree",
+                "category": "skincare",
+                "subcategory": "Toner",
+                "product_type": "toner",
+                "score": 311.833,
+                "price": 950.0,
+                "price_tier": "mid",
+                "discount_percentage": 27.0,
+                "rating": 4.7,
+                "review_count": 7450,
+                "inventory_status": "Low Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "hydration",
+                    "oil-control",
+                    "calming",
+                    "pores",
+                    "green-tea",
+                    "betaine",
+                    "allantoin",
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "ingredients": [
+                    "green-tea",
+                    "betaine",
+                    "allantoin"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal",
+                    "sensitive"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "tone",
+                "texture": "watery toner",
+                "finish": "fresh",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 311.833,
+                    "recommendation": 0.645,
+                    "personalization": 0.499,
+                    "history_affinity": 0.691,
+                    "query_match": 0.29,
+                    "concern_affinity": 0.378,
+                    "ingredient_affinity": 0.188
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "fresh",
+                    "rank_position": 8
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": false,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 148,
+                    "hover_time_seconds": 63,
+                    "scroll_depth": 92,
+                    "dwell_time_seconds": 50,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "rice extract for uneven tone",
+                        "combination skin toner",
+                        "skincare for dullness"
+                    ],
+                    "previous_hovered_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash"
+                    ],
+                    "previous_clicked_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash",
+                        "peptide firming moisturizer"
+                    ],
+                    "previous_clicked_tags": [
+                        "amino-acids",
+                        "anti-aging",
+                        "barrier",
+                        "brightening",
+                        "calming",
+                        "centella",
+                        "cleanse",
+                        "daily",
+                        "firming",
+                        "glow",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "lightweight",
+                        "madecassoside",
+                        "peptide",
+                        "redness",
+                        "rice-extract",
+                        "sensitive",
+                        "squalane"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            },
+            {
+                "product_id": "SK1095",
+                "title": "Hyaluronic Acid Water Gel",
+                "brand": "Neutrogena",
+                "category": "skincare",
+                "subcategory": "Gel",
+                "product_type": "moisturizer",
+                "score": 301.68,
+                "price": 720.0,
+                "price_tier": "mid",
+                "discount_percentage": 28.0,
+                "rating": 4.4,
+                "review_count": 3662,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1095",
+                "tags": [
+                    "hydration",
+                    "lightweight",
+                    "summer",
+                    "plump",
+                    "hyaluronic-acid",
+                    "glycerin",
+                    "olive-extract",
+                    "dryness",
+                    "dehydration",
+                    "dullness"
+                ],
+                "ingredients": [
+                    "hyaluronic-acid",
+                    "glycerin",
+                    "olive-extract"
+                ],
+                "target_concerns": [
+                    "dryness",
+                    "dehydration",
+                    "dullness"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal",
+                    "dry"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "moisturize",
+                "texture": "water gel",
+                "finish": "fresh",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": true,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 301.68,
+                    "recommendation": 0.748,
+                    "personalization": 0.628,
+                    "history_affinity": 0.805,
+                    "query_match": 0.29,
+                    "concern_affinity": 0.534,
+                    "ingredient_affinity": 0.442
+                },
+                "ui_context": {
+                    "layout": "list",
+                    "theme": "premium",
+                    "rank_position": 9
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 134,
+                    "hover_time_seconds": 55,
+                    "scroll_depth": 98,
+                    "dwell_time_seconds": 264,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "hyaluronic acid for dryness",
+                        "dry skin mask",
+                        "skincare for dullness"
+                    ],
+                    "previous_hovered_titles": [
+                        "squalane nourishing face oil",
+                        "aloe recovery mist",
+                        "centella calming gel",
+                        "peptide firming moisturizer"
+                    ],
+                    "previous_clicked_titles": [
+                        "squalane nourishing face oil"
+                    ],
+                    "previous_clicked_tags": [
+                        "dryness",
+                        "glow",
+                        "nourishing",
+                        "rosehip",
+                        "squalane",
+                        "vitamin-e",
+                        "winter"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            },
+            {
+                "product_id": "SK1020",
+                "title": "Matte Mineral Sunscreen SPF50",
+                "brand": "Re'equil",
+                "category": "skincare",
+                "subcategory": "Sunscreen",
+                "product_type": "sunscreen",
+                "score": 314.933,
+                "price": 780.0,
+                "price_tier": "mid",
+                "discount_percentage": 9.0,
+                "rating": 4.8,
+                "review_count": 6921,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1020",
+                "tags": [
+                    "spf",
+                    "matte",
+                    "oil-control",
+                    "outdoor",
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica",
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "ingredients": [
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "sensitive"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "silicone gel",
+                "finish": "matte",
+                "spf_rating": 50,
+                "pa_rating": "PA+++",
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": true,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 314.933,
+                    "recommendation": 0.514,
+                    "personalization": 0.41,
+                    "history_affinity": 0.476,
+                    "query_match": 0.2,
+                    "concern_affinity": 0.386,
+                    "ingredient_affinity": 0.164
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "premium",
+                    "rank_position": 13
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 255,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 97,
+                    "dwell_time_seconds": 259,
+                    "feedback_rating": 3.0,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "retinol for texture",
+                        "normal skin moisturizer",
+                        "skincare for fine lines"
+                    ],
+                    "previous_hovered_titles": [
+                        "daily invisible sunscreen spf50",
+                        "squalane nourishing face oil",
+                        "azelaic acid spot corrector",
+                        "pore smoothing clay mask",
+                        "mandelic acid beginner exfoliant"
+                    ],
+                    "previous_clicked_titles": [
+                        "daily invisible sunscreen spf50"
+                    ],
+                    "previous_clicked_tags": [
+                        "no-white-cast",
+                        "probiotics",
+                        "rice-extract",
+                        "spf",
+                        "summer",
+                        "sun-protection",
+                        "uv-filters"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            }
+        ],
+        "score": 372.997
+    },
+    {
+        "catalog_title": "Best Match For This Query",
+        "catalog_type": "query_match",
+        "theme": "minimal",
+        "layout": "comparison",
+        "total_products": 4,
+        "products": [
+            {
+                "product_id": "SK1023",
+                "title": "Oil Control Niacinamide Serum",
+                "brand": "The Ordinary",
+                "category": "skincare",
+                "subcategory": "Serum",
+                "product_type": "serum",
+                "score": 323.54,
+                "price": 650.0,
+                "price_tier": "mid",
+                "discount_percentage": 0.0,
+                "rating": 4.6,
+                "review_count": 5062,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "oil-control",
+                    "pores",
+                    "acne",
+                    "lightweight",
+                    "niacinamide",
+                    "zinc",
+                    "panthenol",
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "ingredients": [
+                    "niacinamide",
+                    "zinc",
+                    "panthenol"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "night",
+                "routine_step": "treat",
+                "texture": "water serum",
+                "finish": "matte",
+                "spf_rating": 0,
+                "pa_rating":null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 323.54,
+                    "recommendation": 0.809,
+                    "personalization": 0.729,
+                    "history_affinity": 0.902,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.815,
+                    "ingredient_affinity": 0.411
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "minimal",
+                    "rank_position": 7
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": false,
+                    "purchased": false,
+                    "added_to_cart": false,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 181,
+                    "hover_time_seconds": 26,
+                    "scroll_depth": 67,
+                    "dwell_time_seconds": 239,
+                    "feedback_rating": null,
+                    "conversion": false,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "salicylic acid for acne",
+                        "oily skin cleanser",
+                        "skincare for acne"
+                    ],
+                    "previous_hovered_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask",
+                        "retinol renewal night serum",
+                        "oil control niacinamide serum"
+                    ],
+                    "previous_clicked_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask"
+                    ],
+                    "previous_clicked_tags": [
+                        "aloe",
+                        "barrier",
+                        "calming",
+                        "cleanse",
+                        "cucumber",
+                        "gentle",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "kaolin",
+                        "mask",
+                        "oat",
+                        "oil-control",
+                        "panthenol",
+                        "pores",
+                        "sensitive",
+                        "summer",
+                        "travel",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "offer discount"
+            },
+            {
+                "product_id": "SK1090",
+                "title": "Centella Calming Gel",
+                "brand": "Purito",
+                "category": "skincare",
+                "subcategory": "Gel",
+                "product_type": "moisturizer",
+                "score": 297.089,
+                "price": 780.0,
+                "price_tier": "mid",
+                "discount_percentage": 10.0,
+                "rating": 4.5,
+                "review_count": 2002,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1090",
+                "tags": [
+                    "calming",
+                    "redness",
+                    "sensitive",
+                    "lightweight",
+                    "centella",
+                    "madecassoside",
+                    "green-tea",
+                    "redness",
+                    "sensitivity",
+                    "irritation"
+                ],
+                "ingredients": [
+                    "centella",
+                    "madecassoside",
+                    "green-tea"
+                ],
+                "target_concerns": [
+                    "redness",
+                    "sensitivity",
+                    "irritation"
+                ],
+                "suitable_skin_types": [
+                    "sensitive",
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "moisturize",
+                "texture": "gel",
+                "finish": "non-sticky",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": true,
+                    "essential_oil_free": true,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 297.089,
+                    "recommendation": 0.813,
+                    "personalization": 0.715,
+                    "history_affinity": 0.899,
+                    "query_match": 0.47,
+                    "concern_affinity": 0.813,
+                    "ingredient_affinity": 0.457
+                },
+                "ui_context": {
+                    "layout": "routine_stack",
+                    "theme": "clinical",
+                    "rank_position": 4
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": true,
+                    "shared": false,
+                    "watch_time_seconds": 253,
+                    "hover_time_seconds": 69,
+                    "scroll_depth": 43,
+                    "dwell_time_seconds": 108,
+                    "feedback_rating": 4.0,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "centella for sensitivity",
+                        "sensitive skin sunscreen",
+                        "skincare for redness"
+                    ],
+                    "previous_hovered_titles": [
+                        "rice brightening face wash",
+                        "matte mineral sunscreen spf50",
+                        "centella calming gel"
+                    ],
+                    "previous_clicked_titles": [
+                        "rice brightening face wash",
+                        "matte mineral sunscreen spf50"
+                    ],
+                    "previous_clicked_tags": [
+                        "amino-acids",
+                        "brightening",
+                        "cleanse",
+                        "daily",
+                        "glow",
+                        "glycerin",
+                        "matte",
+                        "oil-control",
+                        "outdoor",
+                        "rice-extract",
+                        "silica",
+                        "spf",
+                        "titanium-dioxide",
+                        "zinc-oxide"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "show routine bundle"
+            },
+            {
+                "product_id": "SK1093",
+                "title": "Lip Barrier Balm SPF30",
+                "brand": "Sebamed",
+                "category": "skincare",
+                "subcategory": "Lip Care",
+                "product_type": "lip balm",
+                "score": 309.128,
+                "price": 350.0,
+                "price_tier": "budget",
+                "discount_percentage": 8.0,
+                "rating": 4.6,
+                "review_count": 8490,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1093",
+                "tags": [
+                    "lip-care",
+                    "spf",
+                    "barrier",
+                    "travel",
+                    "shea-butter",
+                    "vitamin-e",
+                    "uv-filters",
+                    "sun protection",
+                    "dryness",
+                    "chapped lips"
+                ],
+                "ingredients": [
+                    "shea-butter",
+                    "vitamin-e",
+                    "uv-filters"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "dryness",
+                    "chapped lips"
+                ],
+                "suitable_skin_types": [
+                    "all",
+                    "sensitive",
+                    "dry",
+                    "normal"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "balm",
+                "finish": "soft sheen",
+                "spf_rating": 30,
+                "pa_rating": "PA++",
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 309.128,
+                    "recommendation": 0.558,
+                    "personalization": 0.301,
+                    "history_affinity": 0.394,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.242,
+                    "ingredient_affinity": 0.155
+                },
+                "ui_context": {
+                    "layout": "carousel",
+                    "theme": "clean",
+                    "rank_position": 11
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 259,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 48,
+                    "dwell_time_seconds": 174,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "green tea for acne",
+                        "oily skin serum",
+                        "skincare for oiliness"
+                    ],
+                    "previous_hovered_titles": [
+                        "pore smoothing clay mask",
+                        "centella calming gel",
+                        "azelaic acid spot corrector"
+                    ],
+                    "previous_clicked_titles": [
+                        "pore smoothing clay mask",
+                        "centella calming gel"
+                    ],
+                    "previous_clicked_tags": [
+                        "calming",
+                        "centella",
+                        "green-tea",
+                        "kaolin",
+                        "lightweight",
+                        "madecassoside",
+                        "mask",
+                        "oil-control",
+                        "pores",
+                        "redness",
+                        "sensitive",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            },
+            {
+                "product_id": "SK1063",
+                "title": "Pore Smoothing Clay Mask",
+                "brand": "Innisfree",
+                "category": "skincare",
+                "subcategory": "Mask",
+                "product_type": "mask",
+                "score": 289.186,
+                "price": 850.0,
+                "price_tier": "mid",
+                "discount_percentage": 13.0,
+                "rating": 4.4,
+                "review_count": 1657,
+                "inventory_status": "Backorder",
+                "redirect_url": "https://skincare.example.com/products/sk1063",
+                "tags": [
+                    "pores",
+                    "oil-control",
+                    "mask",
+                    "weekly",
+                    "kaolin",
+                    "volcanic-ash",
+                    "green-tea",
+                    "pores",
+                    "oiliness",
+                    "blackheads"
+                ],
+                "ingredients": [
+                    "kaolin",
+                    "volcanic-ash",
+                    "green-tea"
+                ],
+                "target_concerns": [
+                    "pores",
+                    "oiliness",
+                    "blackheads"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "night",
+                "routine_step": "mask",
+                "texture": "clay",
+                "finish": "matte",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 289.186,
+                    "recommendation": 0.68,
+                    "personalization": 0.508,
+                    "history_affinity": 0.689,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.576,
+                    "ingredient_affinity": 0.399
+                },
+                "ui_context": {
+                    "layout": "list",
+                    "theme": "minimal",
+                    "rank_position": 7
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": false,
+                    "added_to_cart": false,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 236,
+                    "hover_time_seconds": 35,
+                    "scroll_depth": 22,
+                    "dwell_time_seconds": 22,
+                    "feedback_rating": null,
+                    "conversion": false,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "niacinamide for oiliness",
+                        "oily skin sunscreen",
+                        "skincare for oiliness"
+                    ],
+                    "previous_hovered_titles": [
+                        "retinol renewal night serum",
+                        "rice brightening face wash"
+                    ],
+                    "previous_clicked_titles": [
+                        "retinol renewal night serum"
+                    ],
+                    "previous_clicked_tags": [
+                        "anti-aging",
+                        "fine-lines",
+                        "niacinamide",
+                        "night",
+                        "peptide",
+                        "retinol",
+                        "texture"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            }
+        ],
+        "score": 334.736
+    },
+    {
+        "catalog_title": "Next Routine Step",
+        "catalog_type": "routine_next_step",
+        "theme": "minimal",
+        "layout": "comparison",
+        "total_products": 4,
+        "products": [
+            {
+                "product_id": "SK1023",
+                "title": "Oil Control Niacinamide Serum",
+                "brand": "The Ordinary",
+                "category": "skincare",
+                "subcategory": "Serum",
+                "product_type": "serum",
+                "score": 323.54,
+                "price": 650.0,
+                "price_tier": "mid",
+                "discount_percentage": 0.0,
+                "rating": 4.6,
+                "review_count": 5062,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "oil-control",
+                    "pores",
+                    "acne",
+                    "lightweight",
+                    "niacinamide",
+                    "zinc",
+                    "panthenol",
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "ingredients": [
+                    "niacinamide",
+                    "zinc",
+                    "panthenol"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "night",
+                "routine_step": "treat",
+                "texture": "water serum",
+                "finish": "matte",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 323.54,
+                    "recommendation": 0.809,
+                    "personalization": 0.729,
+                    "history_affinity": 0.902,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.815,
+                    "ingredient_affinity": 0.411
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "minimal",
+                    "rank_position": 7
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": false,
+                    "purchased": false,
+                    "added_to_cart": false,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 181,
+                    "hover_time_seconds": 26,
+                    "scroll_depth": 67,
+                    "dwell_time_seconds": 239,
+                    "feedback_rating": null,
+                    "conversion": false,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "salicylic acid for acne",
+                        "oily skin cleanser",
+                        "skincare for acne"
+                    ],
+                    "previous_hovered_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask",
+                        "retinol renewal night serum",
+                        "oil control niacinamide serum"
+                    ],
+                    "previous_clicked_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask"
+                    ],
+                    "previous_clicked_tags": [
+                        "aloe",
+                        "barrier",
+                        "calming",
+                        "cleanse",
+                        "cucumber",
+                        "gentle",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "kaolin",
+                        "mask",
+                        "oat",
+                        "oil-control",
+                        "panthenol",
+                        "pores",
+                        "sensitive",
+                        "summer",
+                        "travel",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "offer discount"
+            },
+            {
+                "product_id": "SK1020",
+                "title": "Matte Mineral Sunscreen SPF50",
+                "brand": "Re'equil",
+                "category": "skincare",
+                "subcategory": "Sunscreen",
+                "product_type": "sunscreen",
+                "score": 314.933,
+                "price": 780.0,
+                "price_tier": "mid",
+                "discount_percentage": 9.0,
+                "rating": 4.8,
+                "review_count": 6921,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1020",
+                "tags": [
+                    "spf",
+                    "matte",
+                    "oil-control",
+                    "outdoor",
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica",
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "ingredients": [
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "sensitive"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "silicone gel",
+                "finish": "matte",
+                "spf_rating": 50,
+                "pa_rating": "PA+++",
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": true,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 314.933,
+                    "recommendation": 0.514,
+                    "personalization": 0.41,
+                    "history_affinity": 0.476,
+                    "query_match": 0.2,
+                    "concern_affinity": 0.386,
+                    "ingredient_affinity": 0.164
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "premium",
+                    "rank_position": 13
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 255,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 97,
+                    "dwell_time_seconds": 259,
+                    "feedback_rating": 3.0,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "retinol for texture",
+                        "normal skin moisturizer",
+                        "skincare for fine lines"
+                    ],
+                    "previous_hovered_titles": [
+                        "daily invisible sunscreen spf50",
+                        "squalane nourishing face oil",
+                        "azelaic acid spot corrector",
+                        "pore smoothing clay mask",
+                        "mandelic acid beginner exfoliant"
+                    ],
+                    "previous_clicked_titles": [
+                        "daily invisible sunscreen spf50"
+                    ],
+                    "previous_clicked_tags": [
+                        "no-white-cast",
+                        "probiotics",
+                        "rice-extract",
+                        "spf",
+                        "summer",
+                        "sun-protection",
+                        "uv-filters"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            },
+            {
+                "product_id": "SK1023",
+                "title": "Green Tea Balancing Toner",
+                "brand": "Isntree",
+                "category": "skincare",
+                "subcategory": "Toner",
+                "product_type": "toner",
+                "score": 311.833,
+                "price": 950.0,
+                "price_tier": "mid",
+                "discount_percentage": 27.0,
+                "rating": 4.7,
+                "review_count": 7450,
+                "inventory_status": "Low Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "hydration",
+                    "oil-control",
+                    "calming",
+                    "pores",
+                    "green-tea",
+                    "betaine",
+                    "allantoin",
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "ingredients": [
+                    "green-tea",
+                    "betaine",
+                    "allantoin"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal",
+                    "sensitive"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "tone",
+                "texture": "watery toner",
+                "finish": "fresh",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 311.833,
+                    "recommendation": 0.645,
+                    "personalization": 0.499,
+                    "history_affinity": 0.691,
+                    "query_match": 0.29,
+                    "concern_affinity": 0.378,
+                    "ingredient_affinity": 0.188
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "fresh",
+                    "rank_position": 8
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": false,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 148,
+                    "hover_time_seconds": 63,
+                    "scroll_depth": 92,
+                    "dwell_time_seconds": 50,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "rice extract for uneven tone",
+                        "combination skin toner",
+                        "skincare for dullness"
+                    ],
+                    "previous_hovered_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash"
+                    ],
+                    "previous_clicked_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash",
+                        "peptide firming moisturizer"
+                    ],
+                    "previous_clicked_tags": [
+                        "amino-acids",
+                        "anti-aging",
+                        "barrier",
+                        "brightening",
+                        "calming",
+                        "centella",
+                        "cleanse",
+                        "daily",
+                        "firming",
+                        "glow",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "lightweight",
+                        "madecassoside",
+                        "peptide",
+                        "redness",
+                        "rice-extract",
+                        "sensitive",
+                        "squalane"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            },
+            {
+                "product_id": "SK1093",
+                "title": "Lip Barrier Balm SPF30",
+                "brand": "Sebamed",
+                "category": "skincare",
+                "subcategory": "Lip Care",
+                "product_type": "lip balm",
+                "score": 309.128,
+                "price": 350.0,
+                "price_tier": "budget",
+                "discount_percentage": 8.0,
+                "rating": 4.6,
+                "review_count": 8490,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1093",
+                "tags": [
+                    "lip-care",
+                    "spf",
+                    "barrier",
+                    "travel",
+                    "shea-butter",
+                    "vitamin-e",
+                    "uv-filters",
+                    "sun protection",
+                    "dryness",
+                    "chapped lips"
+                ],
+                "ingredients": [
+                    "shea-butter",
+                    "vitamin-e",
+                    "uv-filters"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "dryness",
+                    "chapped lips"
+                ],
+                "suitable_skin_types": [
+                    "all",
+                    "sensitive",
+                    "dry",
+                    "normal"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "balm",
+                "finish": "soft sheen",
+                "spf_rating": 30,
+                "pa_rating": "PA++",
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 309.128,
+                    "recommendation": 0.558,
+                    "personalization": 0.301,
+                    "history_affinity": 0.394,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.242,
+                    "ingredient_affinity": 0.155
+                },
+                "ui_context": {
+                    "layout": "carousel",
+                    "theme": "clean",
+                    "rank_position": 11
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 259,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 48,
+                    "dwell_time_seconds": 174,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "green tea for acne",
+                        "oily skin serum",
+                        "skincare for oiliness"
+                    ],
+                    "previous_hovered_titles": [
+                        "pore smoothing clay mask",
+                        "centella calming gel",
+                        "azelaic acid spot corrector"
+                    ],
+                    "previous_clicked_titles": [
+                        "pore smoothing clay mask",
+                        "centella calming gel"
+                    ],
+                    "previous_clicked_tags": [
+                        "calming",
+                        "centella",
+                        "green-tea",
+                        "kaolin",
+                        "lightweight",
+                        "madecassoside",
+                        "mask",
+                        "oil-control",
+                        "pores",
+                        "redness",
+                        "sensitive",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            }
+        ],
+        "score": 314.858
+    },
+    {
+        "catalog_title": "Trending Skincare Picks",
+        "catalog_type": "trending",
+        "theme": "minimal",
+        "layout": "comparison",
+        "total_products": 4,
+        "products": [
+            {
+                "product_id": "SK1023",
+                "title": "Oil Control Niacinamide Serum",
+                "brand": "The Ordinary",
+                "category": "skincare",
+                "subcategory": "Serum",
+                "product_type": "serum",
+                "score": 323.54,
+                "price": 650.0,
+                "price_tier": "mid",
+                "discount_percentage": 0.0,
+                "rating": 4.6,
+                "review_count": 5062,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "oil-control",
+                    "pores",
+                    "acne",
+                    "lightweight",
+                    "niacinamide",
+                    "zinc",
+                    "panthenol",
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "ingredients": [
+                    "niacinamide",
+                    "zinc",
+                    "panthenol"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "night",
+                "routine_step": "treat",
+                "texture": "water serum",
+                "finish": "matte",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 323.54,
+                    "recommendation": 0.809,
+                    "personalization": 0.729,
+                    "history_affinity": 0.902,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.815,
+                    "ingredient_affinity": 0.411
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "minimal",
+                    "rank_position": 7
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": false,
+                    "purchased": false,
+                    "added_to_cart": false,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 181,
+                    "hover_time_seconds": 26,
+                    "scroll_depth": 67,
+                    "dwell_time_seconds": 239,
+                    "feedback_rating": null,
+                    "conversion": false,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "salicylic acid for acne",
+                        "oily skin cleanser",
+                        "skincare for acne"
+                    ],
+                    "previous_hovered_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask",
+                        "retinol renewal night serum",
+                        "oil control niacinamide serum"
+                    ],
+                    "previous_clicked_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask"
+                    ],
+                    "previous_clicked_tags": [
+                        "aloe",
+                        "barrier",
+                        "calming",
+                        "cleanse",
+                        "cucumber",
+                        "gentle",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "kaolin",
+                        "mask",
+                        "oat",
+                        "oil-control",
+                        "panthenol",
+                        "pores",
+                        "sensitive",
+                        "summer",
+                        "travel",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "offer discount"
+            },
+            {
+                "product_id": "SK1020",
+                "title": "Matte Mineral Sunscreen SPF50",
+                "brand": "Re'equil",
+                "category": "skincare",
+                "subcategory": "Sunscreen",
+                "product_type": "sunscreen",
+                "score": 314.933,
+                "price": 780.0,
+                "price_tier": "mid",
+                "discount_percentage": 9.0,
+                "rating": 4.8,
+                "review_count": 6921,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1020",
+                "tags": [
+                    "spf",
+                    "matte",
+                    "oil-control",
+                    "outdoor",
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica",
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "ingredients": [
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "sensitive"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "silicone gel",
+                "finish": "matte",
+                "spf_rating": 50,
+                "pa_rating": "PA+++",
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": true,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 314.933,
+                    "recommendation": 0.514,
+                    "personalization": 0.41,
+                    "history_affinity": 0.476,
+                    "query_match": 0.2,
+                    "concern_affinity": 0.386,
+                    "ingredient_affinity": 0.164
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "premium",
+                    "rank_position": 13
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 255,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 97,
+                    "dwell_time_seconds": 259,
+                    "feedback_rating": 3.0,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "retinol for texture",
+                        "normal skin moisturizer",
+                        "skincare for fine lines"
+                    ],
+                    "previous_hovered_titles": [
+                        "daily invisible sunscreen spf50",
+                        "squalane nourishing face oil",
+                        "azelaic acid spot corrector",
+                        "pore smoothing clay mask",
+                        "mandelic acid beginner exfoliant"
+                    ],
+                    "previous_clicked_titles": [
+                        "daily invisible sunscreen spf50"
+                    ],
+                    "previous_clicked_tags": [
+                        "no-white-cast",
+                        "probiotics",
+                        "rice-extract",
+                        "spf",
+                        "summer",
+                        "sun-protection",
+                        "uv-filters"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            },
+            {
+                "product_id": "SK1023",
+                "title": "Green Tea Balancing Toner",
+                "brand": "Isntree",
+                "category": "skincare",
+                "subcategory": "Toner",
+                "product_type": "toner",
+                "score": 311.833,
+                "price": 950.0,
+                "price_tier": "mid",
+                "discount_percentage": 27.0,
+                "rating": 4.7,
+                "review_count": 7450,
+                "inventory_status": "Low Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "hydration",
+                    "oil-control",
+                    "calming",
+                    "pores",
+                    "green-tea",
+                    "betaine",
+                    "allantoin",
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "ingredients": [
+                    "green-tea",
+                    "betaine",
+                    "allantoin"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal",
+                    "sensitive"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "tone",
+                "texture": "watery toner",
+                "finish": "fresh",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 311.833,
+                    "recommendation": 0.645,
+                    "personalization": 0.499,
+                    "history_affinity": 0.691,
+                    "query_match": 0.29,
+                    "concern_affinity": 0.378,
+                    "ingredient_affinity": 0.188
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "fresh",
+                    "rank_position": 8
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": false,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 148,
+                    "hover_time_seconds": 63,
+                    "scroll_depth": 92,
+                    "dwell_time_seconds": 50,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "rice extract for uneven tone",
+                        "combination skin toner",
+                        "skincare for dullness"
+                    ],
+                    "previous_hovered_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash"
+                    ],
+                    "previous_clicked_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash",
+                        "peptide firming moisturizer"
+                    ],
+                    "previous_clicked_tags": [
+                        "amino-acids",
+                        "anti-aging",
+                        "barrier",
+                        "brightening",
+                        "calming",
+                        "centella",
+                        "cleanse",
+                        "daily",
+                        "firming",
+                        "glow",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "lightweight",
+                        "madecassoside",
+                        "peptide",
+                        "redness",
+                        "rice-extract",
+                        "sensitive",
+                        "squalane"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            },
+            {
+                "product_id": "SK1093",
+                "title": "Lip Barrier Balm SPF30",
+                "brand": "Sebamed",
+                "category": "skincare",
+                "subcategory": "Lip Care",
+                "product_type": "lip balm",
+                "score": 309.128,
+                "price": 350.0,
+                "price_tier": "budget",
+                "discount_percentage": 8.0,
+                "rating": 4.6,
+                "review_count": 8490,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1093",
+                "tags": [
+                    "lip-care",
+                    "spf",
+                    "barrier",
+                    "travel",
+                    "shea-butter",
+                    "vitamin-e",
+                    "uv-filters",
+                    "sun protection",
+                    "dryness",
+                    "chapped lips"
+                ],
+                "ingredients": [
+                    "shea-butter",
+                    "vitamin-e",
+                    "uv-filters"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "dryness",
+                    "chapped lips"
+                ],
+                "suitable_skin_types": [
+                    "all",
+                    "sensitive",
+                    "dry",
+                    "normal"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "balm",
+                "finish": "soft sheen",
+                "spf_rating": 30,
+                "pa_rating": "PA++",
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 309.128,
+                    "recommendation": 0.558,
+                    "personalization": 0.301,
+                    "history_affinity": 0.394,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.242,
+                    "ingredient_affinity": 0.155
+                },
+                "ui_context": {
+                    "layout": "carousel",
+                    "theme": "clean",
+                    "rank_position": 11
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 259,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 48,
+                    "dwell_time_seconds": 174,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "green tea for acne",
+                        "oily skin serum",
+                        "skincare for oiliness"
+                    ],
+                    "previous_hovered_titles": [
+                        "pore smoothing clay mask",
+                        "centella calming gel",
+                        "azelaic acid spot corrector"
+                    ],
+                    "previous_clicked_titles": [
+                        "pore smoothing clay mask",
+                        "centella calming gel"
+                    ],
+                    "previous_clicked_tags": [
+                        "calming",
+                        "centella",
+                        "green-tea",
+                        "kaolin",
+                        "lightweight",
+                        "madecassoside",
+                        "mask",
+                        "oil-control",
+                        "pores",
+                        "redness",
+                        "sensitive",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            }
+        ],
+        "score": 314.858
+    },
+    {
+        "catalog_title": "Beginner-Safe Skincare",
+        "catalog_type": "beginner_safe",
+        "theme": "minimal",
+        "layout": "comparison",
+        "total_products": 4,
+        "products": [
+            {
+                "product_id": "SK1023",
+                "title": "Oil Control Niacinamide Serum",
+                "brand": "The Ordinary",
+                "category": "skincare",
+                "subcategory": "Serum",
+                "product_type": "serum",
+                "score": 323.54,
+                "price": 650.0,
+                "price_tier": "mid",
+                "discount_percentage": 0.0,
+                "rating": 4.6,
+                "review_count": 5062,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "oil-control",
+                    "pores",
+                    "acne",
+                    "lightweight",
+                    "niacinamide",
+                    "zinc",
+                    "panthenol",
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "ingredients": [
+                    "niacinamide",
+                    "zinc",
+                    "panthenol"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "acne"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal"
+                ],
+                "usage_time": "night",
+                "routine_step": "treat",
+                "texture": "water serum",
+                "finish": "matte",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 323.54,
+                    "recommendation": 0.809,
+                    "personalization": 0.729,
+                    "history_affinity": 0.902,
+                    "query_match": 0.38,
+                    "concern_affinity": 0.815,
+                    "ingredient_affinity": 0.411
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "minimal",
+                    "rank_position": 7
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": false,
+                    "purchased": false,
+                    "added_to_cart": false,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 181,
+                    "hover_time_seconds": 26,
+                    "scroll_depth": 67,
+                    "dwell_time_seconds": 239,
+                    "feedback_rating": null,
+                    "conversion": false,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "salicylic acid for acne",
+                        "oily skin cleanser",
+                        "skincare for acne"
+                    ],
+                    "previous_hovered_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask",
+                        "retinol renewal night serum",
+                        "oil control niacinamide serum"
+                    ],
+                    "previous_clicked_titles": [
+                        "aloe recovery mist",
+                        "gentle oat cleanser",
+                        "pore smoothing clay mask"
+                    ],
+                    "previous_clicked_tags": [
+                        "aloe",
+                        "barrier",
+                        "calming",
+                        "cleanse",
+                        "cucumber",
+                        "gentle",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "kaolin",
+                        "mask",
+                        "oat",
+                        "oil-control",
+                        "panthenol",
+                        "pores",
+                        "sensitive",
+                        "summer",
+                        "travel",
+                        "volcanic-ash",
+                        "weekly"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "offer discount"
+            },
+            {
+                "product_id": "SK1020",
+                "title": "Matte Mineral Sunscreen SPF50",
+                "brand": "Re'equil",
+                "category": "skincare",
+                "subcategory": "Sunscreen",
+                "product_type": "sunscreen",
+                "score": 314.933,
+                "price": 780.0,
+                "price_tier": "mid",
+                "discount_percentage": 9.0,
+                "rating": 4.8,
+                "review_count": 6921,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1020",
+                "tags": [
+                    "spf",
+                    "matte",
+                    "oil-control",
+                    "outdoor",
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica",
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "ingredients": [
+                    "zinc-oxide",
+                    "titanium-dioxide",
+                    "silica"
+                ],
+                "target_concerns": [
+                    "sun protection",
+                    "oiliness",
+                    "tanning"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "sensitive"
+                ],
+                "usage_time": "morning",
+                "routine_step": "protect",
+                "texture": "silicone gel",
+                "finish": "matte",
+                "spf_rating": 50,
+                "pa_rating": "PA+++",
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": true,
+                    "essential_oil_free": false,
+                    "non_comedogenic": true,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 314.933,
+                    "recommendation": 0.514,
+                    "personalization": 0.41,
+                    "history_affinity": 0.476,
+                    "query_match": 0.2,
+                    "concern_affinity": 0.386,
+                    "ingredient_affinity": 0.164
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "premium",
+                    "rank_position": 13
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": false,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 255,
+                    "hover_time_seconds": 0,
+                    "scroll_depth": 97,
+                    "dwell_time_seconds": 259,
+                    "feedback_rating": 3.0,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "retinol for texture",
+                        "normal skin moisturizer",
+                        "skincare for fine lines"
+                    ],
+                    "previous_hovered_titles": [
+                        "daily invisible sunscreen spf50",
+                        "squalane nourishing face oil",
+                        "azelaic acid spot corrector",
+                        "pore smoothing clay mask",
+                        "mandelic acid beginner exfoliant"
+                    ],
+                    "previous_clicked_titles": [
+                        "daily invisible sunscreen spf50"
+                    ],
+                    "previous_clicked_tags": [
+                        "no-white-cast",
+                        "probiotics",
+                        "rice-extract",
+                        "spf",
+                        "summer",
+                        "sun-protection",
+                        "uv-filters"
+                    ],
+                    "last_interaction_type": "click"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "compare similar products"
+            },
+            {
+                "product_id": "SK1023",
+                "title": "Green Tea Balancing Toner",
+                "brand": "Isntree",
+                "category": "skincare",
+                "subcategory": "Toner",
+                "product_type": "toner",
+                "score": 311.833,
+                "price": 950.0,
+                "price_tier": "mid",
+                "discount_percentage": 27.0,
+                "rating": 4.7,
+                "review_count": 7450,
+                "inventory_status": "Low Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1023",
+                "tags": [
+                    "hydration",
+                    "oil-control",
+                    "calming",
+                    "pores",
+                    "green-tea",
+                    "betaine",
+                    "allantoin",
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "ingredients": [
+                    "green-tea",
+                    "betaine",
+                    "allantoin"
+                ],
+                "target_concerns": [
+                    "oiliness",
+                    "pores",
+                    "redness"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal",
+                    "sensitive"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "tone",
+                "texture": "watery toner",
+                "finish": "fresh",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": true,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": false,
+                    "pregnancy_safe": true,
+                    "vegan": true,
+                    "cruelty_free": true
+                },
+                "scores": {
+                    "overall": 311.833,
+                    "recommendation": 0.645,
+                    "personalization": 0.499,
+                    "history_affinity": 0.691,
+                    "query_match": 0.29,
+                    "concern_affinity": 0.378,
+                    "ingredient_affinity": 0.188
+                },
+                "ui_context": {
+                    "layout": "comparison",
+                    "theme": "fresh",
+                    "rank_position": 8
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": false,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 148,
+                    "hover_time_seconds": 63,
+                    "scroll_depth": 92,
+                    "dwell_time_seconds": 50,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "rice extract for uneven tone",
+                        "combination skin toner",
+                        "skincare for dullness"
+                    ],
+                    "previous_hovered_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash"
+                    ],
+                    "previous_clicked_titles": [
+                        "centella calming gel",
+                        "rice brightening face wash",
+                        "peptide firming moisturizer"
+                    ],
+                    "previous_clicked_tags": [
+                        "amino-acids",
+                        "anti-aging",
+                        "barrier",
+                        "brightening",
+                        "calming",
+                        "centella",
+                        "cleanse",
+                        "daily",
+                        "firming",
+                        "glow",
+                        "glycerin",
+                        "green-tea",
+                        "hydration",
+                        "lightweight",
+                        "madecassoside",
+                        "peptide",
+                        "redness",
+                        "rice-extract",
+                        "sensitive",
+                        "squalane"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            },
+            {
+                "product_id": "SK1095",
+                "title": "Hyaluronic Acid Water Gel",
+                "brand": "Neutrogena",
+                "category": "skincare",
+                "subcategory": "Gel",
+                "product_type": "moisturizer",
+                "score": 301.68,
+                "price": 720.0,
+                "price_tier": "mid",
+                "discount_percentage": 28.0,
+                "rating": 4.4,
+                "review_count": 3662,
+                "inventory_status": "In Stock",
+                "redirect_url": "https://skincare.example.com/products/sk1095",
+                "tags": [
+                    "hydration",
+                    "lightweight",
+                    "summer",
+                    "plump",
+                    "hyaluronic-acid",
+                    "glycerin",
+                    "olive-extract",
+                    "dryness",
+                    "dehydration",
+                    "dullness"
+                ],
+                "ingredients": [
+                    "hyaluronic-acid",
+                    "glycerin",
+                    "olive-extract"
+                ],
+                "target_concerns": [
+                    "dryness",
+                    "dehydration",
+                    "dullness"
+                ],
+                "suitable_skin_types": [
+                    "oily",
+                    "combination",
+                    "normal",
+                    "dry"
+                ],
+                "usage_time": "anytime",
+                "routine_step": "moisturize",
+                "texture": "water gel",
+                "finish": "fresh",
+                "spf_rating": 0,
+                "pa_rating": null,
+                "safety_flags": {
+                    "alcohol_free": false,
+                    "fragrance_free": false,
+                    "essential_oil_free": false,
+                    "non_comedogenic": true,
+                    "pregnancy_safe": true,
+                    "vegan": false,
+                    "cruelty_free": false
+                },
+                "scores": {
+                    "overall": 301.68,
+                    "recommendation": 0.748,
+                    "personalization": 0.628,
+                    "history_affinity": 0.805,
+                    "query_match": 0.29,
+                    "concern_affinity": 0.534,
+                    "ingredient_affinity": 0.442
+                },
+                "ui_context": {
+                    "layout": "list",
+                    "theme": "premium",
+                    "rank_position": 9
+                },
+                "analytics": {
+                    "shown": true,
+                    "hovered": true,
+                    "clicked": true,
+                    "purchased": true,
+                    "added_to_cart": true,
+                    "wishlisted": false,
+                    "shared": false,
+                    "watch_time_seconds": 134,
+                    "hover_time_seconds": 55,
+                    "scroll_depth": 98,
+                    "dwell_time_seconds": 264,
+                    "feedback_rating": null,
+                    "conversion": true,
+                    "negative_feedback": false
+                },
+                "history_context": {
+                    "previous_queries": [
+                        "hyaluronic acid for dryness",
+                        "dry skin mask",
+                        "skincare for dullness"
+                    ],
+                    "previous_hovered_titles": [
+                        "squalane nourishing face oil",
+                        "aloe recovery mist",
+                        "centella calming gel",
+                        "peptide firming moisturizer"
+                    ],
+                    "previous_clicked_titles": [
+                        "squalane nourishing face oil"
+                    ],
+                    "previous_clicked_tags": [
+                        "dryness",
+                        "glow",
+                        "nourishing",
+                        "rosehip",
+                        "squalane",
+                        "vitamin-e",
+                        "winter"
+                    ],
+                    "last_interaction_type": "hover"
+                },
+                "recommendation_reason": "Matches your previous clicks, hovers, or searches.",
+                "next_best_action": "save for later"
+            }
+        ],
+        "score": 312.997
+    }
+]
