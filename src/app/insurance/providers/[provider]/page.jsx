@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 
 import { useSearchUI } from "@/app/core/state/SearchUIContext";
-import InsuranceProviderDetailPage from "@/app/modules/insurance/components/InsuranceProviderDetailPage";
+import InsuranceDetailPage from "@/app/modules/insurance/components/InsuranceDetailPage";
 import {
   getInsuranceProviderById,
   getSearchExperienceContent,
@@ -33,8 +33,8 @@ function InsuranceProviderRouteContent() {
     null;
 
   return (
-    <InsuranceLayout>
-      <InsuranceProviderDetailPage
+    <InsuranceLayout title={query}>
+      <InsuranceDetailPage
         provider={provider}
         onBack={() => router.push(`/?q=${encodeURIComponent(query)}`)}
       />

@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import Image from "next/image";
 
 import InsuranceExpandableText from "./InsuranceExpandableText";
 import SourcePreviewTooltip from "./SourcePreviewTooltip";
@@ -27,11 +27,10 @@ function SourcePill({ source }) {
       href={source.url}
       target="_blank"
       rel="noreferrer"
-      className="group relative inline-flex items-center gap-2 rounded-full border border-[rgba(0,0,0,0.10)] bg-white px-[13px] py-[7px] shadow-[0_4px_10px_rgba(0,0,0,0.05)] outline-none transition hover:border-[#BFD3F8] focus-visible:ring-2 focus-visible:ring-[#BFD3F8]"
+      className="group relative inline-flex h-[34px] items-center gap-2 rounded-full border border-[rgba(15,23,42,0.10)] bg-white px-[12px] py-[7px] shadow-[0_4px_10px_rgba(0,0,0,0.04)] outline-none transition hover:border-[#BFD3F8] focus-visible:ring-2 focus-visible:ring-[#BFD3F8]"
     >
       <SourceLogo source={source} />
       <span className="text-[13px] font-medium text-[#364153]">{source.label}</span>
-      <ExternalLink size={12} className="text-[#94A3B8]" />
       <SourcePreviewTooltip
         label={source.label}
         url={source.url}
@@ -47,25 +46,35 @@ export default function InsuranceResponseBlock({
   currentTime,
   content,
 }) {
+  const isSponsoredPicks = content?.resultMode === "sponsored-picks";
+
   return (
     <>
-      <p className="text-[16px] text-[rgba(74,85,101,0.7)]">Thought for 8 seconds</p>
+      <div className="flex items-center gap-2 text-[15px] text-[rgba(74,85,101,0.78)]">
+        <Image
+          src="/iconansi.svg"
+          alt="ANSI"
+          width={20}
+          height={20}
+          className="h-5 w-5 object-contain"
+          priority={false}
+        />
+        <p>Thought for 8 seconds</p>
+      </div>
 
-      <div className="mt-4 min-w-0 max-w-[690px]">
+      <div className={`mt-4 min-w-0 ${isSponsoredPicks ? "max-w-[720px]" : "max-w-[690px]"}`}>
         <InsuranceExpandableText
           text={text}
-          className="max-w-[690px]"
+          className={isSponsoredPicks ? "max-w-[720px]" : "max-w-[690px]"}
           collapsedLinesClass="line-clamp-3"
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-wrap gap-2.5">
         {(content?.sources || []).map((source) => (
           <SourcePill key={source.label} source={source} />
         ))}
       </div>
-
-      <p className="mt-3 text-[13px] text-[#94A3B8]">{currentTime}</p>
     </>
   );
 }

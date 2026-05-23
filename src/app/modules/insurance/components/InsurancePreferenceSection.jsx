@@ -1,28 +1,72 @@
 "use client";
 
+import {
+  BadgeDollarSign,
+  Clock3,
+  Headset,
+  LifeBuoy,
+  Search,
+  ShieldCheck,
+  UserRound,
+  Users,
+  Waypoints,
+  Zap,
+} from "lucide-react";
 import { useState } from "react";
+
+import InsuranceAnsiHeader from "./InsuranceAnsiHeader";
+
+function normalizeOption(option) {
+  if (typeof option === "string") {
+    return {
+      label: option,
+      prompt: option,
+      icon: "default",
+      sectionType: "insurance",
+    };
+  }
+
+  return option;
+}
+
+function ChipIcon({ icon }) {
+  const iconProps = { size: 15, strokeWidth: 2.2 };
+
+  if (icon === "price") return <BadgeDollarSign {...iconProps} />;
+  if (icon === "approval") return <Zap {...iconProps} />;
+  if (icon === "coverage") return <ShieldCheck {...iconProps} />;
+  if (icon === "support") return <Headset {...iconProps} />;
+  if (icon === "driver") return <UserRound {...iconProps} />;
+  if (icon === "existing") return <Waypoints {...iconProps} />;
+  if (icon === "family") return <Users {...iconProps} />;
+  if (icon === "compare") return <Search {...iconProps} />;
+  if (icon === "urgent") return <Clock3 {...iconProps} />;
+  return <LifeBuoy {...iconProps} />;
+}
 
 export default function InsurancePreferenceSection({
   title,
   subtitle,
-  icon: Icon,
   chips = [],
   selectionMode = "single",
   selected: controlledSelected,
   onChange,
+  onOptionClick,
 }) {
   const [internalSelected, setInternalSelected] = useState([]);
   const selected = controlledSelected ?? internalSelected;
 
-  const toggleChip = (chip) => {
+  const toggleChip = (option) => {
+    const normalizedOption = normalizeOption(option);
+    const label = normalizedOption.label;
     let nextValue;
 
     if (selectionMode === "multiple") {
-      nextValue = selected.includes(chip)
-        ? selected.filter((item) => item !== chip)
-        : [...selected, chip];
+      nextValue = selected.includes(label)
+        ? selected.filter((item) => item !== label)
+        : [...selected, label];
     } else {
-      nextValue = selected[0] === chip ? [] : [chip];
+      nextValue = selected[0] === label ? [] : [label];
     }
 
     if (onChange) {
@@ -30,41 +74,41 @@ export default function InsurancePreferenceSection({
     } else {
       setInternalSelected(nextValue);
     }
+
+    onOptionClick?.(normalizedOption, nextValue);
   };
 
   return (
-    <section className="rounded-[20px] bg-[#F0F2F8] px-5 py-5">
-      {/* Header */}
-      <div className="flex items-start gap-3">
-        {Icon && (
-          <div className="mt-0.5 shrink-0">
-            <Icon size={28} className="text-[#3B82F6]" />
-          </div>
-        )}
-        <div>
-          <h3 className="text-[15px] font-semibold text-[#111827]">{title}</h3>
-          <p className="mt-[2px] text-[13px] text-[#6A7282]">{subtitle}</p>
-        </div>
-      </div>
+    <section className="rounded-[28px] border border-[#E3EAF5] bg-[#F3F6FC] px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)] sm:px-6 sm:py-6">
+      <InsuranceAnsiHeader
+        title={title}
+        subtitle={subtitle}
+        iconSize={32}
+        titleClassName="text-[15px] font-semibold tracking-[-0.02em] text-[#101828] sm:text-[16px]"
+        subtitleClassName="text-[14px] leading-[1.55] text-[#667085]"
+      />
 
-      {/* Chips — no icons, text only */}
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {chips.map((chip) => {
-          const isSelected = selected.includes(chip);
+          const option = normalizeOption(chip);
+          const isSelected = selected.includes(option.label);
 
           return (
             <button
-              key={chip}
+              key={option.label}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => toggleChip(chip)}
-              className={`inline-flex items-center rounded-full border px-[16px] py-[8px] text-[13px] font-medium transition-all duration-150 ${
+              onClick={() => toggleChip(option)}
+              className={`inline-flex min-h-[44px] w-full items-center justify-start gap-2 rounded-full border px-4 py-3 text-[13px] font-medium transition-all duration-150 ${
                 isSelected
-                  ? "border-[#A8C3FB] bg-[#EAF2FF] text-[#0B57D0]"
-                  : "border-[#D9E3F4] bg-white text-[#2563EB] hover:border-[#BCD0F7] hover:bg-[#F9FBFF]"
+                  ? "border-[#97B7FF] bg-[#ECF3FF] text-[#0B57D0] shadow-[0_0_0_2px_rgba(37,99,235,0.08)]"
+                  : "border-[#D4DDF0] bg-white text-[#2563EB] hover:border-[#BCD0F7] hover:bg-[#F9FBFF]"
               }`}
             >
-              {chip}
+              <span className="shrink-0">
+                <ChipIcon icon={option.icon} />
+              </span>
+              <span>{option.label}</span>
             </button>
           );
         })}
