@@ -14,10 +14,6 @@ const filters = [
 ];
 
 export default function AllRecommendations({
-  title,
-  score,
-  totalProducts,
-  type,
   products = [],
   onSelectProduct,
 }) {
@@ -77,32 +73,9 @@ export default function AllRecommendations({
         ref={filterRef}
         className="relative flex items-center gap-4"
       >
-        <div>
-
-  <div className="flex items-center gap-3">
-
-    <h2 className="text-[24px] font-semibold text-[#202636]">
-      {title}
-    </h2>
-
-    <span className="
-      rounded-full
-      bg-[#EEF2FF]
-      px-3 py-1
-      text-[11px]
-      font-medium
-      text-[#3267EB]
-    ">
-      Score • {score}
-    </span>
-
-  </div>
-
-  <p className="mt-1 text-sm text-[#667085]">
-    {totalProducts} products • {type}
-  </p>
-
-</div>
+       <h2 className="text-[24px] font-semibold text-[#202636]">
+  All recommendations
+</h2>
 
         <button
           onClick={() => setShowFilterMenu(!showFilterMenu)}
