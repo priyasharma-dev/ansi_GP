@@ -265,7 +265,7 @@ bg-white
             </div>
 
             {/* CENTER RATING */}
-            <div className="flex flex-col items-center pt-8">
+            <div className="flex flex-col items-center pt-6">
               <div className="flex items-center gap-1">
                 <span className="text-[15px] font-semibold text-[#202636]">
                   {product.rating}
