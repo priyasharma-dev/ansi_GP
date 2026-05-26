@@ -2,8 +2,10 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 import { fadeUpTransition, fadeUpVariants } from "@/app/shared/motion/fadeUp";
+import { getInsuranceDetailUrl } from "../routing/variation.js";
 
 function LogoMark({ provider }) {
   if (provider.logoStyle === "geico") {
@@ -37,7 +39,9 @@ export default function InsuranceProviderCard({
   index = 0,
   onSelect,
   isSelected = false,
+  query = "best cheap auto insurance in USA",
 }) {
+  const router = useRouter();
 
   return (
     <motion.article
@@ -48,31 +52,29 @@ export default function InsuranceProviderCard({
       transition={fadeUpTransition(index * 0.04, 0.28)}
       onClick={() => onSelect?.(product)}
       data-selected={isSelected ? "true" : "false"}
-      className={`group relative flex h-full min-h-[316px] min-w-0 cursor-pointer flex-col justify-between rounded-[16px] border bg-white px-[20px] pb-[18px] pt-[20px] transition-all duration-200 ${
-        isSelected
+      className={`group relative flex h-full min-h-[316px] min-w-0 cursor-pointer flex-col justify-between rounded-[16px] border bg-white px-[20px] pb-[18px] pt-[20px] transition-all duration-200 ${isSelected
           ? "border-[2px] border-[#2563EB] shadow-[0_4px_16px_rgba(37,99,235,0.15)]"
           : "border border-[#e5e7eb] hover:border-[#93B3F8] shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
-      }`}
+        }`}
     >
-    {/* Rank + Logo */}
-<div className="flex min-h-[44px] w-full items-center gap-[32px]">
-  <div
-    className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${
-      isSelected
-        ? "bg-[#2563EB] text-white"
-        : "bg-[#DBEAFE] text-[#1D4ED8]"
-    }`}
-  >
-    {product.rank}
-  </div>
+      {/* Rank + Logo */}
+      <div className="flex min-h-[44px] w-full items-center gap-[32px]">
+        <div
+          className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${isSelected
+              ? "bg-[#2563EB] text-white"
+              : "bg-[#DBEAFE] text-[#1D4ED8]"
+            }`}
+        >
+          {product.rank}
+        </div>
 
-  <div className="flex min-w-0 items-center">
-    <LogoMark provider={product} />
-  </div>
-</div>
+        <div className="flex min-w-0 items-center">
+          <LogoMark provider={product} />
+        </div>
+      </div>
 
       <div className="mt-[10px] flex min-w-0 flex-1 flex-col items-start text-left">
-       
+
 
         {/* Label pill */}
         <div className="mt-[10px] inline-flex items-center rounded-full bg-[#EFF6FF] px-[12px] py-[3px] text-[11px] font-medium text-[#1D4ED8]">
@@ -111,11 +113,10 @@ export default function InsuranceProviderCard({
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          onSelect?.(product);
+          router.push(getInsuranceDetailUrl(query, product.id));
         }}
-        className={`mt-[18px] inline-flex w-full items-center justify-center gap-[6px] rounded-[8px] border px-[16px] py-[10px] text-[13px] font-medium text-[#2563EB] transition hover:bg-[#EFF6FF] ${
-          isSelected ? "border-[#2563EB]" : "border-[#D1D5DB] hover:border-[#93B3F8]"
-        }`}
+        className={`mt-[18px] inline-flex w-full items-center justify-center gap-[6px] rounded-[8px] border px-[16px] py-[10px] text-[13px] font-medium text-[#2563EB] transition hover:bg-[#EFF6FF] ${isSelected ? "border-[#2563EB]" : "border-[#D1D5DB] hover:border-[#93B3F8]"
+          }`}
       >
         View Details
         <ArrowRight size={14} />
