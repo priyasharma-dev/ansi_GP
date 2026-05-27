@@ -166,6 +166,45 @@ const CATEGORY_DICTIONARY = {
       weight: 0.94,
     },
   ],
+  "debt-relief": [
+    {
+      canonical: "debt relief",
+      aliases: [
+        "debt relief",
+        "debt relief services",
+        "best debt relief companies",
+        "debt relief companies",
+        "debt relief usa",
+        "debt help",
+        "debt help usa",
+      ],
+      weight: 1,
+    },
+    {
+      canonical: "debt settlement",
+      aliases: [
+        "debt settlement",
+        "debt settlement usa",
+        "debt settlement company",
+        "debt settlement companies",
+        "settle debt",
+        "settle my debt",
+      ],
+      weight: 0.98,
+    },
+    {
+      canonical: "debt management",
+      aliases: [
+        "debt management",
+        "debt management usa",
+        "debt management plan",
+        "debt counseling",
+        "credit counseling",
+        "dmp",
+      ],
+      weight: 0.94,
+    },
+  ],
   movie: [
     {
       canonical: "thriller movies",
@@ -251,7 +290,7 @@ const CATEGORY_DICTIONARY = {
   ],
 };
 
-const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "movie", "skincare", "news"];
+const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "debt-relief", "movie", "skincare", "news"];
 
 const TOKEN_STOP_WORDS = new Set([
   "a",

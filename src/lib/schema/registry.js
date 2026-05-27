@@ -79,6 +79,19 @@ export const schemaRegistry = {
             },
         ],
     },
+    "debt-relief": {
+        layout: "DebtReliefLayout",
+
+        components: [
+            {
+                type: "hero",
+            },
+
+            {
+                type: "productGrid",
+            },
+        ],
+    },
     movie: {
         layout: "MovieLayout",
 

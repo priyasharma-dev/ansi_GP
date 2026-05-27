@@ -1,14 +1,8 @@
 "use client";
 
 import { ExternalLink } from "lucide-react";
-import { useRouter } from "next/navigation";
 
-function getComparisonRoute(category = "insurance", query = "") {
-  const baseRoute =
-    category && category !== "generic" ? `/${category}/comparison` : "/comparison";
-
-  return query ? `${baseRoute}?q=${encodeURIComponent(query)}` : baseRoute;
-}
+const AUTO_INSURANCE_COMPARISON_URL = "https://www.thezebra.com/auto-insurance/";
 
 function providerToneClass(logoStyle) {
   if (logoStyle === "statefarm") return "text-[#DA291C]";
@@ -19,11 +13,7 @@ function providerToneClass(logoStyle) {
 
 export default function InsuranceQuickComparisonSection({
   rows = [],
-  query = "",
-  category = "insurance",
 }) {
-  const router = useRouter();
-
   return (
     <section className="mt-10">
       <div className="flex items-start justify-between gap-4">
@@ -36,14 +26,15 @@ export default function InsuranceQuickComparisonSection({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => router.push(getComparisonRoute(category, query))}
+        <a
+          href={AUTO_INSURANCE_COMPARISON_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           aria-label="Open full comparison page"
           className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#D7DEE9] bg-white text-[#2563EB] shadow-[0_6px_16px_rgba(15,23,42,0.04)] transition hover:border-[#BFD0EC] hover:bg-[#F8FBFF]"
         >
           <ExternalLink size={16} />
-        </button>
+        </a>
       </div>
 
       <div className="mt-5 overflow-x-auto rounded-[24px] border border-[#E6EBF2] bg-white shadow-[0_6px_20px_rgba(15,23,42,0.03)]">

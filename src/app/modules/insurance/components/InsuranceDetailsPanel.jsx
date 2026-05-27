@@ -71,11 +71,23 @@ function StarRow({ rating = 4.4 }) {
   );
 }
 
+function getPhoneHref(phoneNumber) {
+  if (typeof phoneNumber !== "string" || !phoneNumber.trim()) {
+    return null;
+  }
+
+  const digitsOnly = phoneNumber.replace(/\D/g, "");
+
+  return digitsOnly ? `tel:${digitsOnly}` : null;
+}
+
 export function InsuranceDefaultDetailPanel({
   selectedProduct,
   onClose,
   onViewFullDetails,
 }) {
+  const phoneHref = getPhoneHref(selectedProduct.phoneNumber);
+
   return (
     <div className="rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-6 py-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
       <div className="flex items-start justify-between gap-4">
@@ -119,13 +131,25 @@ export function InsuranceDefaultDetailPanel({
         <p className="mt-3 text-[14px] leading-[1.55] text-[#667085]">{selectedProduct.subtitle}</p>
       </div>
 
-      <a
-        href={`tel:${String(selectedProduct.phoneNumber || "").replace(/\D/g, "")}`}
-        className="mt-6 inline-flex h-[56px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
-      >
-        <Phone size={17} />
-        {selectedProduct.callToAction}
-      </a>
+      {phoneHref ? (
+        <a
+          href={phoneHref}
+          className="mt-6 inline-flex h-[56px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
+        >
+          <Phone size={17} />
+          {selectedProduct.callToAction}
+        </a>
+      ) : (
+        <button
+          type="button"
+          disabled
+          aria-disabled="true"
+          className="mt-6 inline-flex h-[56px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B9CCFF] px-4 text-[15px] font-semibold text-white opacity-70"
+        >
+          <Phone size={17} />
+          {selectedProduct.callToAction}
+        </button>
+      )}
 
       <p className="mt-4 text-center text-[12px] font-medium text-[#667085]">{selectedProduct.availability}</p>
 
@@ -208,6 +232,8 @@ export function InsuranceSponsoredDetailPanel({
   onCollapse,
   onViewFullDetails,
 }) {
+  const phoneHref = getPhoneHref(selectedProduct.phoneNumber);
+
   return (
     <div className="rounded-[24px] border border-[#E0E8F7] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:px-6">
       <div className="flex items-start justify-between gap-3">
@@ -250,13 +276,25 @@ export function InsuranceSponsoredDetailPanel({
         </p>
       </div>
 
-      <a
-        href={`tel:${String(selectedProduct.phoneNumber || "").replace(/\D/g, "")}`}
-        className="mt-5 inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
-      >
-        <Phone size={16} />
-        Call Now
-      </a>
+      {phoneHref ? (
+        <a
+          href={phoneHref}
+          className="mt-5 inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
+        >
+          <Phone size={16} />
+          Call Now
+        </a>
+      ) : (
+        <button
+          type="button"
+          disabled
+          aria-disabled="true"
+          className="mt-5 inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B9CCFF] px-4 text-[15px] font-semibold text-white opacity-70"
+        >
+          <Phone size={16} />
+          Call Now
+        </button>
+      )}
 
       <p className="mt-3 text-center text-[12px] text-[#677489]">
         {selectedProduct.phoneHours || "Available 7 AM – 10 PM (EST)"}

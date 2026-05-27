@@ -6,6 +6,7 @@ import { getHeroSuggestions, getSearchExperienceContent } from "@/lib/data/mockC
 import electronics from "./electronics";
 import fashion from "./fashion";
 import food from "./food";
+import debtRelief from "./debt-relief";
 import insurance from "./insurance";
 import movie from "./movie";
 import news from "./news";
@@ -40,6 +41,7 @@ export const CATEGORY_REGISTRY = {
   fashion,
   food,
   electronics,
+  "debt-relief": debtRelief,
   insurance,
   movie,
   skincare,
