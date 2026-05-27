@@ -376,7 +376,7 @@ export default function InsuranceDetailsPanel({
   content = null,
 }) {
   const router = useRouter();
-  const isSponsoredPicks = content?.resultMode === "sponsored-picks";
+  const isSponsoredPicks = String(content?.resultMode || "").startsWith("sponsored-picks");
 
   if (isSponsoredPicks && selectedProduct) {
     return (

@@ -104,10 +104,10 @@ function TopPickCard({ provider, isSelected, onSelect }) {
           onSelect(provider);
         }
       }}
-      className={`relative mt-4 grid w-full cursor-pointer gap-5 overflow-hidden rounded-[20px] border bg-white px-5 pb-6 pt-6 text-left shadow-[0_18px_44px_rgba(68,110,255,0.08)] outline-none transition focus-visible:ring-2 focus-visible:ring-[#4D7BFF] sm:px-7 lg:grid-cols-[230px_1fr_1.08fr_228px] lg:items-center ${
+      className={`relative mt-4 grid w-full cursor-pointer gap-5 overflow-hidden rounded-[20px] border  px-5 pb-6 pt-6 text-left shadow-[0_18px_44px_rgba(68,110,255,0.08)] outline-none transition focus-visible:ring-2 focus-visible:ring-[#4D7BFF] sm:px-7 lg:grid-cols-[230px_1fr_1.08fr_228px] lg:items-center ${
         isSelected
-          ? "border-[#4D7BFF] ring-1 ring-[#4D7BFF]"
-          : "border-[#D8E3FF] hover:border-[#91B2FF]"
+          ? "border-[#4D7BFF] ring-1 ring-[#4D7BFF] bg-[#F0F8FF] "
+          : "border-[#D8E3FF] hover:border-[#91B2FF] bg-white"
       }`}
     >
       <div className="absolute left-0 top-0 flex h-10 items-center overflow-hidden rounded-br-[20px] rounded-tl-[20px] bg-[#215CFF] pl-4 pr-5 text-[13px] font-semibold text-white shadow-[0_12px_28px_rgba(33,92,255,0.22)]">
@@ -196,7 +196,7 @@ function SecondaryProviderCard({ provider, isSelected, onSelect }) {
     <button
       type="button"
       onClick={() => onSelect(provider)}
-      className={`flex h-full min-h-[272px] flex-col items-start rounded-[20px] border bg-white px-6 py-5 text-left shadow-[0_10px_24px_rgba(15,23,42,0.04)] transition ${
+      className={`flex h-full  min-h-[272px] flex-col items-start rounded-[20px] border bg-white px-6 py-5 text-left shadow-[0_10px_24px_rgba(15,23,42,0.04)] transition ${
         isSelected
           ? "border-[#4D7BFF] ring-1 ring-[#4D7BFF]"
           : "border-[#E6ECF5] hover:border-[#BFD2FF]"
@@ -289,7 +289,7 @@ export default function InsuranceSponsoredPicksView({
         />
       </section>
 
-      <section className="mt-5">
+      <section className="py-5">
         <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#1D2433]">
           Other Top Providers
         </h3>

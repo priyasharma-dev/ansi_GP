@@ -444,6 +444,14 @@ const SPONSORED_TRIGGER_PHRASES = [
   "sponsored picks insurance",
 ];
 
+const SPONSORED_V2_TRIGGER_PHRASES = [
+  "sponsored auto insurance version 2",
+  "sponsored auto insurance version two",
+  "sponsored auto insurance v2",
+  "sponsored insurance version 2",
+  "sponsored insurance v2",
+];
+
 const RELATED_INSURANCE = [
   {
     title: "Life Insurance",
@@ -621,9 +629,16 @@ export function detectInsuranceResultMode(query = "", resolvedQuery = null) {
     resolvedQuery?.category === "insurance" ||
     /\b(?:auto|car|vehicle)\s+insurance\b/.test(normalized) ||
     /\binsurance\b/.test(normalized);
+  const hasSponsoredV2Signal = SPONSORED_V2_TRIGGER_PHRASES.some((signal) =>
+    normalized.includes(signal)
+  );
   const hasSponsoredPickSignal = SPONSORED_TRIGGER_PHRASES.some((signal) =>
     normalized.includes(signal)
   );
+
+  if (hasInsuranceLanguage && hasSponsoredV2Signal) {
+    return "sponsored-picks-v2";
+  }
 
   if (hasInsuranceLanguage && hasSponsoredPickSignal) {
     return "sponsored-picks";

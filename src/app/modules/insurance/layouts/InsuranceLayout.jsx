@@ -19,6 +19,8 @@ export default function InsuranceLayout({
   children,
   title = "Best cheap auto insurance in USA",
   contentInset,
+  contentWrapperClassName = "content-frame min-w-0 break-words",
+  contentWrapperStyle,
 }) {
   const layoutContentInset =
     contentInset ?? insuranceConfig.workspace?.centerContentInset ?? "";
@@ -29,6 +31,8 @@ export default function InsuranceLayout({
   const alignedFrameStyle = {
     paddingInline: `calc(var(--search-feed-side-padding, 24px) + ${layoutContentInset})`,
   };
+  const resolvedContentWrapperStyle =
+    contentWrapperStyle === undefined ? alignedFrameStyle : contentWrapperStyle;
 
   return (
     <div
@@ -75,8 +79,8 @@ export default function InsuranceLayout({
           </div>
           <div className="category-page-top-spacing relative w-full min-w-0 break-words">
             <div
-              className="content-frame min-w-0 break-words"
-              style={alignedFrameStyle}
+              className={contentWrapperClassName}
+              style={resolvedContentWrapperStyle}
             >
               {children}
             </div>
