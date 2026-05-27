@@ -8,10 +8,10 @@ export default function FashionInsights({ content }) {
   }
 
   return (
-    <div className="mb-10 w-full max-w-[1020px]">
-      <div className="overflow-hidden rounded-[24px] border border-white/70 bg-[linear-gradient(135deg,rgba(246,240,255,0.96),rgba(237,244,255,0.98),rgba(244,248,255,0.96))] px-6 py-6 shadow-[0_16px_34px_rgba(15,23,42,0.05)]">
+    <div className="mb-8 w-full">
+      <div className="overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white px-6 py-6 shadow-[0_18px_44px_rgba(86,123,255,0.06)]">
         <div className="flex min-w-0 items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/80 text-[#4F6EF7] shadow-sm">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F4F7FF] text-[#4F6EF7] shadow-[0_8px_22px_rgba(79,110,247,0.08)]">
             <ChartNoAxesCombined size={18} />
           </div>
           <div className="min-w-0">

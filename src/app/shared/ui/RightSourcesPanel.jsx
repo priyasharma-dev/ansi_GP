@@ -14,7 +14,9 @@ export default function RightSourcesPanel({
   questions = [],
 }) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const visibleItems = isExpanded ? items : items.slice(0, DEFAULT_VISIBLE_COUNT);
+  const visibleItems = isExpanded
+    ? items
+    : items.slice(0, DEFAULT_VISIBLE_COUNT);
   const shouldShowToggle = items.length > DEFAULT_VISIBLE_COUNT;
 
   return (
@@ -72,7 +74,10 @@ export default function RightSourcesPanel({
                     <p className="line-clamp-2 text-[12px] leading-5 text-[#344054]">
                       {question}
                     </p>
-                    <ChevronRight size={14} className="shrink-0 text-[#98A2B3]" />
+                    <ChevronRight
+                      size={14}
+                      className="shrink-0 text-[#98A2B3]"
+                    />
                   </div>
                 ))}
               </div>

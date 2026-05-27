@@ -6,15 +6,13 @@ import {
   TrendingUp,
   ChartNoAxesCombined,
   Users,
-  Link,
-  Star,
-  ChevronRight,
 } from "lucide-react";
 import { useState } from "react";
 
 import MovieCard from "./MovieCard";
 import PeopleReview from "./PeopleReview";
 import ExploreByMood from "./ExploreByMood";
+import RelatedMoviesCarousel from "./relatedMovieCrousel";
 
 function InsightCard({ title, body, icon: Icon }) {
   return (
@@ -31,13 +29,13 @@ function InsightCard({ title, body, icon: Icon }) {
 
 function PlatformPill({ logo, id }) {
   return (
-    <div className="flex min-h-[84px] min-w-0 items-center justify-center rounded-[18px] border border-[rgba(15,23,42,0.08)] bg-white px-4 py-4 shadow-[0_8px_20px_rgba(15,23,42,0.04)]">
+    <div className="flex min-h-21 min-w-0 items-center justify-center rounded-[18px] border border-[rgba(15,23,42,0.08)] bg-white px-4 py-4 shadow-[0_8px_20px_rgba(15,23,42,0.04)]">
       <img src={logo} alt={id} className="h-9 w-auto object-contain" />
     </div>
   );
 }
 
-export default function MovieResultsView({ content }) {
+export default function MovieResultsView({ content, onSelectProduct }) {
   const insightIcons = [TrendingUp, ChartNoAxesCombined, Users];
   const [expanded, setExpanded] = useState(false);
   const movies = expanded ? content.results : content.results.slice(0, 4);
@@ -62,7 +60,11 @@ export default function MovieResultsView({ content }) {
           {/* {(content.results || []).map((movie) => ( */}
 
           {movies.map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              onSelect={onSelectProduct}
+            />
           ))}
         </div>
 
@@ -103,11 +105,12 @@ export default function MovieResultsView({ content }) {
 
       <section>
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-          <div className="flex min-w-0  gap-3 items-center">
+          <div className="flex min-w-0 items-center gap-3">
             <h4 className="text-[20px] font-semibold text-[#111827]">
               Where to watch
             </h4>
-            <p className="mt-2 text-[14px] text-[#667085] items-center">
+
+            <p className="text-[14px] text-[#667085]">
               All platforms that have these movies
             </p>
           </div>
@@ -124,7 +127,7 @@ export default function MovieResultsView({ content }) {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[14px]   ">
+      {/* <section className="overflow-hidden rounded-[14px]   ">
         <div className="  py-4">
           <h4 className="text-[25px] font-semibold text-[#111827] flex items-center gap-2">
             {" "}
@@ -177,8 +180,8 @@ export default function MovieResultsView({ content }) {
             <ChevronRight />
           </div>
         </div>
-      </section>
-
+      </section> */}
+      <RelatedMoviesCarousel movies={movies} />
       <PeopleReview />
       <ExploreByMood />
     </div>

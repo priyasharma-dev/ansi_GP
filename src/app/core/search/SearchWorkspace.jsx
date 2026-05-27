@@ -21,22 +21,19 @@ export default function SearchWorkspace({
 }) {
   const hasQuery = Boolean(activeQuery?.trim());
   const activeCategory = resolvedQuery?.category || "generic";
-  const {
-    resetRightPanel,
-    setActiveCategory,
-    setDefaultRightPanelVisible,
-  } = useSearchUI();
+  const { resetRightPanel, setActiveCategory, setDefaultRightPanelVisible } =
+    useSearchUI();
   const categoryModule = useCategoryModule(activeCategory);
   const categoryContent = useMemo(
     () =>
       hasQuery
         ? categoryModule.getSearchExperienceContent(activeQuery, resolvedQuery)
         : null,
-    [activeQuery, categoryModule, hasQuery, resolvedQuery]
+    [activeQuery, categoryModule, hasQuery, resolvedQuery],
   );
   const heroSuggestions = useMemo(
     () => categoryModule.getHeroSuggestions(),
-    [categoryModule]
+    [categoryModule],
   );
   const searchWorkspaceConfig = categoryModule.config?.workspace || {};
   const shouldUseInsuranceWorkspaceDefaults =
@@ -58,7 +55,7 @@ export default function SearchWorkspace({
         contentTitle: categoryContent?.promptTitle,
         categoryLabel: categoryModule.label,
       }),
-    [activeQuery, categoryContent?.promptTitle, categoryModule.label]
+    [activeQuery, categoryContent?.promptTitle, categoryModule.label],
   );
   const hasSeenLoadingForQueryRef = useRef(false);
 
@@ -88,9 +85,7 @@ export default function SearchWorkspace({
       return;
     }
 
-    if (hasSeenLoadingForQueryRef.current) {
-      setDefaultRightPanelVisible(true);
-    }
+    setDefaultRightPanelVisible(true);
   }, [loading, setDefaultRightPanelVisible, shouldUseDefaultRightSidebar]);
 
   return (
@@ -126,7 +121,7 @@ export default function SearchWorkspace({
         </SearchAxisContainer>
       }
       thread={
-        <SearchAxisContainer className={threadContainerClass}>
+        <SearchAxisContainer className={`${threadContainerClass} min-h-0`}>
           <SearchConversation
             query={activeQuery}
             resolvedQuery={resolvedQuery}

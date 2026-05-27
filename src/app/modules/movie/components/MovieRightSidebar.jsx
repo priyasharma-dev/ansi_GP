@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Search } from "lucide-react";
+import { ExternalLink, Search, Bookmark } from "lucide-react";
 
 function SourceLogo({ label }) {
   if (label === "IMDb") {
@@ -45,21 +45,68 @@ function SourceLogo({ label }) {
 function SidebarCard({ children, className = "" }) {
   return (
     <section
-      className={`rounded-[26px] border border-[rgba(15,23,42,0.08)] bg-white p-5 shadow-[0_10px_24px_rgba(15,23,42,0.04)] ${className}`}
+      className={`rounded-[12px] border border-[#E3EBF7] bg-[#F2F5FB] p-5 shadow-[0_18px_44px_rgba(86,123,255,0.06)] ${className}`}
     >
       {children}
     </section>
   );
 }
 
-export default function MovieRightSidebar({ topSources = [], relatedSearches = [], collections = [], content }) {
+export default function MovieRightSidebar({
+  selectedProduct,
+  topSources = [],
+  relatedSearches = [],
+  collections = [],
+  content,
+}) {
   const lookedAtSites = content?.lookedAtSites || [];
+  const hasSelectedProduct = Boolean(selectedProduct);
 
   return (
-    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-transparent px-3 py-4 lg:px-6 lg:py-5">
-      <div className="flex-1 space-y-5 overflow-y-auto overflow-x-hidden">
+    <div className="flex h-full w-full min-w-0 flex-col overflow-hidden px-3 py-4 lg:px-6 lg:py-5">
+      <div className="flex-1 space-y-5 overflow-y-auto overflow-x-hidden scrollbar-none">
+        {hasSelectedProduct ? (
+          <SidebarCard>
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col min-w-0 items-start  gap-4">
+                {selectedProduct.image ? (
+                  <img
+                    src={selectedProduct.image}
+                    alt={selectedProduct.title}
+                    className="h-full w-full shrink-0 rounded-[14px] object-cover"
+                  />
+                ) : null}
+                <div className="min-w-0 flex-1">
+                  <h3 className="mt-2 text-[20px] font-semibold text-[#111827]">
+                    {selectedProduct.title}
+                  </h3>
+                  <p className="mt-1 text-[14px] text-[#667085]">
+                    {selectedProduct.subtitle || selectedProduct.brand}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3 text-[14px] text-[#111827]">
+                    {selectedProduct.price ? (
+                      <span className="font-semibold">
+                        {selectedProduct.price}
+                      </span>
+                    ) : null}
+                    {selectedProduct.reviews ? (
+                      <span>{selectedProduct.reviews}</span>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+
+              {selectedProduct.description ? (
+                <p className="text-[14px] leading-7 text-[#667085]">
+                  {selectedProduct.description}
+                </p>
+              ) : null}
+            </div>
+          </SidebarCard>
+        ) : null}
+
         <SidebarCard>
-          <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#111827]">
+          <h3 className="text-[20px]  font-semibold tracking-[-0.03em] text-[#111827] px-4 py-3">
             Looked at 8 sites
           </h3>
           <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -83,7 +130,9 @@ export default function MovieRightSidebar({ topSources = [], relatedSearches = [
                   <p className="text-[17px] font-medium leading-[1.45] text-[#111827]">
                     {source.title}
                   </p>
-                  <p className="mt-2 text-[14px] text-[#667085]">{source.domain}</p>
+                  <p className="mt-2 text-[14px] text-[#667085]">
+                    {source.domain}
+                  </p>
                 </div>
                 <div className="flex flex-col items-end gap-2">
                   <SourceLogo label={source.logo} />
@@ -95,7 +144,7 @@ export default function MovieRightSidebar({ topSources = [], relatedSearches = [
 
           <button
             type="button"
-            className="mt-5 inline-flex w-full items-center justify-center rounded-[18px] bg-[#F3F4F6] px-4 py-3 text-[15px] font-semibold text-[#344054]"
+            className="mt-5 inline-flex w-full items-center justify-center rounded-[14px] bg-[#d3d8e1] px-4 py-3 text-[15px] font-semibold text-[#111827]"
           >
             See all sources
           </button>
@@ -109,13 +158,15 @@ export default function MovieRightSidebar({ topSources = [], relatedSearches = [
             {relatedSearches.map((item) => (
               <div key={item} className="flex items-start gap-3">
                 <Search size={18} className="mt-1 shrink-0 text-[#667085]" />
-                <p className="text-[16px] leading-[1.55] text-[#344054]">{item}</p>
+                <p className="text-[16px] leading-[1.55] text-[#344054]">
+                  {item}
+                </p>
               </div>
             ))}
           </div>
           <button
             type="button"
-            className="mt-5 inline-flex w-full items-center justify-center rounded-[18px] bg-[#F3F4F6] px-4 py-3 text-[15px] font-semibold text-[#344054]"
+            className="mt-5 inline-flex w-full cursor-pointer items-center justify-center rounded-[14px] bg-[#d3d8e1] px-4 py-3 text-[15px] font-semibold text-[#111827]"
           >
             See more
           </button>
@@ -141,14 +192,16 @@ export default function MovieRightSidebar({ topSources = [], relatedSearches = [
                   <p className="max-w-[160px] text-[17px] font-semibold leading-[1.35] text-white">
                     {collection.title}
                   </p>
-                  <p className="mt-1 text-[13px] text-white/80">{collection.count}</p>
+                  <p className="mt-1 text-[13px] text-white/80">
+                    {collection.count}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
           <button
             type="button"
-            className="mt-5 inline-flex w-full items-center justify-center rounded-[18px] bg-[#F3F4F6] px-4 py-3 text-[15px] font-semibold text-[#344054]"
+            className="mt-5 inline-flex w-full cursor-pointer items-center justify-center rounded-[14px] bg-[#d3d8e1] px-4 py-3 text-[15px] font-semibold text-[#323336]"
           >
             View all collections
           </button>
@@ -163,8 +216,11 @@ export default function MovieRightSidebar({ topSources = [], relatedSearches = [
           </p>
           <button
             type="button"
-            className="mt-5 inline-flex w-full items-center justify-center rounded-[18px] bg-[#111827] px-4 py-3 text-[15px] font-semibold text-white"
+            className="mt-5 gap-2 cursor-pointer inline-flex w-full items-center justify-center rounded-[14px] bg-blue-100 px-4 py-3 text-[15px] font-semibold text-[#195cd0]"
           >
+            <span>
+              <Bookmark size={16} />
+            </span>
             Save search
           </button>
         </SidebarCard>

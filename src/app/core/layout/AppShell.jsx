@@ -99,9 +99,7 @@ export default function AppShell({ sidebar, children, rightPanel }) {
     : "0px";
   const mainSurfaceClassName =
     workspaceConfig.mainSurfaceClassName ||
-    (shouldUseInsuranceWorkspaceDefaults
-      ? "bg-white min-[1320px]:overflow-y-hidden"
-      : "");
+    (shouldUseInsuranceWorkspaceDefaults ? "bg-white" : "");
   const searchFeedSidePadding =
     workspaceConfig.searchFeedSidePadding ||
     (shouldUseInsuranceWorkspaceDefaults
@@ -114,6 +112,37 @@ export default function AppShell({ sidebar, children, rightPanel }) {
   const searchThreadMaxWidth =
     workspaceConfig.threadMaxWidth ||
     (shouldUseInsuranceWorkspaceDefaults ? "100%" : searchFeedMaxWidth);
+
+  const canAncestorConsumeWheel = useCallback(
+    (startNode, boundaryNode, deltaY) => {
+      let currentNode = startNode;
+
+      while (currentNode && currentNode !== boundaryNode) {
+        const { overflowY } = window.getComputedStyle(currentNode);
+
+        const isScrollableY =
+          (overflowY === "auto" || overflowY === "scroll") &&
+          currentNode.scrollHeight > currentNode.clientHeight + 1;
+
+        if (isScrollableY) {
+          const canScrollDown =
+            currentNode.scrollTop + currentNode.clientHeight <
+            currentNode.scrollHeight - 1;
+
+          const canScrollUp = currentNode.scrollTop > 0;
+
+          if ((deltaY > 0 && canScrollDown) || (deltaY < 0 && canScrollUp)) {
+            return true;
+          }
+        }
+
+        currentNode = currentNode.parentElement;
+      }
+
+      return false;
+    },
+    [],
+  );
   const handleDesktopPanelWheel = useCallback(
     (event) => {
       if (!isDesktop || !desktopPanelRef.current || !mainScrollRef.current) {
@@ -126,32 +155,13 @@ export default function AppShell({ sidebar, children, rightPanel }) {
         return;
       }
 
-      let currentNode =
+      const currentNode =
         event.target instanceof HTMLElement ? event.target : null;
-      let canScrollableAncestorConsumeWheel = false;
 
-      while (currentNode && currentNode !== desktopPanelRef.current) {
-        const { overflowY } = window.getComputedStyle(currentNode);
-        const isScrollableY =
-          (overflowY === "auto" || overflowY === "scroll") &&
-          currentNode.scrollHeight > currentNode.clientHeight + 1;
-
-        if (isScrollableY) {
-          const canScrollDown =
-            currentNode.scrollTop + currentNode.clientHeight <
-            currentNode.scrollHeight - 1;
-          const canScrollUp = currentNode.scrollTop > 0;
-
-          if ((deltaY > 0 && canScrollDown) || (deltaY < 0 && canScrollUp)) {
-            canScrollableAncestorConsumeWheel = true;
-            break;
-          }
-        }
-
-        currentNode = currentNode.parentElement;
-      }
-
-      if (canScrollableAncestorConsumeWheel) {
+      if (
+        currentNode &&
+        canAncestorConsumeWheel(currentNode, desktopPanelRef.current, deltaY)
+      ) {
         return;
       }
 
@@ -161,7 +171,7 @@ export default function AppShell({ sidebar, children, rightPanel }) {
         behavior: "auto",
       });
     },
-    [isDesktop],
+    [canAncestorConsumeWheel, isDesktop],
   );
 
   return (
@@ -169,7 +179,7 @@ export default function AppShell({ sidebar, children, rightPanel }) {
       data-right-panel-open={
         shouldShowDesktopPanel || shouldShowMobilePanel ? "true" : "false"
       }
-      className="flex h-screen min-h-screen w-full overflow-hidden bg-[#FAFAFC]"
+      className="flex h-screen min-h-0 w-full overflow-hidden bg-[#FAFAFC]"
       style={{
         "--shell-left-offset": leftOffset,
         "--shell-right-offset": rightOffset,
@@ -187,9 +197,9 @@ export default function AppShell({ sidebar, children, rightPanel }) {
 
       <main
         ref={mainScrollRef}
-        className={`relative z-0 h-screen flex-1 min-w-0 overflow-x-visible overflow-y-auto overscroll-y-contain ${mainSurfaceClassName}`}
+        className={`scrollbar-none relative z-0 h-full min-h-0 flex-1 min-w-0 overflow-x-visible overflow-y-auto overscroll-y-contain ${mainSurfaceClassName}`}
       >
-        <div className="flex w-full min-w-0 flex-col overflow-x-visible transition-all duration-300 ease-out">
+        <div className="flex min-h-full w-full min-w-0 flex-col overflow-x-visible transition-all duration-300 ease-out">
           {children}
         </div>
       </main>
@@ -229,7 +239,7 @@ export default function AppShell({ sidebar, children, rightPanel }) {
         <aside
           ref={desktopPanelRef}
           onWheel={handleDesktopPanelWheel}
-          className="sticky top-[105px] z-20 mt-[105px] ml-6 hidden h-[calc(100vh-129px)] w-[311px] self-start shrink-0 overflow-hidden rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white shadow-[0_4px_20px_rgba(15,23,42,0.03)] isolate lg:block"
+          className="sticky top-[105px] z-20 mt-[105px] ml-6 hidden h-[calc(100vh-129px)] w-[311px] self-start shrink-0 overflow-hidden   isolate lg:block"
         >
           <div className="relative z-10 h-full w-full min-w-0 overflow-hidden bg-transparent">
             {rightPanel}

@@ -49,7 +49,8 @@ export default function SearchResultStream({
   const ContentComponent = categoryModule.ContentComponent;
   const streamConfig = categoryModule.config?.stream || {};
   const streamContentInset = streamConfig.contentInset || "";
-  const shouldAlignToSearchFrame = category === "insurance";
+  const shouldAlignToSearchFrame =
+    category !== "generic" && category !== "clarification";
   const alignedContentFrameStyle = streamContentInset
     ? {
         paddingInline: `calc(var(--search-feed-side-padding, 24px) + ${streamContentInset})`,

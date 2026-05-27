@@ -24,9 +24,10 @@ export default function FashionProductCard({
       onClick={() => onSelect?.(product)}
       className="
         group relative w-full max-w-none shrink-0 cursor-pointer overflow-hidden
-        rounded-[22px] border border-[#E7E2E8] bg-white p-2.5
-        shadow-[0_8px_22px_rgba(15,23,42,0.04)]
-        transition-shadow duration-300
+        rounded-[24px] border border-[#E3EBF7] bg-white p-3
+        shadow-[0_10px_28px_rgba(15,23,42,0.05)]
+        transition-all duration-300
+        hover:-translate-y-1 hover:border-[#C7D6F8] hover:shadow-[0_18px_40px_rgba(68,110,255,0.08)]
       "
     >
       <div className="relative overflow-hidden rounded-[18px] bg-[#F6F6F8]">
@@ -58,7 +59,7 @@ export default function FashionProductCard({
           <Heart size={14} />
         </button>
 
-        <div className="absolute bottom-2.5 left-2.5 rounded-full bg-[#6F6258]/78 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+        <div className="absolute bottom-2.5 left-2.5 rounded-full bg-[#111827]/72 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
           {product.brand}
         </div>
 
