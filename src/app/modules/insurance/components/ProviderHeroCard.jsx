@@ -83,8 +83,8 @@ export default function ProviderHeroCard({ provider }) {
       : provider.detailSummary;
 
   return (
-    <section className="relative overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white px-5 py-5 shadow-[0_20px_56px_rgba(86,123,255,0.06)] sm:px-6 sm:py-6 lg:px-7">
-      <div className="pointer-events-none absolute -right-16 top-1/2 h-[260px] w-[260px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(87,127,255,0.16),rgba(87,127,255,0)_72%)] blur-2xl" />
+    <section className="relative overflow-hidden rounded-[24px]  bg-white px-5 py-5  sm:px-6 sm:py-6 lg:px-7">
+      <div className="pointer-events-none absolute -right-16 top-1/2 h-[260px] w-[260px] -translate-y-1/2 rounded-full  blur-2xl" />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-center xl:grid-cols-[minmax(0,1fr)_290px]">
         <div className="min-w-0">
@@ -117,7 +117,7 @@ export default function ProviderHeroCard({ provider }) {
         <HeroIllustration provider={provider} />
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <div className="mt-4 flex flex-wrap gap-2.5 ">
         {trustBadges.map((badge) => (
           <TrustPill key={badge.label} label={badge.label} icon={badge.icon} />
         ))}

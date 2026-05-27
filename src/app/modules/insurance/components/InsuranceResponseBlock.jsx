@@ -46,7 +46,7 @@ export default function InsuranceResponseBlock({
   currentTime,
   content,
 }) {
-  const isSponsoredPicks = content?.resultMode === "sponsored-picks";
+  const isSponsoredPicks = String(content?.resultMode || "").startsWith("sponsored-picks");
   const bodyInsetClass = "ml-7";
 
   return (

@@ -75,10 +75,10 @@ export default function CoverageSummary({ provider }) {
   const discounts = getDiscounts(provider);
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 md:space-y-6">
       <div>
         <SectionHeading>Coverage Options</SectionHeading>
-        <div className="mt-3 rounded-[24px] border border-[#E3EBF7] bg-white p-4 shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
+        <div className="mt-3 rounded-[24px] border border-[#E3EBF7] bg-white p-4 ">
           <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-6">
             {coverageOptions.map((item) => {
               const Icon = item.icon;
@@ -116,45 +116,48 @@ export default function CoverageSummary({ provider }) {
 
       <div>
         <SectionHeading>Discounts You Could Get</SectionHeading>
-        <div className="mt-3 rounded-[24px] border border-[#E3EBF7] bg-white p-4 shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
-          <div className="flex flex-wrap items-center gap-2.5 xl:flex-nowrap">
-            {discounts.map((item) => {
-              const Icon = item.icon;
+        <div className="mt-3 rounded-[24px] border border-[#E3EBF7] bg-gray-100 p-4 shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
+         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:flex-nowrap">
+  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:flex-nowrap">
+    {discounts.map((item) => {
+      const Icon = item.icon;
 
-              return (
-                <div
-                  key={`${provider.id}-${item.label}`}
-                  className="flex w-[104px] shrink-0 items-center gap-2.5 rounded-[16px] border border-[#EAF2EC] bg-[#FBFEFC] px-3 py-3 min-[1320px]:w-[118px]"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF8EF] text-[#46A66D]">
-                    <Icon size={16} />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-semibold leading-[1.3] text-[#101828] min-[1320px]:text-[12px]">
-                      {item.label}
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-[#667085] min-[1320px]:text-[12px]">
-                      {item.value}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+      return (
+        <div
+          key={`${provider.id}-${item.label}`}
+          className="flex items-center gap-2.5"
+        >
+          <span className="flex h-9 w-9 md:h-10 md:w-10 lg:h-13 lg:w-13 shrink-0 items-center justify-center rounded-full bg-[#EAF8EF] text-[#46A66D]">
+            <Icon className="h-5 w-5 lg:h-7 lg:w-7" />
+          </span>
 
-            <a
-              href={provider.websiteUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-[52px] items-center justify-center gap-1.5 rounded-[16px] px-3 text-[13px] font-semibold text-[#2558D8] transition hover:text-[#1F54D4] xl:ml-auto"
-            >
-              View all discounts
-              <ArrowRight size={15} />
-            </a>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold leading-[1.3] text-[#101828]">
+              {item.label}
+            </p>
+            <p className="mt-0.5 text-[12px] text-[#667085]">
+              {item.value}
+            </p>
           </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <a
+    href={provider.websiteUrl}
+    target="_blank"
+    rel="noreferrer"
+    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] font-semibold text-[#2558D8] transition hover:text-[#1F54D4]"
+  >
+    View all discounts
+    <ArrowRight size={15} />
+  </a>
+</div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-[20px] border border-[#D8E3FF] bg-[#EFF4FF] p-4 shadow-[0_16px_44px_rgba(86,123,255,0.08)] sm:flex-row sm:items-center sm:justify-between sm:px-5">
+      <div className="flex flex-col gap-3 rounded-[20px]  bg-[#F4F7FC] p-4  sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex items-center gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#DCE8FF] text-[#2558D8]">
             <MessageCircle size={20} />
@@ -173,7 +176,7 @@ export default function CoverageSummary({ provider }) {
           href={provider.websiteUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-[46px] shrink-0 items-center justify-center gap-2 rounded-[14px] border border-[#BFD2FF] bg-white px-6 text-[15px] font-semibold text-[#2558D8] transition hover:bg-[#F6F9FF]"
+          className="inline-flex h-[46px] lg:h-[50px] shrink-0 items-center justify-center gap-2 rounded-[14px] border border-[#BFD2FF] bg-[#F4F7FC] px-6 text-[15px] font-semibold text-[#2558D8] transition hover:bg-[#F6F9FF]"
         >
           Talk to an Expert
           <ArrowRight size={16} />

@@ -16,9 +16,24 @@ export default function SearchConversation({
   const activeCategory = resolvedQuery?.category || "generic";
   const categoryModule = useCategoryModule(activeCategory);
   const conversationConfig = categoryModule.config?.conversation || {};
+  const workspaceConfig = categoryModule.config?.workspace || {};
   const InlineSidebarComponent = categoryModule.InlineSidebar;
   const conversationRowClass = conversationConfig.rowClass || "";
   const contentColumnClass = conversationConfig.contentColumnClass || "";
+  const usesIntegratedResultSidebar = content?.resultMode === "sponsored-picks-v2";
+  const shouldAlignLoaderToContent =
+    activeCategory !== "generic" && activeCategory !== "clarification";
+  const loaderContentInset =
+    workspaceConfig.centerContentInset ??
+    (shouldAlignLoaderToContent ? "42px" : "");
+  const loaderFrameStyle = shouldAlignLoaderToContent
+    ? {
+        maxWidth: "min(80vw, var(--search-feed-max-width, 1060px))",
+        paddingInline: `calc(var(--search-feed-side-padding, 24px) + ${loaderContentInset})`,
+      }
+    : {
+        maxWidth: "min(80vw, 960px)",
+      };
   const [messageTime, setMessageTime] = useState("");
 
   useEffect(() => {
@@ -74,7 +89,7 @@ export default function SearchConversation({
           >
             <div className={`flex min-w-0 items-start ${conversationConfig.assistantRowClass || "gap-3"}`}>
               {loading ? (
-                <div className="min-w-0 flex-1 pt-1">
+                <div className="content-frame min-w-0 flex-1 pt-1" style={loaderFrameStyle}>
                   <AnsiTypingLoader />
                 </div>
               ) : (
@@ -87,7 +102,7 @@ export default function SearchConversation({
           </motion.div>
         </div>
 
-        {!loading && InlineSidebarComponent && content ? (
+        {!loading && !usesIntegratedResultSidebar && InlineSidebarComponent && content ? (
           <InlineSidebarComponent
             content={content}
             query={query}
