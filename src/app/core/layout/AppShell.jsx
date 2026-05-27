@@ -102,7 +102,7 @@ export default function AppShell({
   const mainSurfaceClassName =
     workspaceConfig.mainSurfaceClassName ||
     (shouldUseInsuranceWorkspaceDefaults
-      ? "bg-white min-[1320px]:overflow-y-hidden"
+      ? "bg-white"
       : "");
   const searchFeedSidePadding =
     workspaceConfig.searchFeedSidePadding ||
@@ -116,23 +116,11 @@ export default function AppShell({
   const searchThreadMaxWidth =
     workspaceConfig.threadMaxWidth ||
     (shouldUseInsuranceWorkspaceDefaults ? "100%" : searchFeedMaxWidth);
-  const handleDesktopPanelWheel = useCallback((event) => {
-    if (!isDesktop || !desktopPanelRef.current || !mainScrollRef.current) {
-      return;
-    }
 
-    const { deltaY } = event;
+  const canAncestorConsumeWheel = useCallback((startNode, boundaryNode, deltaY) => {
+    let currentNode = startNode;
 
-    if (!deltaY) {
-      return;
-    }
-
-    let currentNode = event.target instanceof HTMLElement
-      ? event.target
-      : null;
-    let canScrollableAncestorConsumeWheel = false;
-
-    while (currentNode && currentNode !== desktopPanelRef.current) {
+    while (currentNode && currentNode !== boundaryNode) {
       const { overflowY } = window.getComputedStyle(currentNode);
       const isScrollableY =
         (overflowY === "auto" || overflowY === "scroll") &&
@@ -145,15 +133,35 @@ export default function AppShell({
         const canScrollUp = currentNode.scrollTop > 0;
 
         if ((deltaY > 0 && canScrollDown) || (deltaY < 0 && canScrollUp)) {
-          canScrollableAncestorConsumeWheel = true;
-          break;
+          return true;
         }
       }
 
       currentNode = currentNode.parentElement;
     }
 
-    if (canScrollableAncestorConsumeWheel) {
+    return false;
+  }, []);
+
+  const handleDesktopPanelWheel = useCallback((event) => {
+    if (!isDesktop || !desktopPanelRef.current || !mainScrollRef.current) {
+      return;
+    }
+
+    const { deltaY } = event;
+
+    if (!deltaY) {
+      return;
+    }
+
+    const currentNode = event.target instanceof HTMLElement
+      ? event.target
+      : null;
+
+    if (
+      currentNode &&
+      canAncestorConsumeWheel(currentNode, desktopPanelRef.current, deltaY)
+    ) {
       return;
     }
 
@@ -162,14 +170,14 @@ export default function AppShell({
       top: deltaY,
       behavior: "auto",
     });
-  }, [isDesktop]);
+  }, [canAncestorConsumeWheel, isDesktop]);
 
   return (
     <div
       data-right-panel-open={
         shouldShowDesktopPanel || shouldShowMobilePanel ? "true" : "false"
       }
-      className="flex h-screen min-h-screen w-full overflow-hidden bg-[#FAFAFC]"
+      className="flex h-screen min-h-0 w-full overflow-hidden bg-[#FAFAFC]"
       style={{
         "--shell-left-offset": leftOffset,
         "--shell-right-offset": rightOffset,
@@ -187,9 +195,9 @@ export default function AppShell({
 
       <main
         ref={mainScrollRef}
-        className={`relative z-0 h-screen flex-1 min-w-0 overflow-x-visible overflow-y-auto overscroll-y-contain ${mainSurfaceClassName}`}
+        className={`scrollbar-none relative z-0 h-full min-h-0 flex-1 min-w-0 overflow-x-visible overflow-y-auto overscroll-y-contain ${mainSurfaceClassName}`}
       >
-        <div className="flex w-full min-w-0 flex-col overflow-x-visible transition-all duration-300 ease-out">
+        <div className="flex min-h-full w-full min-w-0 flex-col overflow-x-visible transition-all duration-300 ease-out">
           {children}
         </div>
       </main>

@@ -8,22 +8,22 @@ export default function FashionSupplementalContent({ content }) {
   }
 
   return (
-    <div className="mt-10 space-y-10">
-      <div className="border-t border-[#D8DCE4]" />
+    <div className="mt-8 space-y-8">
+      <div className="border-t border-[#E3EBF7]" />
 
       <div className="max-w-[960px]">
-        <p className="text-[16px] leading-8 text-[#28303E]">
+        <p className="text-[15px] leading-7 text-[#4B5568]">
           {content.sections[1]?.description}
         </p>
       </div>
 
-      <div className="border-t border-[#D8DCE4]" />
+      <div className="border-t border-[#E3EBF7]" />
 
       <div className="max-w-[960px]">
-        <h4 className="text-[20px] font-semibold tracking-[-0.02em] text-[#151922]">
+        <h4 className="text-[20px] font-semibold tracking-[-0.02em] text-[#111827]">
           💡 {content.styleTips.title}
         </h4>
-        <ul className="mt-6 space-y-2 text-[16px] leading-8 text-[#202633]">
+        <ul className="mt-5 space-y-2 text-[15px] leading-7 text-[#344054]">
           {content.styleTips.bullets.map((tip) => (
             <li key={tip} className="break-words">
               • {tip}
@@ -32,7 +32,7 @@ export default function FashionSupplementalContent({ content }) {
         </ul>
       </div>
 
-      <div className="border-t border-[#D8DCE4]" />
+      <div className="border-t border-[#E3EBF7]" />
 
       <FashionSourcesReferences
         sources={content.sourcesRow}
