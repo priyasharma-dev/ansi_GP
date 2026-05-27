@@ -6,6 +6,7 @@ import {
   Plus,
   Sparkles,
 } from "lucide-react";
+import Image from "next/image";
 
 export default function Sidebar() {
   const router = useRouter();
@@ -18,7 +19,8 @@ export default function Sidebar() {
         aria-label="Go to home"
         className="flex h-10 w-10 items-center justify-center rounded-full text-[#3267EB] transition hover:bg-white"
       >
-        <Sparkles size={18} strokeWidth={2.2} />
+        <Image src="/iconansi.png" alt="Ansi logo" width={40} height={40} />
+        {/* <Sparkles size={18} strokeWidth={2.2} /> */}
       </button>
 
       <div className="mt-8 flex flex-col items-center gap-6">

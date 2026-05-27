@@ -151,8 +151,18 @@ function PlatformBadge({ tone, label }) {
   );
 }
 
-export default function MovieCard({ movie }) {
+export default function MovieCard({
+  movie,
+  onSelect,
+}) {
+  const handleSelect = () => {
+    if (typeof onSelect === "function") {
+      onSelect(movie);
+    }
+  };
+
   return (
+<<<<<<< HEAD
     // <article className="relative overflow-hidden rounded-[14px] border border-[rgba(15,23,42,0.08)] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
     //   <div className="flex min-w-0 flex-col gap-5 p-4 sm:flex-row sm:p-5">
     //     <div className="relative h-[260px] w-full shrink-0 overflow-hidden rounded-[18px] bg-[#0F172A] sm:w-[150px]">
@@ -240,6 +250,22 @@ export default function MovieCard({ movie }) {
     <article className="overflow-hidden max-w-[1400px] w-full rounded-[14px] border border-[rgba(15,23,42,0.08)]  shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
       <div className="flex flex-col gap-5  md:flex-row">
         <div className="relative h-[260px] w-full overflow-hidden  rounded-[14px]  md:h-auto md:w-[210px]">
+=======
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={handleSelect}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleSelect();
+        }
+      }}
+      className="relative cursor-pointer overflow-hidden rounded-[26px] border border-[rgba(15,23,42,0.08)] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]"
+    >
+      <div className="flex min-w-0 flex-col gap-5 p-4 sm:flex-row sm:p-5">
+        <div className="relative h-[220px] w-full shrink-0 overflow-hidden rounded-[18px] bg-[#0F172A] sm:w-[150px]">
+>>>>>>> main
           <img
             src={movie.image}
             alt={movie.title}

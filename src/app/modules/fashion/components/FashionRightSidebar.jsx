@@ -146,6 +146,7 @@ export default function FashionRightSidebar({
   isExpanded = false,
   onClose,
   onToggleExpand,
+  showExpandButton = true,
   selectedProduct,
   topRatedProducts = [],
   topWebsites = [],
@@ -167,14 +168,16 @@ export default function FashionRightSidebar({
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <button
-              type="button"
-              onClick={onToggleExpand}
-              aria-label={isExpanded ? "Collapse details panel" : "Expand details panel"}
-              className="hidden h-[48px] w-[48px] items-center justify-center rounded-full border border-[#E1E7F0] bg-white text-[#556070] transition hover:bg-[#F7F9FC] lg:flex"
-            >
-              {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
-            </button>
+            {showExpandButton ? (
+              <button
+                type="button"
+                onClick={onToggleExpand}
+                aria-label={isExpanded ? "Collapse details panel" : "Expand details panel"}
+                className="hidden h-[48px] w-[48px] items-center justify-center rounded-full border border-[#E1E7F0] bg-white text-[#556070] transition hover:bg-[#F7F9FC] lg:flex"
+              >
+                {isExpanded ? <Minimize2 size={20} /> : <Maximize2 size={20} />}
+              </button>
+            ) : null}
             <button
               type="button"
               onClick={onClose}
