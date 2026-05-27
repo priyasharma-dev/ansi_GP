@@ -99,7 +99,7 @@ export default function ResizableRightSidebar({
 
   return (
     <div
-      className={`relative h-full shrink-0 overflow-visible ${className}`}
+      className={`relative h-full shrink-0 overflow-visible ${isDragging ? "" : "transition-[width] duration-300 ease-in-out"} ${className}`}
       style={{ width: `${width}px` }}
     >
       <div
@@ -108,19 +108,35 @@ export default function ResizableRightSidebar({
         aria-label="Resize sidebar"
         onMouseDown={handleResizeStart}
         onTouchStart={handleResizeStart}
-        onDoubleClick={() => onWidthChange?.(clamp(360, minWidth, maxWidth))}
+        onDoubleClick={() => onWidthChange?.(clamp(311, minWidth, maxWidth))}
         className="group absolute -left-2 top-0 z-30 h-full w-4 cursor-col-resize touch-none"
       >
         <div
           className={`absolute left-1/2 top-0 h-full -translate-x-1/2 rounded-full transition-all duration-200 ${
             isDragging
               ? "w-[3px] bg-[#2563EB]"
-              : "w-[2px] bg-transparent group-hover:bg-[#B9C7E5]"
+              : "w-[3px] bg-transparent group-hover:bg-[#B9C7E5]"
           }`}
         />
+        <div
+          className={`absolute left-1/2 top-1/2 flex h-12 w-3 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[#D7E3F8] bg-white/96 shadow-[0_8px_18px_rgba(15,23,42,0.08)] transition-all duration-200 ${
+            isDragging
+              ? "opacity-100 ring-1 ring-[#AFC7FF]"
+              : "opacity-0 group-hover:opacity-100"
+          }`}
+        >
+          <div className="flex flex-col gap-1">
+            {Array.from({ length: 3 }).map((_, index) => (
+              <span
+                key={index}
+                className="h-[3px] w-[3px] rounded-full bg-[#9CB2D9]"
+              />
+            ))}
+          </div>
+        </div>
       </div>
 
-      <div className="h-full overflow-hidden rounded-l-[32px] border border-[#E6ECF5] bg-white shadow-[0_18px_44px_rgba(15,23,42,0.08)]">
+      <div className="h-full overflow-hidden rounded-[32px] border border-[rgba(0,0,0,0.10)] bg-white shadow-[0_4px_20px_0_rgba(0,0,0,0.03)]">
         {children}
       </div>
     </div>

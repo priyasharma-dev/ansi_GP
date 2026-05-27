@@ -14,7 +14,16 @@ import { Paperclip, Search, ArrowUp } from "lucide-react";
  * .content-frame centres + caps the pill at --search-feed-max-width,
  * matching the feed cards above it exactly.
  */
-export default function FloatingBottomSearch({ value, setValue, onSearch }) {
+export default function FloatingBottomSearch({
+  value,
+  setValue,
+  onSearch,
+  contentInset = "",
+}) {
+  const alignedFrameMaxWidth = contentInset
+    ? "calc(100vw - var(--shell-left-offset, 0px) - var(--floating-search-right-offset, var(--shell-right-offset, 0px)) - var(--search-feed-side-padding, 24px) - var(--search-feed-side-padding, 24px))"
+    : undefined;
+
   return (
     <motion.div
       initial={{ y: 32, opacity: 0 }}
@@ -23,7 +32,15 @@ export default function FloatingBottomSearch({ value, setValue, onSearch }) {
       className="floating-search-anchor"
     >
       {/* content-frame centres the pill, same cap as feed cards */}
-      <div className="content-frame">
+      <div
+        className="content-frame"
+        style={{
+          maxWidth: alignedFrameMaxWidth,
+          paddingInline: contentInset
+            ? `calc(var(--search-feed-side-padding, 24px) + ${contentInset})`
+            : undefined,
+        }}
+      >
         <div className="pointer-events-auto w-full">
           <div className="flex w-full items-center gap-3 rounded-full border border-[#DFE5F0] bg-white/95 px-4 py-3 shadow-[0_20px_50px_rgba(15,23,42,0.12)] backdrop-blur-2xl sm:px-5">
 

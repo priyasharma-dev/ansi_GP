@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo } from "react";
+import { Suspense, useLayoutEffect, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
 import { useSearchUI } from "@/app/core/state/SearchUIContext";
@@ -22,7 +22,7 @@ function InsuranceComparisonRouteContent() {
     [query, resolvedQuery]
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setActiveCategory("insurance");
     resetRightPanel();
   }, [resetRightPanel, setActiveCategory]);

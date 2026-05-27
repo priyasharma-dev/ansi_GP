@@ -6,8 +6,8 @@ import MovieCard from "./MovieCard";
 
 function InsightCard({ title, body, icon: Icon }) {
   return (
-    <div className="flex min-w-0 items-start gap-4 border-r border-[rgba(15,23,42,0.08)] px-5 py-5 last:border-r-0 max-md:border-r-0">
-      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#F4F6FF] text-[#4F46E5]">
+    <div className="flex min-w-0 items-start gap-4 border-r border-[#E3EBF7] px-5 py-5 last:border-r-0 max-md:border-r-0">
+      <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-[#F4F7FF] text-[#4F46E5]">
         <Icon size={20} />
       </span>
       <p className="text-[15px] leading-[1.65] text-[#475467]">
@@ -19,7 +19,7 @@ function InsightCard({ title, body, icon: Icon }) {
 
 function PlatformPill({ label }) {
   return (
-    <div className="flex min-h-[84px] min-w-0 items-center justify-center rounded-[22px] border border-[rgba(15,23,42,0.08)] bg-white px-4 py-4 shadow-[0_8px_20px_rgba(15,23,42,0.04)]">
+    <div className="flex min-h-[84px] min-w-0 items-center justify-center rounded-[22px] border border-[#E3EBF7] bg-white px-4 py-4 shadow-[0_10px_28px_rgba(15,23,42,0.05)]">
       <span className="text-center text-[18px] font-semibold tracking-[-0.03em] text-[#111827]">
         {label}
       </span>
@@ -27,7 +27,10 @@ function PlatformPill({ label }) {
   );
 }
 
-export default function MovieResultsView({ content }) {
+export default function MovieResultsView({
+  content,
+  onSelectProduct,
+}) {
   const insightIcons = [Sparkles, TrendingUp, Users];
 
   return (
@@ -45,7 +48,11 @@ export default function MovieResultsView({ content }) {
 
         <div className="mt-5 space-y-4">
           {(content.results || []).map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              onSelect={onSelectProduct}
+            />
           ))}
         </div>
 
@@ -60,8 +67,8 @@ export default function MovieResultsView({ content }) {
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-[26px] border border-[rgba(99,102,241,0.12)] bg-[#F8FAFF]">
-        <div className="border-b border-[rgba(15,23,42,0.06)] px-5 py-4">
+      <section className="overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white shadow-[0_18px_44px_rgba(86,123,255,0.06)]">
+        <div className="border-b border-[#E3EBF7] px-5 py-4">
           <h4 className="text-[18px] font-semibold text-[#111827]">What ANSI noticed</h4>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3">
@@ -95,6 +102,7 @@ export default function MovieResultsView({ content }) {
           ))}
         </div>
       </section>
+      
     </div>
   );
 }

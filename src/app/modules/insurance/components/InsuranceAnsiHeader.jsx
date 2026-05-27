@@ -13,7 +13,7 @@ export default function InsuranceAnsiHeader({
   return (
     <div className={`flex items-start gap-3 ${className}`}>
       <Image
-        src="/iconansi.svg"
+        src="/iconansi.png"
         alt="ANSI"
         width={iconSize}
         height={iconSize}

@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalLink, Globe } from "lucide-react";
+import { ArrowUpRight, Globe2 } from "lucide-react";
 import SourcePreviewTooltip from "./SourcePreviewTooltip";
 
 function WebsiteLogo({ website }) {
@@ -46,7 +46,10 @@ function WebsiteLogo({ website }) {
   if (website.logoStyle === "farmers") {
     return (
       <div className="flex items-center gap-1.5">
-        <div className="h-[14px] w-[14px] rounded-[2px] border border-[#0033A0] bg-white" />
+        <div className="relative h-[14px] w-[14px]">
+          <span className="absolute inset-x-[2px] top-0 h-[5px] rounded-t-[2px] border border-[#E5484D] border-b-0 bg-white" />
+          <span className="absolute inset-x-0 bottom-0 h-[8px] rounded-[2px] border border-[#E5484D] bg-white" />
+        </div>
         <span className="text-[14px] font-bold tracking-[-0.35px] text-[#0033A0]">
           FARMERS
         </span>
@@ -70,8 +73,11 @@ function WebsiteLogo({ website }) {
   if (website.logoStyle === "travelers") {
     return (
       <div className="flex items-center gap-1.5">
-        <div className="h-[14px] w-[14px] rounded-[2px] border border-[#111827] bg-white" />
-        <span className="text-[14px] font-bold tracking-[0.7px] text-[#101828]">
+        <div className="relative h-[14px] w-[14px]">
+          <span className="absolute inset-x-0 top-[1px] h-[6px] rounded-t-full bg-[#E5484D]" />
+          <span className="absolute left-1/2 top-[6px] h-[6px] w-[1.5px] -translate-x-1/2 bg-[#101828]" />
+        </div>
+        <span className="text-[14px] font-bold tracking-[0.5px] text-[#101828]">
           TRAVELERS
         </span>
       </div>
@@ -90,12 +96,12 @@ export default function AutoInsuranceWebsitesPanel({
   websites = [],
 }) {
   return (
-    <div className="rounded-[32px] border border-[rgba(0,0,0,0.10)] bg-white p-[25px] shadow-[0_4px_10px_rgba(0,0,0,0.03)]">
-      <div className="flex items-center gap-4">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E8F0FE] text-[#0B57D0]">
-          <Globe size={18} />
+    <div className="flex h-[432px] max-h-[calc(100vh-137px)] w-full min-w-0 flex-col rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-5 py-5 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
+      <div className="flex items-start gap-4">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2563EB]">
+          <Globe2 size={20} strokeWidth={1.9} />
         </div>
-        <div className="text-[15px] font-semibold leading-[18.75px] text-[#101828]">
+        <div className="pt-0.5 text-[15px] font-semibold leading-[19px] tracking-[-0.02em] text-[#101828]">
           {title.split("Auto ").length > 1 ? (
             <>
               <p>{title.split("Auto ")[0]}Auto</p>
@@ -107,29 +113,26 @@ export default function AutoInsuranceWebsitesPanel({
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-5 flex-1 overflow-y-auto overflow-x-visible pr-1">
         {websites.map((website, index) => (
           <a
             key={`${website.rank}-${website.name}`}
             href={website.url}
             target="_blank"
             rel="noreferrer"
-            className={`group relative flex items-start justify-between gap-3 py-3 ${
-              index < websites.length - 1 ? "border-b border-[#F3F4F6]" : ""
+            className={`group relative flex items-center justify-between gap-3 py-4 ${
+              index < websites.length - 1 ? "border-b border-[#F0F2F5]" : ""
             }`}
           >
-            <div className="flex min-w-0 items-start gap-4">
-              <div className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#E8F0FE] text-[12px] font-medium text-[#0B57D0]">
+            <div className="flex min-w-0 items-center gap-4">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[12px] font-semibold text-[#2563EB]">
                 {website.rank}
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex items-center gap-1.5">
                 <WebsiteLogo website={website} />
-                <p className="mt-1 text-[12px] leading-5 text-[#667085]">
-                  {website.description}
-                </p>
               </div>
             </div>
-            <ExternalLink size={16} className="mt-1 shrink-0 text-[#2563EB]" />
+            <ArrowUpRight size={16} className="shrink-0 text-[#2563EB]" strokeWidth={2.1} />
             <SourcePreviewTooltip
               label={website.name}
               url={website.url}
@@ -144,7 +147,7 @@ export default function AutoInsuranceWebsitesPanel({
         href="https://www.nerdwallet.com/insurance/auto/car-insurance"
         target="_blank"
         rel="noreferrer"
-        className="mt-4 inline-flex w-full items-center justify-center rounded-[24px] border border-[#D1D5DC] px-4 py-[11px] text-[14px] font-medium text-[#0B57D0]"
+        className="mt-5 inline-flex h-[44px] w-full items-center justify-center rounded-full border border-[#D0D5DD] px-4 text-[15px] font-medium text-[#2563EB]"
       >
         View All Websites
       </a>

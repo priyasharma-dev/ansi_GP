@@ -14,9 +14,29 @@ function PlatformBadge({ tone, label }) {
   return <span className="text-[24px] font-bold tracking-[-0.03em] text-[#1D4ED8]">prime video</span>;
 }
 
-export default function MovieCard({ movie }) {
+export default function MovieCard({
+  movie,
+  onSelect,
+}) {
+  const handleSelect = () => {
+    if (typeof onSelect === "function") {
+      onSelect(movie);
+    }
+  };
+
   return (
-    <article className="relative overflow-hidden rounded-[26px] border border-[rgba(15,23,42,0.08)] bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)]">
+    <article
+      role="button"
+      tabIndex={0}
+      onClick={handleSelect}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          handleSelect();
+        }
+      }}
+      className="relative cursor-pointer overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white shadow-[0_10px_28px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C7D6F8] hover:shadow-[0_18px_40px_rgba(68,110,255,0.08)]"
+    >
       <div className="flex min-w-0 flex-col gap-5 p-4 sm:flex-row sm:p-5">
         <div className="relative h-[220px] w-full shrink-0 overflow-hidden rounded-[18px] bg-[#0F172A] sm:w-[150px]">
           <img

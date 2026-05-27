@@ -593,7 +593,7 @@ function getInsuranceSectionCopy(focus) {
       description: "Providers suited for drivers who need coverage quickly with fast quotes and faster activation.",
     },
     default: {
-      title: "Top affordable insurance providers",
+      title: "Top Affordable Auto Insurance Providers",
       description: "Top picks based on affordability, coverage value & customer trust.",
     },
   };

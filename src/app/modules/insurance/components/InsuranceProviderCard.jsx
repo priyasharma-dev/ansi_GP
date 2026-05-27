@@ -2,34 +2,55 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
-import { useRouter } from "next/navigation";
 
 import { fadeUpTransition, fadeUpVariants } from "@/app/shared/motion/fadeUp";
-import { getInsuranceDetailUrl } from "../routing/variation.js";
 
 function LogoMark({ provider }) {
   if (provider.logoStyle === "geico") {
     return (
-      <div className="text-[22px] font-extrabold tracking-[-0.5px] text-[#1E40AF]">
+      <div className="text-[23.173px] font-black leading-[34.76px] tracking-[-0.05em] text-[#1E40AF]">
         GEICO
       </div>
     );
   }
   if (provider.logoStyle === "statefarm") {
     return (
-      <div className="text-[20px] font-bold text-[#DC2626]">StateFarm</div>
+      <div className="flex items-center gap-[5.793px]">
+        <div className="relative h-[21.242px] w-[21.242px] shrink-0">
+          <span className="absolute left-0 top-[4px] h-[8px] w-[8px] rounded-full bg-[#DC2626]" />
+          <span className="absolute right-0 top-[4px] h-[8px] w-[8px] rounded-full bg-[#DC2626]" />
+          <span className="absolute left-1/2 top-[10px] h-[8px] w-[8px] -translate-x-1/2 rounded-full bg-[#DC2626]" />
+        </div>
+        <div className="text-[18.346px] font-bold leading-[27.518px] tracking-[-0.025em] text-[#DC2626]">
+          StateFarm
+        </div>
+      </div>
     );
   }
   if (provider.logoStyle === "progressive") {
     return (
-      <div className="text-[15px] font-extrabold italic tracking-wide text-[#1D4ED8]">
+      <div className="text-[20px] font-black italic leading-[29px] tracking-[0.02em] text-[#1D4ED8]">
         PROGRESSIVE
       </div>
     );
   }
+  if (provider.logoStyle === "usaa") {
+    return (
+      <div className="flex items-center gap-[5.793px]">
+        <div className="space-y-[1.93px]">
+          <span className="block h-[3.862px] w-[15.449px] rounded-full bg-[#1E3A8A]" />
+          <span className="block h-[3.862px] w-[15.449px] rounded-full bg-[#1E3A8A]" />
+          <span className="block h-[3.862px] w-[15.449px] rounded-full bg-[#1E3A8A]" />
+        </div>
+        <div className="text-[20px] font-black leading-[32px] tracking-[-0.04em] text-[#1E3A8A]">
+          USAA
+        </div>
+      </div>
+    );
+  }
   return (
-    <div className="text-[22px] font-extrabold tracking-[-0.5px] text-[#1E3A8A]">
-      USAA
+    <div className="text-[21px] font-bold tracking-[-0.03em] text-[#2558D8]">
+      Allstate
     </div>
   );
 }
@@ -39,87 +60,75 @@ export default function InsuranceProviderCard({
   index = 0,
   onSelect,
   isSelected = false,
-  query = "best cheap auto insurance in USA",
 }) {
-  const router = useRouter();
-
   return (
     <motion.article
       variants={fadeUpVariants}
       initial="initial"
       animate="animate"
-      whileHover={{ y: -2 }}
       transition={fadeUpTransition(index * 0.04, 0.28)}
       onClick={() => onSelect?.(product)}
       data-selected={isSelected ? "true" : "false"}
-      className={`group relative flex h-full min-h-[316px] min-w-0 cursor-pointer flex-col justify-between rounded-[16px] border bg-white px-[20px] pb-[18px] pt-[20px] transition-all duration-200 ${isSelected
-          ? "border-[2px] border-[#2563EB] shadow-[0_4px_16px_rgba(37,99,235,0.15)]"
-          : "border border-[#e5e7eb] hover:border-[#93B3F8] shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
-        }`}
+      className={`group relative flex min-h-[362px] min-w-0 cursor-pointer flex-col rounded-[24px] border bg-white px-6 pb-4 pt-5 transition-[border-color,box-shadow,transform] duration-200 ${
+        isSelected
+          ? "border-[#6E97FF] shadow-[0_10px_24px_rgba(37,99,235,0.10)]"
+          : "border-[rgba(15,23,42,0.10)] shadow-[0_3px_10px_rgba(15,23,42,0.03)] hover:border-[#BFD3FF] hover:shadow-[0_10px_20px_rgba(15,23,42,0.06)]"
+      }`}
     >
-      {/* Rank + Logo */}
-      <div className="flex min-h-[44px] w-full items-center gap-[32px]">
-        <div
-          className={`flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${isSelected
-              ? "bg-[#2563EB] text-white"
-              : "bg-[#DBEAFE] text-[#1D4ED8]"
-            }`}
-        >
-          {product.rank}
-        </div>
-
-        <div className="flex min-w-0 items-center">
-          <LogoMark provider={product} />
-        </div>
+      <div
+        className={`absolute left-4 top-4 flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-semibold ${
+          isSelected ? "bg-[#2563EB] text-white" : "bg-[#EEF4FF] text-[#2563EB]"
+        }`}
+      >
+        {product.rank}
       </div>
 
-      <div className="mt-[10px] flex min-w-0 flex-1 flex-col items-start text-left">
+      <div className="flex min-h-[72px] w-full items-center justify-center px-2 pb-3 pt-5">
+        <LogoMark provider={product} />
+      </div>
 
+      <div className="inline-flex self-center rounded-full bg-[#EEF4FF] px-3 py-1 text-[11px] font-semibold leading-[16px] text-[#2563EB]">
+        {product.label}
+      </div>
 
-        {/* Label pill */}
-        <div className="mt-[10px] inline-flex items-center rounded-full bg-[#EFF6FF] px-[12px] py-[3px] text-[11px] font-medium text-[#1D4ED8]">
-          {product.label}
-        </div>
+      <div className="mt-6 flex items-end gap-1.5">
+        <p className="text-[32px] font-semibold leading-none tracking-[-0.05em] text-[#101828]">
+          {product.priceValue}
+        </p>
+        <p className="pb-[5px] text-[15px] font-medium leading-none text-[#667085]">
+          {product.priceSuffix}
+        </p>
+      </div>
 
-        {/* Price */}
-        <div className="mt-[14px]">
-          <div className="flex items-end gap-[3px]">
-            <p className="text-[28px] font-bold leading-none tracking-[-0.5px] text-[#111827]">
-              {product.priceValue}
-            </p>
-            <p className="pb-[3px] text-[14px] text-[#6B7280]">
-              {product.priceSuffix}
-            </p>
+      <p className="mt-1 text-[13px] font-medium leading-[20px] text-[#98A2B3]">
+        Est. monthly rate
+      </p>
+
+      <div className="mt-6 w-full space-y-3">
+        {(product.highlights || product.coverageHighlights || []).slice(0, 3).map((highlight) => (
+          <div key={`${product.id}-${highlight}`} className="flex items-start gap-2.5 text-left">
+            <span className="mt-[2px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EAFBF0] text-[#22C55E]">
+              <Check size={11} strokeWidth={2.6} />
+            </span>
+            <span className="text-[13px] leading-[20px] text-[#344054]">{highlight}</span>
           </div>
-          <p className="mt-[3px] text-[11px] text-[#9CA3AF]">Est. monthly rate</p>
-        </div>
-
-        {/* Highlights — left-aligned */}
-        <div className="mt-[14px] flex flex-col gap-[8px]">
-          {product.highlights.map((highlight) => (
-            <div
-              key={`${product.id}-${highlight}`}
-              className="flex items-center gap-[7px] text-[12px] text-[#374151]"
-            >
-              <Check size={13} className="shrink-0 text-[#16A34A]" strokeWidth={2.5} />
-              <span>{highlight}</span>
-            </div>
-          ))}
-        </div>
+        ))}
       </div>
 
-      {/* CTA button — full-width, rectangular rounded */}
       <button
         type="button"
-        onClick={(e) => {
-          e.stopPropagation();
-          router.push(getInsuranceDetailUrl(query, product.id));
+        onClick={(event) => {
+          event.stopPropagation();
+          onSelect?.(product);
         }}
-        className={`mt-[18px] inline-flex w-full items-center justify-center gap-[6px] rounded-[8px] border px-[16px] py-[10px] text-[13px] font-medium text-[#2563EB] transition hover:bg-[#EFF6FF] ${isSelected ? "border-[#2563EB]" : "border-[#D1D5DB] hover:border-[#93B3F8]"
-          }`}
+        className={`mt-2 md:mt-3 xl:mt-5 inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-[10px] border text-[15px] font-semibold transition ${
+          isSelected
+            ? "border-[#6E97FF] bg-[#F8FBFF] text-[#2563EB]"
+            : "border-[#C8DAFF] bg-white text-[#2563EB] hover:bg-[#F8FBFF]"
+        }`}
       >
         View Details
-        <ArrowRight size={14} />
+        <ArrowRight size={15} strokeWidth={2} />
       </button>
     </motion.article>
   );

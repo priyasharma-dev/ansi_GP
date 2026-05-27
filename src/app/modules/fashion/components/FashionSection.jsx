@@ -11,13 +11,13 @@ export default function FashionSection({
   return (
     <section className="w-full min-w-0">
       <div className="mb-6 flex min-w-0 items-end justify-between gap-4">
-        <h3 className="break-words text-[24px] font-bold tracking-[-0.04em] text-[#151922] sm:text-[28px]">
+        <h3 className="break-words text-[22px] font-semibold tracking-[-0.03em] text-[#111827] sm:text-[24px]">
           {title}
         </h3>
       </div>
 
       <div className="w-full overflow-x-auto pb-4 scrollbar-none">
-        <div className="flex w-max min-w-full gap-3 sm:gap-4 lg:gap-3">
+        <div className="flex w-max min-w-full gap-4 lg:gap-5">
           {products.map((product, index) => (
             <div
               key={product.id}
@@ -33,7 +33,7 @@ export default function FashionSection({
         </div>
       </div>
 
-      <p className="mt-7 max-w-[960px] break-words text-[16px] leading-[1.75] text-[#475569]">
+      <p className="mt-5 max-w-[960px] break-words text-[15px] leading-7 text-[#4B5568]">
         {description}
       </p>
     </section>

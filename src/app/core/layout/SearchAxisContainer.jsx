@@ -14,8 +14,12 @@
 export default function SearchAxisContainer({ children, className = "" }) {
   return (
     <div
-      className={`mx-auto w-full px-6 ${className}`}
-      style={{ maxWidth: "var(--search-feed-max-width, 1060px)" }}
+      className={`mx-auto w-full ${className}`}
+      style={{
+        maxWidth:
+          "var(--search-thread-max-width, var(--search-feed-max-width, 1060px))",
+        paddingInline: "var(--search-feed-side-padding, 24px)",
+      }}
     >
       {children}
     </div>
