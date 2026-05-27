@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Sparkles } from "lucide-react";
+import { BadgeCheck } from "lucide-react";
 
 import { useSearchUI } from "@/app/core/state/SearchUIContext";
 
 import InsuranceComparisonPage from "./InsuranceComparisonPage";
-import InsuranceAnsiHeader from "./InsuranceAnsiHeader";
 import InsurancePreferenceSection from "./InsurancePreferenceSection";
 import InsuranceProviderCard from "./InsuranceProviderCard";
 import InsuranceSponsoredPicksView from "./InsuranceSponsoredPicksView";
@@ -84,27 +83,30 @@ function reorderProvidersForPreferences(providers, selectedTags) {
 
 function SectionHeading({ title, description, helperLabel }) {
   return (
-    <div className="space-y-2">
-      <InsuranceAnsiHeader
-        title={title}
-        subtitle={description}
-        iconSize={30}
-        titleClassName="text-[22px] font-bold leading-[33px] text-[#09090B]"
-        subtitleClassName="text-[14px] leading-[21px] text-[#6A7282]"
-      />
-      {helperLabel ? (
-        <div className="flex items-center gap-1 text-[14px] font-semibold text-[#2563EB]">
-          <Sparkles size={16} />
-          <span>{helperLabel}</span>
-        </div>
+    <div className="max-w-[760px] space-y-1.5">
+      <div className="flex min-w-0 flex-wrap items-center gap-[8px]">
+        <h2 className="text-[22px] font-semibold leading-[30px] tracking-[-0.03em] text-[#101828]">
+          {title}
+        </h2>
+        {helperLabel ? (
+          <div className="inline-flex items-center gap-[6px] text-[13px] font-semibold leading-5 text-[#2563EB]">
+            <BadgeCheck size={16} strokeWidth={2} />
+            <span>{helperLabel}</span>
+          </div>
+        ) : null}
+      </div>
+      {description ? (
+        <p className="text-[14px] leading-6 text-[#667085]">
+          {description}
+        </p>
       ) : null}
     </div>
   );
 }
 
-function ProviderGrid({ providers, selectedProviderId, onSelect, query }) {
+function ProviderGrid({ providers, selectedProviderId, onSelect }) {
   return (
-    <div className="mt-5 grid min-w-0 grid-cols-1 gap-[14px] md:grid-cols-2 xl:grid-cols-4">
+    <div className="mt-6 grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
       {providers.map((provider, index) => (
         <InsuranceProviderCard
           key={provider.id}
@@ -112,7 +114,6 @@ function ProviderGrid({ providers, selectedProviderId, onSelect, query }) {
           index={index}
           isSelected={selectedProviderId === provider.id}
           onSelect={onSelect}
-          query={query}
         />
       ))}
     </div>
@@ -131,16 +132,6 @@ export default function InsuranceVariationRouter({
   const pageMode = searchParams.get("insurancePage") || "results";
   const variation = content.variation || "comparison";
   const isSponsoredPicksResult = content.resultMode === "sponsored-picks";
-  const sponsoredProviderIds = useMemo(
-    () =>
-      new Set(
-        [
-          content.sponsoredTopPick?.id,
-          ...(content.sponsoredOtherProviders || []).map((provider) => provider.id),
-        ].filter(Boolean)
-      ),
-    [content.sponsoredOtherProviders, content.sponsoredTopPick]
-  );
 
   const providers = useMemo(() => {
     if (variation !== "preference") {
@@ -152,22 +143,6 @@ export default function InsuranceVariationRouter({
       preferenceSelections
     );
   }, [content.providers, content.topRatedProducts, preferenceSelections, variation]);
-
-  useEffect(() => {
-    if (!isSponsoredPicksResult || !content.sponsoredTopPick) {
-      return;
-    }
-
-    if (!selectedProduct || !sponsoredProviderIds.has(selectedProduct.id)) {
-      openRightPanel(content.sponsoredTopPick, { expanded: true });
-    }
-  }, [
-    content.sponsoredTopPick,
-    isSponsoredPicksResult,
-    openRightPanel,
-    selectedProduct,
-    sponsoredProviderIds,
-  ]);
 
   if (pageMode === "comparison") {
     return (
@@ -217,7 +192,6 @@ export default function InsuranceVariationRouter({
         providers={providers}
         selectedProviderId={selectedProduct?.id || null}
         onSelect={openRightPanel}
-        query={query}
       />
 
       {variation === "preference" ? (

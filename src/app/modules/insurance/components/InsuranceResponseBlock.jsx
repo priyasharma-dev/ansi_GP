@@ -47,6 +47,7 @@ export default function InsuranceResponseBlock({
   content,
 }) {
   const isSponsoredPicks = content?.resultMode === "sponsored-picks";
+  const bodyInsetClass = "ml-7";
 
   return (
     <>
@@ -62,7 +63,7 @@ export default function InsuranceResponseBlock({
         <p>Thought for 8 seconds</p>
       </div>
 
-      <div className={`mt-4 min-w-0 ${isSponsoredPicks ? "max-w-[720px]" : "max-w-[690px]"}`}>
+      <div className={`${bodyInsetClass} mt-4 min-w-0 ${isSponsoredPicks ? "max-w-[720px]" : "max-w-[690px]"}`}>
         <InsuranceExpandableText
           text={text}
           className={isSponsoredPicks ? "max-w-[720px]" : "max-w-[690px]"}
@@ -70,7 +71,7 @@ export default function InsuranceResponseBlock({
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <div className={`${bodyInsetClass} mt-4 flex flex-wrap gap-2.5`}>
         {(content?.sources || []).map((source) => (
           <SourcePill key={source.label} source={source} />
         ))}

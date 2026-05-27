@@ -1,10 +1,12 @@
 "use client";
 
 import {
+  ArrowRight,
   BadgeCheck,
   Clock3,
   ExternalLink,
   Phone,
+  Check,
   ShieldCheck,
   Star,
   Tag,
@@ -69,62 +71,73 @@ function StarRow({ rating = 4.4 }) {
   );
 }
 
-function DefaultDetailPanel({ selectedProduct, onClose, onViewFullDetails }) {
+export function InsuranceDefaultDetailPanel({
+  selectedProduct,
+  onClose,
+  onViewFullDetails,
+}) {
   return (
-    <div className="rounded-[32px] border border-[rgba(0,0,0,0.10)] bg-white p-[24px] shadow-[0_4px_10px_rgba(0,0,0,0.03)]">
+    <div className="rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-6 py-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
       <div className="flex items-start justify-between gap-4">
         <ProviderLogo provider={selectedProduct} />
         <button
           type="button"
           onClick={onClose}
           aria-label="Close details panel"
-          className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B]"
+          className="flex h-8 w-8 items-center justify-center rounded-full text-[#98A2B3] transition hover:bg-[#F8FAFC] hover:text-[#667085]"
         >
           <X size={16} />
         </button>
       </div>
 
-      <div className="mt-3 inline-flex rounded-full bg-[#E8F0FE] px-3 py-1 text-[11px] font-medium text-[#0B57D0]">
+      <div className="mt-4 inline-flex rounded-full bg-[#EEF4FF] px-3 py-1 text-[12px] font-semibold text-[#2563EB]">
         {selectedProduct.label}
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-2 text-[13px] text-[#475467]">
+      <div className="mt-4 flex flex-wrap items-center gap-2.5 text-[13px] text-[#667085]">
+        <span className="font-semibold text-[#101828]">{selectedProduct.rating}</span>
         <div className="flex items-center gap-1">
           <StarRow rating={parseFloat(selectedProduct.rating || "4.4")} />
         </div>
-        <span className="font-semibold text-[#111827]">{selectedProduct.rating}</span>
-        <span>{selectedProduct.reviews}</span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF3] px-2 py-0.5 text-[12px] font-medium text-[#027A48]">
+        <span>({selectedProduct.reviews})</span>
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#ECFDF3] px-2 py-0.5 text-[11px] font-semibold text-[#16A34A]">
           <BadgeCheck size={12} />
           {selectedProduct.status}
         </span>
       </div>
 
-      <div className="mt-5 flex items-end gap-2">
-        <p className="text-[34px] font-bold tracking-[-0.8px] text-[#101828]">
-          {selectedProduct.priceValue}
-        </p>
-        <p className="pb-[6px] text-[16px] text-[#6A7282]">{selectedProduct.priceSuffix}</p>
-      </div>
-      <p className="mt-1 text-[14px] text-[#4A5565]">{selectedProduct.subtitle}</p>
-
-      <button
-        type="button"
-        className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-[24px] bg-[#2563EB] px-4 py-[12px] text-[14px] font-semibold text-white"
-      >
-        <Phone size={15} />
-        {selectedProduct.callToAction}
-      </button>
-
-      <p className="mt-3 text-[12px] text-[#667085]">{selectedProduct.availability}</p>
-
       <div className="mt-6">
-        <h3 className="text-[15px] font-semibold text-[#101828]">Why Choose</h3>
-        <div className="mt-3 space-y-2">
+        <p className="text-[12px] font-medium text-[#667085]">
+          {selectedProduct.estimatedMonthlyRateLabel || "Estimated Monthly Rate"}
+        </p>
+        <div className="mt-2 flex items-end gap-1.5">
+          <p className="text-[38px] font-semibold leading-none tracking-[-0.05em] text-[#101828]">
+          {selectedProduct.priceValue}
+          </p>
+          <p className="pb-[6px] text-[18px] text-[#667085]">{selectedProduct.priceSuffix}</p>
+        </div>
+        <p className="mt-3 text-[14px] leading-[1.55] text-[#667085]">{selectedProduct.subtitle}</p>
+      </div>
+
+      <a
+        href={`tel:${String(selectedProduct.phoneNumber || "").replace(/\D/g, "")}`}
+        className="mt-6 inline-flex h-[56px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
+      >
+        <Phone size={17} />
+        {selectedProduct.callToAction}
+      </a>
+
+      <p className="mt-4 text-center text-[12px] font-medium text-[#667085]">{selectedProduct.availability}</p>
+
+      <div className="mt-6 border-t border-[#EDF2F7] pt-6">
+        <h3 className="text-[15px] font-semibold text-[#101828]">
+          Why Choose {selectedProduct.providerName}?
+        </h3>
+        <div className="mt-4 space-y-3">
           {selectedProduct.whyChoose.map((item) => (
-            <div key={item} className="flex items-start gap-2 text-[13px] text-[#4A5565]">
-              <span className="mt-[2px] flex h-4 w-4 items-center justify-center rounded-[4px] bg-[#DCFCE7] text-[#00A63E]">
-                <ShieldCheck size={11} />
+            <div key={item} className="flex items-start gap-2.5 text-[14px] leading-[1.55] text-[#344054]">
+              <span className="mt-[2px] flex h-4 w-4 shrink-0 items-center justify-center text-[#2563EB]">
+                <Check size={15} strokeWidth={2.5} />
               </span>
               <span>{item}</span>
             </div>
@@ -132,33 +145,32 @@ function DefaultDetailPanel({ selectedProduct, onClose, onViewFullDetails }) {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 border-t border-[#EDF2F7] pt-6">
         <h3 className="text-[15px] font-semibold text-[#101828]">Quick Facts</h3>
-        <div className="mt-3 grid grid-cols-2 gap-3">
+        <div className="mt-4 space-y-4">
           {selectedProduct.quickFacts.map((fact) => (
-            <div
-              key={`${selectedProduct.id}-${fact.label}`}
-              className="rounded-[20px] border border-[#E8EEF6] bg-[#FAFCFF] p-3"
-            >
-              <div className="flex items-center gap-2 text-[#2563EB]">
+            <div key={`${selectedProduct.id}-${fact.label}`} className="flex items-start gap-3">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2563EB]">
                 <QuickFactIcon icon={fact.icon} />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#6B7280]">
-                  {fact.label}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[11px] text-[#94A3B8]">{fact.label}</p>
+                <p className="mt-0.5 text-[14px] font-semibold leading-[1.45] text-[#1D2433]">
+                  {fact.value}
                 </p>
               </div>
-              <p className="mt-2 text-[13px] font-medium text-[#101828]">{fact.value}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 border-t border-[#EDF2F7] pt-6">
         <h3 className="text-[15px] font-semibold text-[#101828]">Top Discounts</h3>
         <div className="mt-3 flex flex-wrap gap-2">
           {selectedProduct.discounts.map((discount) => (
             <span
               key={`${selectedProduct.id}-${discount}`}
-              className="rounded-full border border-[#D7E3F8] bg-[#F8FBFF] px-3 py-[7px] text-[12px] font-medium text-[#2563EB]"
+              className="rounded-full bg-[#EEF4FF] px-3 py-1 text-[11px] font-semibold text-[#2563EB]"
             >
               {discount}
             </span>
@@ -169,10 +181,10 @@ function DefaultDetailPanel({ selectedProduct, onClose, onViewFullDetails }) {
       <button
         type="button"
         onClick={onViewFullDetails}
-        className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-[24px] border border-[#D1D5DC] px-4 py-[11px] text-[14px] font-medium text-[#0B57D0]"
+        className="mt-7 inline-flex h-[54px] w-full items-center justify-center gap-2 rounded-[10px] border border-[#BFD2FF] bg-white px-4 text-[15px] font-semibold text-[#2563EB] transition hover:bg-[#F8FBFF]"
       >
         View Full Details
-        <ExternalLink size={15} />
+        <ArrowRight size={16} />
       </button>
     </div>
   );
@@ -191,7 +203,7 @@ function CompactProviderPreview({ provider }) {
   );
 }
 
-function SponsoredDetailPanel({
+export function InsuranceSponsoredDetailPanel({
   selectedProduct,
   onCollapse,
   onViewFullDetails,
@@ -344,7 +356,7 @@ export default function InsuranceDetailsPanel({
         bodyClassName="px-3 py-4 lg:px-5"
       >
         <div>
-          <SponsoredDetailPanel
+          <InsuranceSponsoredDetailPanel
             selectedProduct={selectedProduct}
             onCollapse={onCollapse || onClose}
             onViewFullDetails={() =>
@@ -372,7 +384,7 @@ export default function InsuranceDetailsPanel({
     >
       <div>
         {isOpen && selectedProduct ? (
-          <DefaultDetailPanel
+          <InsuranceDefaultDetailPanel
             selectedProduct={selectedProduct}
             onClose={onClose}
             onViewFullDetails={() =>

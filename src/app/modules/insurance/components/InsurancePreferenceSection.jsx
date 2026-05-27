@@ -79,7 +79,7 @@ export default function InsurancePreferenceSection({
   };
 
   return (
-    <section className="rounded-[28px] border border-[#E3EAF5] bg-[#F3F6FC] px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)] sm:px-6 sm:py-6">
+    <section className="rounded-[28px] border border-[#E3EAF5] bg-[#F4F7FC] px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)] sm:px-6 sm:py-6">
       <InsuranceAnsiHeader
         title={title}
         subtitle={subtitle}
@@ -88,7 +88,7 @@ export default function InsurancePreferenceSection({
         subtitleClassName="text-[14px] leading-[1.55] text-[#667085]"
       />
 
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+     <div className="mt-5 flex flex-wrap gap-3">
         {chips.map((chip) => {
           const option = normalizeOption(chip);
           const isSelected = selected.includes(option.label);
@@ -99,16 +99,17 @@ export default function InsurancePreferenceSection({
               type="button"
               aria-pressed={isSelected}
               onClick={() => toggleChip(option)}
-              className={`inline-flex min-h-[44px] w-full items-center justify-start gap-2 rounded-full border px-4 py-3 text-[13px] font-medium transition-all duration-150 ${
-                isSelected
+              className={`inline-flex min-h-[44px] w-fit shrink-0 items-center justify-center whitespace-nowrap gap-2 rounded-full border px-4 py-3 text-[13px] font-medium transition-all duration-150 ${isSelected
                   ? "border-[#97B7FF] bg-[#ECF3FF] text-[#0B57D0] shadow-[0_0_0_2px_rgba(37,99,235,0.08)]"
                   : "border-[#D4DDF0] bg-white text-[#2563EB] hover:border-[#BCD0F7] hover:bg-[#F9FBFF]"
-              }`}
+                }`}
             >
               <span className="shrink-0">
                 <ChipIcon icon={option.icon} />
               </span>
-              <span>{option.label}</span>
+              <span className="whitespace-nowrap leading-none">
+                {option.label}
+              </span>
             </button>
           );
         })}
