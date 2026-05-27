@@ -25,7 +25,7 @@ const { activeCategory } = useSearchUI();
 
   return (
     <div className="flex h-full w-full min-w-0 flex-col overflow-hidden bg-white/95 backdrop-blur-xl">
-      <div className="sticky top-0 z-10 border-b border-[#EEF2F7] bg-white/90 px-5 py-4 backdrop-blur-xl">
+      {/* <div className="sticky top-0 z-10 border-b border-[#EEF2F7] bg-white/90 px-5 py-4 backdrop-blur-xl">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[15px] font-semibold text-[#111827]">Details</p>
@@ -42,16 +42,17 @@ const { activeCategory } = useSearchUI();
             <X size={16} />
           </button>
         </div>
-      </div>
+      </div> */}
 
       <div className="flex-1 overflow-y-auto overflow-x-hidden px-5 py-6">
         <div className="flex min-w-0 flex-col gap-8">
 
          {isOpen && selectedProduct ? (
   activeCategory === "skincare" ? (
-    <SkincareProductSidebar
-      product={selectedProduct}
-    />
+   <SkincareProductSidebar
+  product={selectedProduct}
+  onClose={onClose}
+/>
   ) : (
     <div className="rounded-[28px] border border-[#E7ECF4] bg-[linear-gradient(180deg,rgba(255,255,255,0.96),rgba(248,250,255,0.94))] p-5 shadow-[0_18px_34px_rgba(15,23,42,0.05)]">
 

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { SlidersHorizontal } from "lucide-react";
+import SkincareCompareResponse from "./SkincareCompareResponse";
 
 const filters = [
   "All",
@@ -12,6 +13,46 @@ const filters = [
   "Moisturizer",
   "Sunscreen",
 ];
+const followUpQuestions = [
+  "How to use salicylic acid serum correctly?",
+  "Is niacinamide good for acne scars?",
+  "Best moisturizer for oily skin under ₹1,000",
+  "Suggest a complete skincare routine under ₹2,000",
+];
+
+const followUpAnswers = {
+  "How to use salicylic acid serum correctly?": [
+    "Use only 2–3 times weekly in the beginning.",
+    "Apply after cleansing on dry skin.",
+    "Avoid mixing with strong exfoliants initially.",
+    "Always use moisturizer after application.",
+    "Daily sunscreen is important while using acids.",
+  ],
+
+  "Is niacinamide good for acne scars?": [
+    "Helps reduce post-acne pigmentation.",
+    "Controls excess oil production.",
+    "Strengthens the skin barrier.",
+    "Reduces redness and inflammation.",
+    "Improves overall skin texture over time.",
+  ],
+
+  "Best moisturizer for oily skin under ₹1,000": [
+    "Choose lightweight gel moisturizers.",
+    "Look for non-comedogenic formulas.",
+    "Niacinamide-based moisturizers work well.",
+    "Avoid heavy fragrances and oils.",
+    "Daily hydration reduces excess sebum production.",
+  ],
+
+  "Suggest a complete skincare routine under ₹2,000": [
+    "Use a gentle cleanser twice daily.",
+    "Add niacinamide serum for oil control.",
+    "Use lightweight moisturizer daily.",
+    "Apply SPF 50 sunscreen every morning.",
+    "Use salicylic acid serum 2–3 times weekly.",
+  ],
+};
 
 export default function AllRecommendations({
   products = [],
@@ -22,8 +63,25 @@ export default function AllRecommendations({
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [sortBy, setSortBy] = useState("default");
+  const [selectedFollowUp, setSelectedFollowUp] = useState("");
 
-  const filterRef = useRef(null);
+  const [showCompareQuery, setShowCompareQuery] =
+  useState(false);
+
+ useEffect(() => {
+  const interval = setInterval(() => {
+    const shouldShow =
+      localStorage.getItem(
+        "showSkincareCompareQuery"
+      ) === "true";
+
+    setShowCompareQuery(shouldShow);
+  }, 300);
+
+  return () => clearInterval(interval);
+}, []);
+  
+   const filterRef = useRef(null);
   // dropdown handler
   useEffect(() => {
     function handleClickOutside(event) {
@@ -39,39 +97,31 @@ export default function AllRecommendations({
     };
   }, []);
 
-  const filteredProducts =
-    selectedFilter === "All"
-      ? [...products]
-      : products.filter((product) => {
-          return (
-            product.category &&
-            product.category.toLowerCase().trim() ===
-              selectedFilter.toLowerCase().trim()
-          );
-        });
+  let filteredProducts = [...products];
 
-  if (sortBy === "top-rated") {
-    filteredProducts.sort((a, b) => b.rating - a.rating);
-  }
+if (selectedFilter !== "All") {
+  filteredProducts = filteredProducts.filter((product) => {
+    return (
+      product.category &&
+      product.category.toLowerCase().trim() ===
+        selectedFilter.toLowerCase().trim()
+    );
+  });
+}
 
-  if (sortBy === "lowest-price") {
-    filteredProducts.sort((a, b) => a.price - b.price);
-  }
-
-  if (sortBy === "highest-discount") {
-    filteredProducts.sort((a, b) => b.discount - a.discount);
-  }
-
-  const visibleProducts = showAll
+const visibleProducts = showAll
     ? filteredProducts
     : filteredProducts.slice(0, 6);
 
+    
+
   return (
+    <>
     <div className="mt-10 rounded-[32px] border border-[#EEF2F6] bg-white p-6 shadow-[0_10px_40px_rgba(15,23,42,0.04)]">
       {/* HEADER */}
       <div
         ref={filterRef}
-        className="relative flex items-center gap-4"
+        className="relative flex items-start justify-between"
       >
        <h2 className="text-[24px] font-semibold text-[#202636]">
   All recommendations
@@ -80,7 +130,6 @@ export default function AllRecommendations({
         <button
           onClick={() => setShowFilterMenu(!showFilterMenu)}
          className="
-  ml-auto
   flex
   h-[44px]
   items-center
@@ -265,7 +314,7 @@ bg-white
             </div>
 
             {/* CENTER RATING */}
-            <div className="flex flex-col items-center pt-6">
+            <div className="flex flex-col items-center pt-8">
               <div className="flex items-center gap-1">
                 <span className="text-[15px] font-semibold text-[#202636]">
                   {product.rating}
@@ -325,6 +374,90 @@ bg-white
           {showAll ? "Show less" : "Show more"}
         </button>
       </div>
+
+
+     {/* FOLLOW-UP QUESTIONS */}
+<div className="mt-5">
+
+  <h3 className="text-[20px] font-semibold text-[#202636]">
+    Follow-up questions
+  </h3>
+
+  <div className="mt-2 flex flex-wrap gap-3">
+
+    {followUpQuestions.map((question, index) => (
+      <button
+        key={index}
+        onClick={() => {
+  if (selectedFollowUp === question) {
+    setSelectedFollowUp(null);
+  } else {
+    setSelectedFollowUp(question);
+  }
+}}
+        className={`
+          rounded-full
+          border
+          px-3
+          py-1.5
+          text-[14px]
+          transition-all
+
+          ${
+            selectedFollowUp === question
+              ? "border-[#3267EB] bg-[#EEF2FF] text-[#3267EB]"
+              : "border-[#E5E7EB] bg-white text-[#667085]"
+          }
+        `}
+      >
+        {question}
+      </button>
+    ))}
+
+  </div>
+
+  
+ {/* ANSWER SECTION */}
+{selectedFollowUp && (
+  <div className="mt-6">
+
+    <h3 className="text-[18px] font-semibold text-[#202636]">
+      {selectedFollowUp}
+    </h3>
+
+    <div className="mt-2 space-y-3">
+
+      {followUpAnswers[selectedFollowUp]?.map(
+        (point, index) => (
+          <div
+            key={index}
+            className="flex items-start gap-3"
+          >
+
+            <p className="text-[15px] leading-5 text-[#475467]">
+              • {point}
+            </p>
+
+          </div>
+        )
+      )}
+
     </div>
+
+  </div>
+)}
+  </div>
+
+</div>
+{/* Separate Compare Response  */}
+{showCompareQuery && (
+  <div className="mt-12">
+    <SkincareCompareResponse />
+  </div>
+)}
+
+</>
+
+    
   );
 }

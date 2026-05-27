@@ -1,36 +1,34 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 import {
-  Sparkles,
+  
   ShieldCheck,
   MessageSquareMore,
   Lightbulb,
 } from "lucide-react";
 
+
 export default function SkincareResponse({
   currentTime,
-}) {
+})
+
+{
+
+
   return (
     <div className="mt-2 max-w-[920px]">
 
       {/* TOP ROW */}
       <div className="flex flex-col">
 
-        {/* SPARKLE ICON */}
-        {/* <div className="mt-1 flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF2FF]">
-          <Sparkles
-            size={20}
-            className="text-[#4F46E5]"
-          />
-        </div> */}
+        
 
         {/* CONTENT */}
         <div className="flex-1">
 
-          {/* TITLE */}
-          {/* <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-[#202636]">
-            ANSI
-          </h2> */}
+          
 
           {/* DESCRIPTION */}
           <p className="mt-1 max-w-[760px] text-[15px] leading-[24px] text-[#202636]">
@@ -68,6 +66,9 @@ export default function SkincareResponse({
           <p className="mt-1 text-[14px] text-[#A1A9B7]">
             {currentTime}
           </p>
+
+
+
 
         </div>
       </div>
