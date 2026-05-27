@@ -18,23 +18,32 @@ function RailActionButton({ children, className = "" }) {
 export default function InsuranceLayout({
   children,
   title = "Best cheap auto insurance in USA",
+  contentInset,
 }) {
   const layoutContentInset =
-    insuranceConfig.workspace?.centerContentInset || "";
-  const layoutFrameMaxWidth =
-    "calc(100% - var(--search-feed-side-padding, 24px) - var(--search-feed-side-padding, 24px))";
+    contentInset ?? insuranceConfig.workspace?.centerContentInset ?? "";
+  const searchFeedSidePadding =
+    insuranceConfig.workspace?.searchFeedSidePadding || "clamp(22px, 2vw, 30px)";
+  const searchFeedMaxWidth =
+    insuranceConfig.workspace?.searchFeedMaxWidth || "1196px";
   const alignedFrameStyle = {
-    maxWidth: layoutFrameMaxWidth,
     paddingInline: `calc(var(--search-feed-side-padding, 24px) + ${layoutContentInset})`,
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-white font-['Inter',Arial,sans-serif] text-[#111827]">
+    <div
+      className="relative flex h-screen min-h-0 w-full overflow-hidden bg-white font-['Inter',Arial,sans-serif] text-[#111827] [--shell-left-offset:0px] lg:[--shell-left-offset:120px]"
+      style={{
+        "--search-feed-side-padding": searchFeedSidePadding,
+        "--search-feed-max-width": searchFeedMaxWidth,
+        "--search-thread-max-width": "100%",
+      }}
+    >
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-[120px] border-r border-[rgba(15,23,42,0.06)] bg-[#F7F8FA] lg:flex lg:flex-col lg:items-center">
         <div className="flex h-[88px] w-full items-start justify-center pt-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white shadow-[0_12px_32px_rgba(15,23,42,0.07)]">
             <Image
-              src="/iconansi.svg"
+              src="/iconansi.png"
               alt="ANSI"
               width={28}
               height={28}
@@ -54,15 +63,15 @@ export default function InsuranceLayout({
         </div>
       </aside>
 
-      <div className="lg:pl-[120px]">
+      <div className="flex min-h-0 flex-1 flex-col lg:pl-[120px]">
         <ResultsPageHeader
           title={title}
           contentInset={layoutContentInset}
         />
 
-        <main className="relative w-full pb-8">
+        <main className="scrollbar-none relative min-h-0 flex-1 overflow-y-auto overscroll-y-contain pb-8">
           <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center">
-            <div className="h-[380px] w-full max-w-[1120px] rounded-full bg-[radial-gradient(circle_at_center,rgba(95,134,255,0.16),rgba(255,255,255,0)_72%)] blur-3xl" />
+            {/* <div className="h-[380px] w-full max-w-[1120px] rounded-full bg-[radial-gradient(circle_at_center,rgba(95,134,255,0.16),rgba(255,255,255,0)_72%)] blur-3xl" /> */}
           </div>
           <div className="category-page-top-spacing relative w-full min-w-0 break-words">
             <div

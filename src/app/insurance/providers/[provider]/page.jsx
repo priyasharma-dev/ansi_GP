@@ -21,6 +21,10 @@ function InsuranceProviderRouteContent() {
     searchParams.get("q") || "best cheap auto insurance in USA";
   const providerId = params?.provider;
   const resolvedQuery = useMemo(() => resolveQuery(query), [query]);
+  const experienceContent = useMemo(
+    () => getSearchExperienceContent(query, resolvedQuery),
+    [query, resolvedQuery]
+  );
 
   useLayoutEffect(() => {
     setActiveCategory("insurance");
@@ -29,11 +33,11 @@ function InsuranceProviderRouteContent() {
 
   const provider =
     getInsuranceProviderById(providerId) ||
-    getSearchExperienceContent(query, resolvedQuery).providers?.[0] ||
+    experienceContent.providers?.[0] ||
     null;
 
   return (
-    <InsuranceLayout title={query}>
+    <InsuranceLayout title={experienceContent.promptTitle || query}>
       <InsuranceDetailPage
         provider={provider}
         onBack={() => router.push(`/?q=${encodeURIComponent(query)}`)}

@@ -109,7 +109,7 @@ export default function RightPanel() {
       onToggleExpand={toggleRightPanelExpanded}
       selectedProduct={detailProduct}
       topRatedProducts={detailTopRatedProducts}
-        topSources={content.topSources}
+      topSources={content.topSources}
       topWebsites={content.topWebsites}
       recentQueries={content.recentQueries}
       relatedSearches={content.relatedSearches}

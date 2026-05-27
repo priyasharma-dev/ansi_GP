@@ -57,6 +57,8 @@ export const AUTO_INSURANCE_PROVIDERS = [
       "Low Mileage",
     ],
     availability: "Available 7 AM – 10 PM (EST)",
+    phoneNumber: "(800) 947-8282",
+    phoneHours: "Available 7 AM – 10 PM (EST)",
     callToAction: "Call Now",
     detailSummary:
       "Low rate for great coverage with dependable support and one of the fastest quote flows in the market.",
@@ -109,6 +111,8 @@ export const AUTO_INSURANCE_PROVIDERS = [
     ],
     discounts: ["Multi-line", "Safe Driver", "Drive Safe", "Student"],
     availability: "Available 8 AM – 8 PM (EST)",
+    phoneNumber: "(800) 782-8332",
+    phoneHours: "Available 8 AM – 8 PM (EST)",
     callToAction: "Call Now",
     detailSummary:
       "One of the strongest value picks if you want a low monthly rate without sacrificing claims support.",
@@ -161,6 +165,8 @@ export const AUTO_INSURANCE_PROVIDERS = [
     ],
     discounts: ["Multi-policy", "Snapshot", "Online Sign", "Teen Driver"],
     availability: "Available 24/7 online",
+    phoneNumber: "(800) 776-4737",
+    phoneHours: "Available 24/7 online",
     callToAction: "Call Now",
     detailSummary:
       "Best fit for shoppers who want to customize coverage and compare scenarios before they commit.",
@@ -213,6 +219,8 @@ export const AUTO_INSURANCE_PROVIDERS = [
     ],
     discounts: ["Military", "Safe Driver", "Garage", "Multi-vehicle"],
     availability: "Available 24/7 online",
+    phoneNumber: "(800) 531-8722",
+    phoneHours: "Available 24/7 online",
     callToAction: "Call Now",
     detailSummary:
       "Outstanding service and price if you qualify, especially for military households looking for trusted support.",
@@ -265,6 +273,8 @@ export const AUTO_INSURANCE_PROVIDERS = [
     ],
     discounts: ["Safe Driver", "Multi-policy", "Good Student", "Low Mileage"],
     availability: "Available 7 AM – 10 PM (EST)",
+    phoneNumber: "(800) 255-7828",
+    phoneHours: "Available 7 AM – 10 PM (EST)",
     callToAction: "Call Now",
     detailSummary:
       "Reliable claims service and support-first coverage for drivers who want dependable help when it matters.",

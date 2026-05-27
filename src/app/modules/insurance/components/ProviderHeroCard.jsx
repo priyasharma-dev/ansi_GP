@@ -75,17 +75,23 @@ export default function ProviderHeroCard({ provider }) {
         icon: DEFAULT_TRUST_BADGES[index]?.icon || ShieldCheck,
       }))
     : DEFAULT_TRUST_BADGES;
+  const detailLabel =
+    provider.id === "insurance-geico" ? "Best Overall" : provider.label;
+  const detailSummary =
+    provider.id === "insurance-geico"
+      ? "GEICO offers affordable rates, a smooth digital experience, and reliable coverage options trusted by millions of drivers."
+      : provider.detailSummary;
 
   return (
-    <section className="relative overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white px-5 py-5 shadow-[0_20px_56px_rgba(86,123,255,0.06)] sm:px-6 sm:py-6 lg:px-8">
+    <section className="relative overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white px-5 py-5 shadow-[0_20px_56px_rgba(86,123,255,0.06)] sm:px-6 sm:py-6 lg:px-7">
       <div className="pointer-events-none absolute -right-16 top-1/2 h-[260px] w-[260px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,rgba(87,127,255,0.16),rgba(87,127,255,0)_72%)] blur-2xl" />
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-center xl:grid-cols-[minmax(0,1fr)_290px]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-center xl:grid-cols-[minmax(0,1fr)_290px]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
             <InsuranceProviderBrand provider={provider} className="sm:text-[48px]" />
             <div className="inline-flex items-center rounded-full bg-[#ECF2FF] px-4 py-2 text-[15px] font-semibold text-[#2558D8]">
-              {provider.label}
+              {detailLabel}
             </div>
           </div>
 
@@ -103,18 +109,18 @@ export default function ProviderHeroCard({ provider }) {
             </span>
           </div>
 
-          <p className="mt-4 max-w-[520px] text-[15px] leading-[1.75] text-[#526071] sm:text-[16px]">
-            {provider.detailSummary}
+          <p className="mt-4 max-w-[560px] text-[15px] leading-[1.65] text-[#526071] sm:text-[16px]">
+            {detailSummary}
           </p>
-
-          <div className="mt-5 flex flex-wrap gap-2.5">
-            {trustBadges.map((badge) => (
-              <TrustPill key={badge.label} label={badge.label} icon={badge.icon} />
-            ))}
-          </div>
         </div>
 
         <HeroIllustration provider={provider} />
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2.5">
+        {trustBadges.map((badge) => (
+          <TrustPill key={badge.label} label={badge.label} icon={badge.icon} />
+        ))}
       </div>
     </section>
   );

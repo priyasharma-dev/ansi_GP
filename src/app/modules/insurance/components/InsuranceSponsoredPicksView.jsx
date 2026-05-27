@@ -80,7 +80,19 @@ function getAvailabilityLabel(provider) {
   return String(provider.phoneHours || "7 AM – 10 PM (EST)").replace(/^Available\s*/i, "");
 }
 
+function getPhoneHref(provider) {
+  if (typeof provider.phoneNumber !== "string" || !provider.phoneNumber.trim()) {
+    return null;
+  }
+
+  const digitsOnly = provider.phoneNumber.replace(/\D/g, "");
+
+  return digitsOnly ? `tel:${digitsOnly}` : null;
+}
+
 function TopPickCard({ provider, isSelected, onSelect }) {
+  const phoneHref = getPhoneHref(provider);
+
   return (
     <article
       role="button"
@@ -149,14 +161,26 @@ function TopPickCard({ provider, isSelected, onSelect }) {
       </div>
 
       <div className="lg:border-l lg:border-[#E6EDFA] lg:pl-6">
-        <a
-          href={`tel:${String(provider.phoneNumber || "").replace(/\D/g, "")}`}
-          onClick={(event) => event.stopPropagation()}
-          className="inline-flex h-[64px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#215CFF] px-4 text-[18px] font-semibold text-white shadow-[0_16px_30px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
-        >
-          <Phone size={18} />
-          Call Now
-        </a>
+        {phoneHref ? (
+          <a
+            href={phoneHref}
+            onClick={(event) => event.stopPropagation()}
+            className="inline-flex h-[64px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#215CFF] px-4 text-[18px] font-semibold text-white shadow-[0_16px_30px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
+          >
+            <Phone size={18} />
+            Call Now
+          </a>
+        ) : (
+          <button
+            type="button"
+            disabled
+            aria-disabled="true"
+            className="inline-flex h-[64px] w-full items-center justify-center gap-2 rounded-[14px] bg-[#B9CCFF] px-4 text-[18px] font-semibold text-white opacity-70"
+          >
+            <Phone size={18} />
+            Call Now
+          </button>
+        )}
         <p className="mt-4 text-center text-[14px] leading-[1.45] text-[#677489]">
           Available
           <br />
@@ -201,15 +225,20 @@ function SecondaryProviderCard({ provider, isSelected, onSelect }) {
 
 function AudienceChips({ options, query, onSearch }) {
   return (
-    <section className="mt-8">
-      <div className="flex flex-wrap items-center gap-2 text-[14px] font-semibold text-[#1D2433]">
+    <section className="rounded-[28px] border border-[#E3EAF5] bg-[#F4F7FC] px-5 py-5 shadow-[0_10px_24px_rgba(15,23,42,0.03)] sm:px-6 sm:py-6">
+      
+      {/* Header */}
+      <div className="flex items-center gap-2">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF3FF] text-[#3267EB]">
           <Users size={16} />
         </span>
-        <span>Which best describes you?</span>
+        <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#101828] sm:text-[16px]">
+          Which best describes you?
+        </span>
       </div>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      {/* Chips */}
+      <div className="mt-5 flex flex-wrap gap-3">
         {options.map((option) => {
           const isActive = matchesPrompt(option, query);
 
@@ -219,14 +248,16 @@ function AudienceChips({ options, query, onSearch }) {
               type="button"
               aria-pressed={isActive}
               onClick={() => onSearch?.(option.prompt || option.label)}
-              className={`inline-flex min-h-[42px] items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-[13px] font-medium transition ${
+              className={`inline-flex min-h-[44px] w-fit shrink-0 items-center justify-center whitespace-nowrap gap-2 rounded-full border px-4 py-3 text-[13px] font-medium transition-all duration-150 ${
                 isActive
-                  ? "border-[#AFC7FF] bg-[#EEF3FF] text-[#2D68FF]"
-                  : "border-[#DCE6F7] bg-white text-[#3267EB] hover:border-[#BFD2FF] hover:bg-[#F8FBFF]"
+                  ? "border-[#97B7FF] bg-[#ECF3FF] text-[#0B57D0] shadow-[0_0_0_2px_rgba(37,99,235,0.08)]"
+                  : "border-[#D4DDF0] bg-white text-[#2563EB] hover:border-[#BCD0F7] hover:bg-[#F9FBFF]"
               }`}
             >
-              <AudienceChipIcon icon={option.icon} />
-              <span>{option.label}</span>
+              <span className="shrink-0">
+                <AudienceChipIcon icon={option.icon} />
+              </span>
+              <span className="whitespace-nowrap leading-none">{option.label}</span>
             </button>
           );
         })}
