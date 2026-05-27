@@ -126,7 +126,7 @@ export default function SearchWorkspace({
         </SearchAxisContainer>
       }
       thread={
-        <SearchAxisContainer className={threadContainerClass}>
+        <SearchAxisContainer className={`${threadContainerClass} min-h-0`}>
           <SearchConversation
             query={activeQuery}
             resolvedQuery={resolvedQuery}

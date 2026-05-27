@@ -27,24 +27,23 @@ export default function DynamicResultCard({
         relative
         w-full
         overflow-hidden
-        rounded-[28px]
+        rounded-[24px]
         border
-        p-2.5
-        shadow-[0_4px_20px_rgba(15,23,42,0.04)]
+        p-3
+        shadow-[0_10px_28px_rgba(15,23,42,0.05)]
         cursor-pointer
         transition-all
         duration-300
         hover:-translate-y-1
-        hover:scale-[1.01]
-        hover:border-[#D6B9FF]
-        hover:shadow-[0_18px_40px_rgba(37,99,235,0.08)]
+        hover:border-[#C7D6F8]
+        hover:shadow-[0_18px_40px_rgba(68,110,255,0.08)]
       "
       style={{
         background: "#ffffff",
-        borderColor: "#ECEFF4",
+        borderColor: "#E3EBF7",
       }}
     >
-      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#F5F7FA]">
+      <div className="relative aspect-square overflow-hidden rounded-[18px] bg-[#F7F9FC]">
         <motion.img
           src={product.image}
           alt={product.title}
@@ -209,9 +208,9 @@ export default function DynamicResultCard({
               onSelect?.(product);
             }}
             className="
-              rounded-xl
-              border border-[#E5E7EB]
-              bg-[#F8FAFC]
+              rounded-full
+              border border-[#DCE5F2]
+              bg-[#F7F9FC]
               px-3 py-1.5
               text-[12px]
               font-medium

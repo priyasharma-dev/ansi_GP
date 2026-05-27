@@ -108,7 +108,7 @@ function FashionWebsitesPanel({ websites }) {
         </h3>
       </div>
 
-      <div className="rounded-[24px] border border-[#D7E7FF] bg-white px-5 py-5 shadow-[0_12px_34px_rgba(37,99,235,0.06)]">
+      <div className="rounded-[24px] border border-[#E3EBF7] bg-white px-5 py-5 shadow-[0_18px_44px_rgba(86,123,255,0.06)]">
         {websites.map((site, index) => (
           <div
             key={site.rank}
@@ -192,7 +192,7 @@ export default function FashionRightSidebar({
 
       <div className="flex-1 overflow-y-auto overflow-x-hidden px-5 py-5 pb-24">
         {isOpen && selectedProduct ? (
-          <div className="mt-4 rounded-[24px] border border-[#DCE8FA] bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(249,251,255,0.96))] p-5 shadow-[0_18px_40px_rgba(15,23,42,0.05)]">
+          <div className="mt-4 rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_44px_rgba(86,123,255,0.06)]">
             <div className="flex min-w-0 items-start gap-4">
               {selectedProduct.image ? (
                 <img
