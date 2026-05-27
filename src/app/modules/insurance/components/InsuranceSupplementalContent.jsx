@@ -97,7 +97,7 @@ export default function InsuranceSupplementalContent({
   }
 
   return (
-    <div className="mt-10 max-w-[900px]">
+    <div className="mt-10 w-full min-w-0">
       {variation !== "preference" ? (
         <InsurancePreferenceSection
           title="Which best describes your situation"

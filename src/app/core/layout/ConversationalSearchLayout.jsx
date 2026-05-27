@@ -13,6 +13,8 @@ export default function ConversationalSearchLayout({
   query,
   setQuery,
   onSearch,
+  floatingSearchContentInset,
+  header,
   hero,
   thread,
 }) {
@@ -26,7 +28,7 @@ export default function ConversationalSearchLayout({
             initial="initial"
             animate="animate"
             exit="exit"
-            className="space-y-6 pb-12"
+            className="category-page-top-spacing space-y-6 pb-12"
           >
             <SearchAxisContainer>
               <QueryInput
@@ -38,16 +40,18 @@ export default function ConversationalSearchLayout({
             {hero}
           </motion.div>
         ) : (
-          <motion.div
-            key="thread"
-            variants={fadeUpVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            className="pb-28"
-          >
-            {thread}
-          </motion.div>
+          <div key="thread" className="min-h-full">
+            {header}
+            <motion.div
+              variants={fadeUpVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="pb-28"
+            >
+              {thread}
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
@@ -56,6 +60,7 @@ export default function ConversationalSearchLayout({
           value={query}
           setValue={setQuery}
           onSearch={onSearch}
+          contentInset={floatingSearchContentInset}
         />
       ) : null}
     </div>

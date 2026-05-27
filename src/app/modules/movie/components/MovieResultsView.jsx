@@ -27,7 +27,10 @@ function PlatformPill({ label }) {
   );
 }
 
-export default function MovieResultsView({ content }) {
+export default function MovieResultsView({
+  content,
+  onSelectProduct,
+}) {
   const insightIcons = [Sparkles, TrendingUp, Users];
 
   return (
@@ -45,7 +48,11 @@ export default function MovieResultsView({ content }) {
 
         <div className="mt-5 space-y-4">
           {(content.results || []).map((movie) => (
-            <MovieCard key={movie.id} movie={movie} />
+            <MovieCard
+              key={movie.id}
+              movie={movie}
+              onSelect={onSelectProduct}
+            />
           ))}
         </div>
 
