@@ -12,6 +12,10 @@ import { fadeUpTransition, fadeUpVariants } from "@/app/shared/motion/fadeUp";
 import ExpandedProductExplorer from "./ExpandedProductExplorer";
 import ScrollableRecommendationRow from "./ScrollableRecommendationRow";
 
+import QuickPicksRow from "@/app/modules/skincare/components/QuickPicksRows";
+
+import AllRecommendations from "@/app/modules/skincare/components/AllRecommendations";
+
 export default function SearchResultStream({
   query,
   resolvedQuery,
@@ -35,13 +39,9 @@ export default function SearchResultStream({
   const categoryModule = useCategoryModule(category);
   const content = useMemo(
     () => categoryModule.getSearchExperienceContent(query, resolvedQuery),
-    [categoryModule, query, resolvedQuery]
+    [categoryModule, query, resolvedQuery],
   );
-  const {
-    activeExplorer,
-    openRightPanel,
-    closeExplorer,
-  } = useSearchUI();
+  const { activeExplorer, openRightPanel, closeExplorer } = useSearchUI();
   const ExplorerComponent = categoryModule.Explorer || ExpandedProductExplorer;
   const InsightsComponent = categoryModule.Insights;
   const PostSectionsComponent = categoryModule.PostSections;
@@ -112,7 +112,9 @@ export default function SearchResultStream({
   );
 
   return (
-    <div className={`flex w-full min-w-0 flex-col ${streamConfig.rootGapClass || "gap-6"}`}>
+    <div
+      className={`flex w-full min-w-0 flex-col ${streamConfig.rootGapClass || "gap-6"}`}
+    >
       <motion.div
         variants={fadeUpVariants}
         initial="initial"
@@ -156,6 +158,54 @@ export default function SearchResultStream({
           >
             {contentSections}
           </div>
+        ) : null}
+
+        {category === "skincare" ? (
+          <div className="space-y-10">
+            <QuickPicksRow
+              products={
+                content.sections?.flatMap((section) => section.products) || []
+              }
+              onSelectProduct={openRightPanel}
+            />
+
+            <AllRecommendations
+              products={content.recommendations || []}
+              onSelectProduct={openRightPanel}
+            />
+          </div>
+        ) : (
+          <div
+            className={`w-full ${streamConfig.sectionsGapClass || "space-y-9"}`}
+          >
+            {content.sections.map((section, index) => (
+              <div key={section.id} className="w-full min-w-0">
+                <motion.div
+                  variants={fadeUpVariants}
+                  initial="initial"
+                  animate="animate"
+                  transition={fadeUpTransition(index * 0.08)}
+                >
+                  <ScrollableRecommendationRow
+                    category={category}
+                    title={section.title}
+                    description={section.description}
+                    products={section.products}
+                    onSelectCard={openRightPanel}
+                  />
+                </motion.div>
+                {streamConfig.sectionDividerClass &&
+                index < content.sections.length - 1 ? (
+                  <div className={streamConfig.sectionDividerClass} />
+                ) : null}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* {PostSectionsComponent ? (
+          <PostSectionsComponent content={content} query={query} />
+        ) : null}
         ) : (
           <div
             className="w-full min-w-0"
@@ -165,7 +215,7 @@ export default function SearchResultStream({
           >
             {contentSections}
           </div>
-        )}
+        )} */}
       </div>
 
       {PostSectionsComponent ? (

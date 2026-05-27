@@ -10,6 +10,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { fadeUpVariants } from "@/app/shared/motion/fadeUp";
 
+
 const FILTERS = [
   "All",
   "Trending",
