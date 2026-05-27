@@ -1,16 +1,28 @@
-import { getHeroSuggestions, getSearchExperienceContent } from "@/lib/data/mockContent";
+import {
+  skincareHeroSuggestions,
+  skincareContent,
+} from "./skincareContent";
+
+import SkincareSearchExperience from "../components/SkincareSearchExperience";
+import SkincareResponse from "../components/SkincareResponse";
 
 export function getSkincareHeroSuggestions() {
-  return getHeroSuggestions("skincare");
+  return skincareHeroSuggestions;
 }
 
 export function getSkincareSearchExperienceContent() {
-  return getSearchExperienceContent("skincare");
+  return skincareContent;
 }
 
 const skincareData = {
   getHeroSuggestions: getSkincareHeroSuggestions,
-  getSearchExperienceContent: getSkincareSearchExperienceContent,
+
+  getSearchExperienceContent:
+    getSkincareSearchExperienceContent,
+
+  ContentComponent: SkincareSearchExperience,
+
+  ResponseComponent: SkincareResponse,
 };
 
 export default skincareData;
