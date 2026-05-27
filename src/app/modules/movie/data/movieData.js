@@ -93,6 +93,116 @@ const MOVIE_RESULTS = [
     image:
       "https://image.tmdb.org/t/p/w500/4GDy0PHYX3VRXUtwK5ysFbg3kEx.jpg",
   },
+  {
+    "id": "movie-inception",
+    "rank": 5,
+    "title": "Inception",
+    "year": "2010",
+    "runtime": "2h 28m",
+    "genres": ["Sci-Fi", "Thriller"],
+    "rating": "8.8",
+    "source": "IMDb",
+    "description": "A skilled thief enters people's dreams to steal secrets and is offered a chance at redemption.",
+    "ansiReason": "Mind-bending visuals, layered storytelling and an unforgettable ending.",
+    "tags": ["Dreams", "Psychological", "Twist Ending"],
+    "platformLabel": "Available on",
+    "platform": "Netflix",
+    "platformTone": "netflix",
+    "image": "https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"
+  },
+  {
+    "id": "movie-fight-club",
+    "rank": 6,
+    "title": "Fight Club",
+    "year": "1999",
+    "runtime": "2h 19m",
+    "genres": ["Drama", "Thriller"],
+    "rating": "8.8",
+    "source": "IMDb",
+    "description": "An insomniac office worker forms an underground fight club with a mysterious soap salesman.",
+    "ansiReason": "Dark, intense and packed with one of cinema’s most iconic twists.",
+    "tags": ["Psychological", "Cult Classic", "Twist Ending"],
+    "platformLabel": "Available on",
+    "platform": "Disney+",
+    "platformTone": "disney",
+    "image": "https://image.tmdb.org/t/p/w500/bptfVGEQuv6vDTIMVCHjJ9Dz8PX.jpg"
+  },
+  {
+    "id": "movie-interstellar",
+    "rank": 7,
+    "title": "Interstellar",
+    "year": "2014",
+    "runtime": "2h 49m",
+    "genres": ["Sci-Fi", "Adventure"],
+    "rating": "8.7",
+    "source": "IMDb",
+    "description": "A team of astronauts travels through a wormhole in search of a new home for humanity.",
+    "ansiReason": "Emotionally powerful with breathtaking visuals and ambitious science concepts.",
+    "tags": ["Space", "Emotional", "Epic"],
+    "platformLabel": "Available on",
+    "platform": "Prime Video",
+    "platformTone": "prime",
+    "image": "https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+  },
+
+  {
+    "id": "movie-se7en",
+    "rank": 8,
+    "title": "Se7en",
+    "year": "1995",
+    "runtime": "2h 7m",
+    "genres": ["Crime", "Thriller"],
+    "rating": "8.6",
+    "source": "IMDb",
+    "description": "Two detectives hunt a serial killer who uses the seven deadly sins as inspiration.",
+    "ansiReason": "Dark, gripping and famous for its chilling finale.",
+    "tags": ["Serial Killer", "Dark", "Suspense"],
+    "platformLabel": "Available on",
+    "platform": "HBO Max",
+    "platformTone": "hbo",
+    "image": "https://image.tmdb.org/t/p/w500/6yoghtyTpznpBik8EngEmJskVUO.jpg"
+  },
+  {
+    "id": "movie-the-matrix",
+    "rank": 9,
+    "title": "The Matrix",
+    "year": "1999",
+    "runtime": "2h 16m",
+    "genres": ["Sci-Fi", "Action"],
+    "rating": "8.7",
+    "source": "IMDb",
+    "description": "A hacker discovers that reality is a simulated world controlled by machines.",
+    "ansiReason": "Revolutionary action scenes and thought-provoking sci-fi themes.",
+    "tags": ["Cyberpunk", "Action", "Mind-bending"],
+    "platformLabel": "Available on",
+    "platform": "Netflix",
+    "platformTone": "netflix",
+    "image": "https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg"
+  },
+ 
+  {
+    "id": "movie-memento",
+    "rank":10,
+    "title": "Memento",
+    "year": "2000",
+    "runtime": "1h 53m",
+    "genres": ["Mystery", "Thriller"],
+    "rating": "8.4",
+    "source": "IMDb",
+    "description": "A man with short-term memory loss attempts to track down his wife's killer.",
+    "ansiReason": "Unique storytelling structure that keeps viewers constantly guessing.",
+    "tags": ["Nonlinear", "Psychological", "Mystery"],
+    "platformLabel": "Available on",
+    "platform": "Prime Video",
+    "platformTone": "prime",
+    "image": "https://image.tmdb.org/t/p/w500/fKTPH2WvH8nHTXeBYBVhawtRqtR.jpg"
+  }
+
+
+
+
+
+
 ];
 
 const MOVIE_SOURCES = [
@@ -162,14 +272,45 @@ const MOVIE_INSIGHTS = [
   },
 ];
 
+// const MOVIE_PLATFORMS = [
+//   "Netflix",
+//   "Prime Video",
+//   "Apple TV",
+//   "Disney+ Hotstar",
+//   "Lionsgate Play",
+//   "YouTube Movies",
+// ];
+
+
 const MOVIE_PLATFORMS = [
-  "Netflix",
-  "Prime Video",
-  "Apple TV",
-  "Disney+ Hotstar",
-  "Lionsgate Play",
-  "YouTube Movies",
+  {
+    id: "netflix",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg",
+  },
+  {
+    id: "prime-video",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Prime_Video.png",
+  },
+  {
+    id: "apple-tv",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/2/28/Apple_TV_Plus_Logo.svg",
+  },
+  {
+    id: "disney-hotstar",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/1/1e/Disney%2B_Hotstar_logo.svg",
+  },
+  {
+    id: "lionsgate-play",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/5/5f/Lionsgate_logo.svg",
+  },
+  {
+    id: "youtube-movies",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg",
+  },
 ];
+
+
+
 
 function detectMovieTheme(query = "", resolvedQuery = null) {
   const normalized = String(query || "").toLowerCase();
