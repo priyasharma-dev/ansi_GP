@@ -63,7 +63,8 @@ export default function RightPanel() {
   const hasPinnedSourcesPanel =
     category !== "generic" &&
     category !== "clarification" &&
-    category !== "insurance";
+    category !== "insurance" &&
+    category !== "debt-relief";
   const DetailSidebarComponent =
     category === "movie"
       ? RightSidebar

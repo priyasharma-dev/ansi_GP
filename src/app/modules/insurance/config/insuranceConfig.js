@@ -3,7 +3,7 @@ const insuranceConfig = {
   ownership:
     "Insurance contributors should keep provider ranking, card presentation, and details-panel logic inside this module.",
   workspace: {
-    mainSurfaceClassName: "bg-white min-[1320px]:overflow-y-hidden",
+    mainSurfaceClassName: "bg-white",
     centerContentInset: "42px",
     threadContainerClass: "category-page-top-spacing pb-[110px] lg:pb-[132px]",
     searchFeedMaxWidth: "1196px",
@@ -13,8 +13,8 @@ const insuranceConfig = {
   },
   conversation: {
     wrapperClass: "gap-6",
-    rowClass: "min-[1320px]:h-[calc(100vh-129px)]",
-    contentColumnClass: "min-[1320px]:h-[calc(100vh-129px)] min-[1320px]:overflow-y-auto min-[1320px]:overscroll-y-contain min-[1320px]:pr-2",
+    rowClass: "",
+    contentColumnClass: "min-[1320px]:pr-2",
     assistantStackClass: "gap-4",
     assistantRowClass: "gap-3.5",
     assistantIconClass: "mt-0.5 flex h-9 w-9",

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Share2 } from "lucide-react";
+import { ChevronDown, Share } from "lucide-react";
 
 export default function ResultsPageHeader({
   title,
@@ -70,7 +70,7 @@ export default function ResultsPageHeader({
               right: framePadding,
             }}
           >
-            <Share2 size={18} strokeWidth={1.9} />
+            <Share size={18} strokeWidth={1.9} />
             Share
           </button>
         </div>

@@ -100,6 +100,19 @@ export function entityExtractor(queryData) {
     productType = "thriller movies";
   }
 
+  if (
+    matchedCategory === "debt-relief" &&
+    (!productType || productType === "debt relief")
+  ) {
+    if (/\bsettlement\b|\bsettle\b/.test(normalizedQuery)) {
+      productType = "debt settlement";
+    } else if (/\bmanagement\b|\bcounseling\b|\bcounselling\b|\bdmp\b/.test(normalizedQuery)) {
+      productType = "debt management";
+    } else {
+      productType = "debt relief";
+    }
+  }
+
   if (numericValues.length > 0) {
     priceLimit = Number(numericValues[0]);
   }

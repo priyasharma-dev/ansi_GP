@@ -21,14 +21,14 @@ export default function InsuranceDetailPage({ provider, onBack }) {
         Back to results
       </button>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start 2xl:grid-cols-[minmax(0,1fr)_388px]">
+      <div className="grid gap-6 min-[1320px]:grid-cols-[minmax(0,1fr)_311px] min-[1320px]:items-start">
         <div className="min-w-0 space-y-4">
           <ProviderHeroCard provider={provider} />
           <FeatureList provider={provider} />
           <CoverageSummary provider={provider} />
         </div>
 
-        <div className="min-w-0 xl:sticky xl:top-[96px]">
+        <div className="min-w-0 min-[1320px]:sticky min-[1320px]:top-[105px]">
           <ProsConsSection provider={provider} />
         </div>
       </div>
