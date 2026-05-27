@@ -22,7 +22,7 @@ function SourceLogo({ source }) {
   if (source.logoStyle === "debtorg") {
     return (
       <span className="flex h-4 w-4 items-center justify-center rounded-[4px] bg-[#1E293B] text-[9px] font-bold text-white">
-        D
+        Da
       </span>
     );
   }
