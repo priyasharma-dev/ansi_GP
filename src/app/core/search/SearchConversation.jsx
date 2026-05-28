@@ -31,8 +31,12 @@ export default function SearchConversation({
   }, [query]);
 
   return (
-    <div className={`mx-auto flex w-full min-h-0 min-w-0 flex-col ${conversationConfig.wrapperClass || "gap-5"}`}>
-      <div className={`flex w-full min-h-0 min-w-0 flex-col min-[1320px]:flex-row min-[1320px]:items-start min-[1320px]:gap-6 ${conversationRowClass}`}>
+    <div
+      className={`mx-auto   flex w-full min-h-0 min-w-0 flex-col ${conversationConfig.wrapperClass || "gap-5"}`}
+    >
+      <div
+        className={`flex w-full min-h-0 min-w-0 flex-col min-[1320px]:flex-row min-[1320px]:items-start min-[1320px]:gap-6 ${conversationRowClass}`}
+      >
         <div className={`min-h-0 min-w-0 flex-1 ${contentColumnClass}`}>
           <motion.div
             initial={{ opacity: 0, y: 10 }}
@@ -72,7 +76,9 @@ export default function SearchConversation({
             transition={{ delay: 0.05 }}
             className={`flex w-full min-w-0 flex-col ${conversationConfig.assistantStackClass || "gap-5"}`}
           >
-            <div className={`flex min-w-0 items-start ${conversationConfig.assistantRowClass || "gap-3"}`}>
+            <div
+              className={`flex min-w-0 items-start ${conversationConfig.assistantRowClass || "gap-3"}`}
+            >
               {loading ? (
                 <div className="min-w-0 flex-1 pt-1">
                   <AnsiTypingLoader />
@@ -88,10 +94,7 @@ export default function SearchConversation({
         </div>
 
         {!loading && InlineSidebarComponent && content ? (
-          <InlineSidebarComponent
-            content={content}
-            query={query}
-          />
+          <InlineSidebarComponent content={content} query={query} />
         ) : null}
       </div>
     </div>

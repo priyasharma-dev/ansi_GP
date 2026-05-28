@@ -127,60 +127,6 @@ export default function MovieResultsView({ content, onSelectProduct }) {
         </div>
       </section>
 
-      {/* <section className="overflow-hidden rounded-[14px]   ">
-        <div className="  py-4">
-          <h4 className="text-[25px] font-semibold text-[#111827] flex items-center gap-2">
-            {" "}
-            If you liked this, you might also like
-            <span className="text-gray-400">
-              <Link />
-            </span>
-          </h4>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <div className="grid flex-1 grid-cols-1 md:grid-cols-3">
-            {movies.slice(0, 3).map((movie) => (
-              <div
-                key={movie.id}
-                className="flex min-w-0 flex-row items-center justify-center gap-3 rounded-[15px] px-5 py-4"
-              >
-                <img
-                  src={movie.image}
-                  alt={movie.title}
-                  className="h-[150px] w-full object-cover rounded-[15px]"
-                />
-
-                <div>
-                  <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#101828]">
-                    {movie.title}
-                  </h3>
-
-                  <p className="mt-1 text-[14px] text-medium text-[#667085]">
-                    {movie.year}
-                  </p>
-
-                  <p className="flex mt-2 font-semibold gap-2">
-                    <span>
-                      <Star className="fill-[#FBBF24] text-[#FBBF24]" />
-                    </span>
-                    {movie.rating}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div
-            onClick={() => {
-              console.log("clicked");
-            }}
-            className="flex shrink-0 cursor-pointer h-9 w-9 bg-white border border-gray-200 rounded-full items-center justify-center"
-          >
-            <ChevronRight />
-          </div>
-        </div>
-      </section> */}
       <RelatedMoviesCarousel movies={movies} />
       <PeopleReview />
       <ExploreByMood />
