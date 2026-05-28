@@ -20,15 +20,7 @@ function SectionHeading({ title, description, comparisonUrl }) {
         ) : null}
       </div>
 
-      <a
-        href={comparisonUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex h-11 items-center justify-center gap-2 self-start rounded-full border border-[#D4DCE9] bg-white px-4 text-[14px] font-medium text-[#2563EB] shadow-[0_6px_18px_rgba(15,23,42,0.04)] transition hover:border-[#BFD2FF] hover:bg-[#F8FBFF]"
-      >
-        Quick Comparison
-        <ExternalLink size={15} />
-      </a>
+     
     </div>
   );
 }

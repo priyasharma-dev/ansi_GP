@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowRight, BadgeCheck, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  CheckCircle2,
+  Copy,
+  ThumbsDown,
+  ThumbsUp,
+  Share2,
+} from "lucide-react";
 
 import DebtReliefProviderBrand from "./DebtReliefProviderBrand";
 
@@ -35,60 +43,61 @@ function SpotlightSection({ section, provider }) {
   }
 
   return (
-    <section className="space-y-4">
-      <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#111827]">
-        {section.title}
-      </h3>
+    <section className="space-y-0">
+  <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#111827]">
+    {section.title}
+  </h3>
 
-      <div className="rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
-        <div className="flex flex-col gap-4 min-[700px]:flex-row min-[700px]:items-start">
-          <div className="flex h-[78px] w-[96px] shrink-0 items-center justify-center rounded-[20px] bg-[#F5F7FB]">
-            <DebtReliefProviderBrand provider={provider} />
-          </div>
+  <div className="bg-white p-5">
+    <div className="flex flex-col gap-4 min-[700px]:flex-row min-[700px]:items-start">
+      <div className="flex h-[78px] w-[96px] shrink-0 items-center justify-center rounded-[20px] bg-[#F5F7FB]">
+        <DebtReliefProviderBrand provider={provider} />
+      </div>
 
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-3">
-              <p className="text-[24px] font-semibold tracking-[-0.03em] text-[#111827]">
-                {provider.providerName}
-              </p>
-              <div className="flex flex-wrap items-center gap-2 text-[14px] text-[#667085]">
-                <span className="font-semibold text-[#111827]">{provider.rating}</span>
-                <StarRow rating={parseFloat(provider.rating)} />
-                <span>({provider.reviews})</span>
-              </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-[24px] font-semibold tracking-[-0.03em] text-[#111827]">
+          {provider.providerName}
+        </p>
+
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-[14px] text-[#667085]">
+          <span className="font-semibold text-[#111827]">{provider.rating}</span>
+          <StarRow rating={parseFloat(provider.rating)} />
+          <span>({provider.reviews})</span>
+        </div>
+
+        <div className="mt-4 space-y-2.5">
+          {section.bullets.map((item) => (
+            <div
+              key={item}
+              className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[#344054]"
+            >
+              <span className="mt-[2px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
+                <CheckCircle2 size={12} />
+              </span>
+              <span>{item}</span>
             </div>
+          ))}
+        </div>
 
-            <div className="mt-4 space-y-2.5">
-              {section.bullets.map((item) => (
-                <div key={item} className="flex items-start gap-2.5 text-[14px] leading-[1.65] text-[#344054]">
-                  <span className="mt-[2px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
-                    <CheckCircle2 size={12} />
-                  </span>
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-4 flex flex-wrap gap-2">
-              {section.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-[#F5F7FB] px-2.5 py-1 text-[11px] font-medium text-[#344054]"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {section.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full bg-[#F5F7FB] px-2.5 py-1 text-[11px] font-medium text-[#344054]"
+            >
+              {tag}
+            </span>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
   );
 }
-
 function ProcessSection({ steps }) {
   return (
-    <section className="space-y-4">
+    <section className="space-y-1">
       <div>
         <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#111827]">
           How Debt Relief Works
@@ -96,8 +105,8 @@ function ProcessSection({ steps }) {
         <p className="mt-1 text-[14px] text-[#667085]">A simple 4-step process.</p>
       </div>
 
-      <div className="rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
-        <div className="grid gap-5 min-[820px]:grid-cols-4">
+      <div className="  bg-white p-5 ">
+        <div className="grid gap-4 min-[820px]:grid-cols-4">
           {steps.map((step, index) => (
             <div key={step.step} className="relative">
               <div className="flex items-center gap-3">
@@ -144,31 +153,34 @@ function DecisionGuideSection({ rows, comparisonUrl }) {
         <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#111827]">
           Quick Decision Guide
         </h3>
-        <a
-          href={comparisonUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 self-start rounded-full border border-[#D4DCE9] bg-white px-4 py-2 text-[14px] font-medium text-[#2563EB] transition hover:border-[#BFD2FF] hover:bg-[#F8FBFF]"
-        >
-          Quick Comparison
-          <ArrowRight size={14} />
-        </a>
+
+       
       </div>
 
-      <div className="overflow-hidden rounded-[24px] border border-[#E3EBF7] bg-white shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
-        <div className="grid grid-cols-[1.35fr_1fr] gap-4 border-b border-[#EEF2F6] px-5 py-4 text-[11px] font-medium uppercase tracking-[0.12em] text-[#98A2B3]">
+      <div className="overflow-hidden rounded-[16px] border border-[#E5E7EB] bg-white">
+        <div className="grid grid-cols-[1.35fr_1fr] gap-4 border-b border-[#E5E7EB] px-5 py-3 text-[12px] font-semibold text-[#111827]">
           <p>Situation</p>
           <p>Best Option</p>
         </div>
+
         {rows.map((row, index) => (
           <div
             key={row.situation}
             className={`grid grid-cols-[1.35fr_1fr] gap-4 px-5 py-4 text-[13px] ${
-              index < rows.length - 1 ? "border-b border-[#F2F4F7]" : ""
+              index < rows.length - 1 ? "border-b border-[#E5E7EB]" : ""
             }`}
           >
             <p className="text-[#344054]">{row.situation}</p>
-            <p className="font-medium text-[#111827]">{row.bestOption}</p>
+
+            <a
+              href={comparisonUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-[#111827] underline underline-offset-2"
+            >
+              {row.bestOption}
+              <ArrowRight size={12} className="-rotate-45 shrink-0" />
+            </a>
           </div>
         ))}
       </div>
@@ -183,14 +195,20 @@ function WarningSection({ columns }) {
         Important Before Choosing Any Debt Relief Company
       </h3>
 
-      <div className="grid gap-4 rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_52px_rgba(86,123,255,0.05)] min-[840px]:grid-cols-2">
-        <div className="rounded-[18px] bg-[#FAFBFF] p-4">
+      <div className="grid gap-0 rounded-[24px] border border-[#EAF2FF] bg-[#FAFCFF] min-[840px]:grid-cols-2">
+        
+        {/* Left Side */}
+        <div className="p-5 min-[840px]:border-r min-[840px]:border-[#EAF2FF]">
           <p className="text-[14px] font-semibold text-[#111827]">
             Watch for these red flags:
           </p>
+
           <div className="mt-4 space-y-2.5">
             {columns.redFlags.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-[13px] leading-[1.65] text-[#526071]">
+              <div
+                key={item}
+                className="flex items-start gap-2.5 text-[13px] leading-[1.65] text-[#526071]"
+              >
                 <span className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#4C7DFF]" />
                 <span>{item}</span>
               </div>
@@ -198,21 +216,102 @@ function WarningSection({ columns }) {
           </div>
         </div>
 
-        <div className="rounded-[18px] bg-[#FAFBFF] p-4">
+        {/* Right Side */}
+        <div className="p-5">
           <p className="text-[14px] font-semibold text-[#111827]">
             A legitimate debt relief company should:
           </p>
+
           <div className="mt-4 space-y-2.5">
             {columns.goodSigns.map((item) => (
-              <div key={item} className="flex items-start gap-2.5 text-[13px] leading-[1.65] text-[#526071]">
-                <span className="mt-[1px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
+              <div
+                key={item}
+                className="flex items-start gap-2.5 text-[13px] leading-[1.65] text-[#526071]"
+              >
+                <span className="mt-[1px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#F2F7FF] text-[#2558D8]">
                   <CheckCircle2 size={11} />
                 </span>
+
                 <span>{item}</span>
               </div>
             ))}
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ContinueExploringSection() {
+  const exploreOptions = [
+    { text: "Lowest monthly payment", url: "?filter=lowest-payment" },
+    { text: "Fast approval", url: "?filter=fast-approval" },
+    { text: "Full coverage", url: "?filter=full-coverage" },
+    { text: "Good customer support", url: "?filter=customer-support" },
+  ];
+
+  return (
+    <section className="space-y-4 pt-2">
+      <div>
+        <h3 className="text-[20px] font-semibold tracking-[-0.03em] text-[#111827]">
+          Continue Exploring
+        </h3>
+        <p className="mt-1 text-[14px] text-[#667085]">
+          Ask follow-up questions to better understand your debt relief options.
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {exploreOptions.map((option) => (
+            <a
+              key={option.text}
+              href={option.url}
+              className="inline-flex h-[44px] items-center justify-center rounded-full border border-[#D0E2FF] bg-white px-5 text-[14px] font-semibold text-[#2558D8] shadow-[0_2px_4px_rgba(37,88,216,0.02)] transition hover:bg-[#F4F8FF] hover:border-[#2558D8] no-underline"
+            >
+              {option.text}
+            </a>
+          ))}
+        </div>
+      </div>
+
+ 
+      <div className="flex flex-col gap-2 pt-1">
+        <p className="text-[12px] text-[#94A3B8]">
+          AI can make mistakes, so double-check responses
+        </p>
+        
+     <div className="flex items-center justify-start gap-1">
+  <button 
+    type="button" 
+    className="flex h-8 w-8 items-center justify-center rounded-full text-[#94A3B8] transition hover:bg-[#F1F5F9] hover:text-[#64748B]"
+    aria-label="Thumbs up"
+  >
+    <ThumbsUp size={15} />
+  </button>
+
+  <button 
+    type="button" 
+    className="flex h-8 w-8 items-center justify-center rounded-full text-[#94A3B8] transition hover:bg-[#F1F5F9] hover:text-[#64748B]"
+    aria-label="Thumbs down"
+  >
+    <ThumbsDown size={15} />
+  </button>
+
+  <button 
+    type="button" 
+    className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[12px] font-medium text-[#64748B] transition hover:bg-[#F1F5F9]"
+  >
+    <Copy size={14} className="text-[#94A3B8]" />
+    
+  </button>
+
+  <button 
+    type="button" 
+    className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[12px] font-medium text-[#64748B] transition hover:bg-[#F1F5F9]"
+  >
+    <Share2 size={14} className="text-[#94A3B8]" />
+  
+  </button>
+</div>
       </div>
     </section>
   );
@@ -239,6 +338,8 @@ export default function DebtReliefSupplementalContent({
         comparisonUrl={content.comparisonUrl}
       />
       <WarningSection columns={content.warningColumns || { redFlags: [], goodSigns: [] }} />
+      
+      <ContinueExploringSection />
     </div>
   );
 }
