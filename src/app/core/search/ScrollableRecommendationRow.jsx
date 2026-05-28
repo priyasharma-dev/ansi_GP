@@ -28,11 +28,12 @@ export default function ScrollableRecommendationRow({
   }
 
   return (
-    <section className="w-full min-w-0 space-y-5">
+    <section className="w-full min-w-0 space-y-5 ">
       <div className="mb-5 min-w-0">
         <h3
           className={`break-words font-semibold tracking-tight ${
-            rowConfig.titleClass || "text-[22px] font-semibold tracking-[-0.03em] text-[#111827]"
+            rowConfig.titleClass ||
+            "text-[22px] font-semibold tracking-[-0.03em] text-[#111827]"
           }`}
         >
           {title}
@@ -43,7 +44,9 @@ export default function ScrollableRecommendationRow({
       </div>
 
       <div className="w-full overflow-x-auto pb-3 scrollbar-none">
-        <div className={`flex w-max min-w-full snap-x snap-mandatory pr-1 ${rowConfig.trackClass || "gap-5"}`}>
+        <div
+          className={`flex w-max min-w-full snap-x snap-mandatory pr-1 ${rowConfig.trackClass || "gap-5"}`}
+        >
           {products.map((product, index) => (
             <div
               key={product.id}
@@ -60,7 +63,9 @@ export default function ScrollableRecommendationRow({
         </div>
       </div>
       {description ? (
-        <p className={`break-words text-[15px] leading-7 text-[#4B5568] ${rowConfig.descriptionClass || "mt-5 max-w-4xl"}`}>
+        <p
+          className={`break-words text-[15px] leading-7 text-[#4B5568] ${rowConfig.descriptionClass || "mt-5 max-w-4xl"}`}
+        >
           {description}
         </p>
       ) : null}

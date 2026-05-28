@@ -43,7 +43,9 @@ function SourceChip({ chip }) {
 export default function MovieResponseBlock({ text, currentTime, content }) {
   return (
     <>
-      <p className="text-[16px] text-[rgba(74,85,101,0.72)]">Thought for 6 seconds</p>
+      <p className="text-[16px] text-[rgba(74,85,101,0.72)]">
+        Thought for 6 seconds
+      </p>
 
       <div className="mt-4 min-w-0 max-w-[700px]">
         <p className="text-[18px] leading-[1.7] text-[#1F2937]">{text}</p>

@@ -1,11 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  BadgeCheck,
-  Layers3,
-  Sparkle,
-} from "lucide-react";
+import { BadgeCheck, Layers3, Sparkle } from "lucide-react";
 
 const cards = [
   {
@@ -30,7 +26,7 @@ export default function DynamicRecommendationBlock({
   intent = "search",
 }) {
   return (
-    <section className="w-full   min-w-0 rounded-[32px] border border-white/70 bg-white/82 p-5 shadow-[0_20px_70px_rgba(15,23,42,0.05)] backdrop-blur-2xl sm:p-6">
+    <section className="w-full   min-w-0 rounded-[32px] border border-white/70 bg-green-500  p-5 shadow-[0_20px_70px_rgba(15,23,42,0.05)] backdrop-blur-2xl sm:p-6">
       <div className="mb-5 flex min-w-0 flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-gray-900">
@@ -55,11 +51,12 @@ export default function DynamicRecommendationBlock({
             Search summary
           </p>
           <h3 className="mt-3 break-words text-2xl font-semibold">
-            The engine is seeing a strong signal for curated, comparison-ready results.
+            The engine is seeing a strong signal for curated, comparison-ready
+            results.
           </h3>
           <p className="mt-3 break-words text-sm leading-7 text-blue-100/80">
-            Queries in this cluster respond best to concise summaries, ranked options,
-            and supporting references before deeper exploration.
+            Queries in this cluster respond best to concise summaries, ranked
+            options, and supporting references before deeper exploration.
           </p>
         </motion.div>
 

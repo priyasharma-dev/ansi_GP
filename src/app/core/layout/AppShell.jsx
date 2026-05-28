@@ -5,14 +5,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 
 import { useSearchUI } from "@/app/core/state/SearchUIContext";
-import { mobileRightPanelVariants, panelBackdropVariants } from "@/app/shared/motion/slidePanel";
+import {
+  mobileRightPanelVariants,
+  panelBackdropVariants,
+} from "@/app/shared/motion/slidePanel";
 import { useCategoryModule } from "@/app/shared/hooks/useCategoryModule";
 
-export default function AppShell({
-  sidebar,
-  children,
-  rightPanel,
-}) {
+export default function AppShell({ sidebar, children, rightPanel }) {
   const [isDesktop, setIsDesktop] = useState(false);
   const mainScrollRef = useRef(null);
   const desktopPanelRef = useRef(null);
@@ -91,8 +90,7 @@ export default function AppShell({
     "fixed inset-x-3 bottom-3 top-16 z-50 overflow-hidden rounded-[28px] border border-[#E6ECF5] bg-white/95 shadow-[0_20px_80px_rgba(15,23,42,0.12)] backdrop-blur-xl lg:hidden";
   const hasSharedShellSidebar =
     pathname === "/" || pathname.startsWith("/chat");
-  const leftOffset =
-    isDesktop && hasSharedShellSidebar ? "120px" : "0px";
+  const leftOffset = isDesktop && hasSharedShellSidebar ? "120px" : "0px";
   const rightOffset = shouldShowDesktopPanel
     ? `calc(${desktopPanelWidth}px + ${desktopPanelGap}px)`
     : "0px";
@@ -101,9 +99,7 @@ export default function AppShell({
     : "0px";
   const mainSurfaceClassName =
     workspaceConfig.mainSurfaceClassName ||
-    (shouldUseInsuranceWorkspaceDefaults
-      ? "bg-white"
-      : "");
+    (shouldUseInsuranceWorkspaceDefaults ? "bg-white" : "");
   const searchFeedSidePadding =
     workspaceConfig.searchFeedSidePadding ||
     (shouldUseInsuranceWorkspaceDefaults
@@ -117,60 +113,66 @@ export default function AppShell({
     workspaceConfig.threadMaxWidth ||
     (shouldUseInsuranceWorkspaceDefaults ? "100%" : searchFeedMaxWidth);
 
-  const canAncestorConsumeWheel = useCallback((startNode, boundaryNode, deltaY) => {
-    let currentNode = startNode;
+  const canAncestorConsumeWheel = useCallback(
+    (startNode, boundaryNode, deltaY) => {
+      let currentNode = startNode;
 
-    while (currentNode && currentNode !== boundaryNode) {
-      const { overflowY } = window.getComputedStyle(currentNode);
-      const isScrollableY =
-        (overflowY === "auto" || overflowY === "scroll") &&
-        currentNode.scrollHeight > currentNode.clientHeight + 1;
+      while (currentNode && currentNode !== boundaryNode) {
+        const { overflowY } = window.getComputedStyle(currentNode);
 
-      if (isScrollableY) {
-        const canScrollDown =
-          currentNode.scrollTop + currentNode.clientHeight <
-          currentNode.scrollHeight - 1;
-        const canScrollUp = currentNode.scrollTop > 0;
+        const isScrollableY =
+          (overflowY === "auto" || overflowY === "scroll") &&
+          currentNode.scrollHeight > currentNode.clientHeight + 1;
 
-        if ((deltaY > 0 && canScrollDown) || (deltaY < 0 && canScrollUp)) {
-          return true;
+        if (isScrollableY) {
+          const canScrollDown =
+            currentNode.scrollTop + currentNode.clientHeight <
+            currentNode.scrollHeight - 1;
+
+          const canScrollUp = currentNode.scrollTop > 0;
+
+          if ((deltaY > 0 && canScrollDown) || (deltaY < 0 && canScrollUp)) {
+            return true;
+          }
         }
+
+        currentNode = currentNode.parentElement;
       }
 
-      currentNode = currentNode.parentElement;
-    }
+      return false;
+    },
+    [],
+  );
+  const handleDesktopPanelWheel = useCallback(
+    (event) => {
+      if (!isDesktop || !desktopPanelRef.current || !mainScrollRef.current) {
+        return;
+      }
 
-    return false;
-  }, []);
+      const { deltaY } = event;
 
-  const handleDesktopPanelWheel = useCallback((event) => {
-    if (!isDesktop || !desktopPanelRef.current || !mainScrollRef.current) {
-      return;
-    }
+      if (!deltaY) {
+        return;
+      }
 
-    const { deltaY } = event;
+      const currentNode =
+        event.target instanceof HTMLElement ? event.target : null;
 
-    if (!deltaY) {
-      return;
-    }
+      if (
+        currentNode &&
+        canAncestorConsumeWheel(currentNode, desktopPanelRef.current, deltaY)
+      ) {
+        return;
+      }
 
-    const currentNode = event.target instanceof HTMLElement
-      ? event.target
-      : null;
-
-    if (
-      currentNode &&
-      canAncestorConsumeWheel(currentNode, desktopPanelRef.current, deltaY)
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    mainScrollRef.current.scrollBy({
-      top: deltaY,
-      behavior: "auto",
-    });
-  }, [canAncestorConsumeWheel, isDesktop]);
+      event.preventDefault();
+      mainScrollRef.current.scrollBy({
+        top: deltaY,
+        behavior: "auto",
+      });
+    },
+    [canAncestorConsumeWheel, isDesktop],
+  );
 
   return (
     <div
@@ -237,7 +239,7 @@ export default function AppShell({
         <aside
           ref={desktopPanelRef}
           onWheel={handleDesktopPanelWheel}
-          className="sticky top-[105px] z-20 mt-[105px] ml-6 hidden h-[calc(100vh-129px)] w-[311px] self-start shrink-0 overflow-hidden rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white shadow-[0_4px_20px_rgba(15,23,42,0.03)] isolate lg:block"
+          className="sticky top-[105px] z-20 mt-[105px] ml-6 hidden h-[calc(100vh-129px)] w-[311px] self-start shrink-0 overflow-hidden   isolate lg:block"
         >
           <div className="relative z-10 h-full w-full min-w-0 overflow-hidden bg-transparent">
             {rightPanel}
