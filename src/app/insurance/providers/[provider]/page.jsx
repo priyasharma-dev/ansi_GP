@@ -37,7 +37,11 @@ function InsuranceProviderRouteContent() {
     null;
 
   return (
-    <InsuranceLayout title={experienceContent.promptTitle || query}>
+    <InsuranceLayout
+      title={experienceContent.promptTitle || query}
+      contentWrapperClassName="w-full min-w-0 break-words"
+      contentWrapperStyle={null}
+    >
       <InsuranceDetailPage
         provider={provider}
         onBack={() => router.push(`/?q=${encodeURIComponent(query)}`)}

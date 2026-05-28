@@ -10,6 +10,7 @@ import InsuranceComparisonPage from "./InsuranceComparisonPage";
 import InsurancePreferenceSection from "./InsurancePreferenceSection";
 import InsuranceProviderCard from "./InsuranceProviderCard";
 import InsuranceSponsoredPicksView from "./InsuranceSponsoredPicksView";
+import InsuranceSponsoredPicksV2View from "./InsuranceSponsoredPicksV2View";
 
 function reorderProvidersForPreferences(providers, selectedTags) {
   if (!selectedTags.length) {
@@ -132,6 +133,7 @@ export default function InsuranceVariationRouter({
   const pageMode = searchParams.get("insurancePage") || "results";
   const variation = content.variation || "comparison";
   const isSponsoredPicksResult = content.resultMode === "sponsored-picks";
+  const isSponsoredPicksV2Result = content.resultMode === "sponsored-picks-v2";
 
   const providers = useMemo(() => {
     if (variation !== "preference") {
@@ -162,6 +164,16 @@ export default function InsuranceVariationRouter({
         onSearch={onSearch}
         selectedProviderId={selectedProduct?.id || null}
         onSelectProvider={(provider) => openRightPanel(provider, { expanded: true })}
+      />
+    );
+  }
+
+  if (isSponsoredPicksV2Result) {
+    return (
+      <InsuranceSponsoredPicksV2View
+        content={content}
+        query={query}
+        onSearch={onSearch}
       />
     );
   }

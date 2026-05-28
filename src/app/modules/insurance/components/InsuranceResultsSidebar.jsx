@@ -36,7 +36,7 @@ export default function InsuranceResultsSidebar({
     isRightPanelLoading,
     selectedProduct,
   } = useSearchUI();
-  const isSponsoredPicks = content?.resultMode === "sponsored-picks";
+  const isSponsoredPicks = String(content?.resultMode || "").startsWith("sponsored-picks");
   const isDetailRail = Boolean(selectedProduct) || isRightPanelLoading;
   const displayWebsites = useMemo(
     () => getDisplayWebsites(content?.topWebsites || []),

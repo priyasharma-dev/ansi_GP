@@ -158,9 +158,7 @@ export default function SearchResultStream({
           >
             {contentSections}
           </div>
-        ) : null}
-
-        {category === "skincare" ? (
+        ) : category === "skincare" ? (
           <div className="space-y-10">
             <QuickPicksRow
               products={
@@ -202,20 +200,6 @@ export default function SearchResultStream({
             ))}
           </div>
         )}
-
-        {/* {PostSectionsComponent ? (
-          <PostSectionsComponent content={content} query={query} />
-        ) : null}
-        ) : (
-          <div
-            className="w-full min-w-0"
-            style={{
-              paddingInline: streamContentInset || undefined,
-            }}
-          >
-            {contentSections}
-          </div>
-        )} */}
       </div>
 
       {PostSectionsComponent ? (

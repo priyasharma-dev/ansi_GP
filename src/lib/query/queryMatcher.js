@@ -146,6 +146,11 @@ const CATEGORY_DICTIONARY = {
         "compare auto insurance companies",
         "new driver insurance",
         "insurance for new drivers",
+        "sponsored auto insurance version 2",
+        "sponsored auto insurance version two",
+        "sponsored auto insurance v2",
+        "sponsored insurance version 2",
+        "sponsored insurance v2",
       ],
       weight: 1,
     },
@@ -236,6 +241,42 @@ const CATEGORY_DICTIONARY = {
       weight: 0.9,
     },
   ],
+  games: [
+    {
+      canonical: "games",
+      aliases: [
+        "games",
+        "game",
+        "gaming",
+        "mobile games",
+        "pc games",
+        "console games",
+        "arcade games",
+        "best games",
+        "top games",
+      ],
+      weight: 1,
+    },
+  ],
+  bestheadphones: [
+    {
+      canonical: "best headphones",
+      aliases: [
+        "best headphones",
+        "best headphone",
+        "headphones",
+        "wireless headphones",
+        "noise cancelling headphones",
+        "noise canceling headphones",
+        "gaming headphones",
+        "gaming headset",
+        "anc headphones",
+        "over ear headphones",
+        "travel headphones",
+      ],
+      weight: 1,
+    },
+  ],
   skincare: [
     {
       canonical: "skincare",
@@ -290,7 +331,7 @@ const CATEGORY_DICTIONARY = {
   ],
 };
 
-const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "debt-relief", "movie", "skincare", "news"];
+const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "debt-relief", "movie", "games", "bestheadphones", "skincare", "news"];
 
 const TOKEN_STOP_WORDS = new Set([
   "a",

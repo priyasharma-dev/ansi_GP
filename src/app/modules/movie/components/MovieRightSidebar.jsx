@@ -134,7 +134,7 @@ export default function MovieRightSidebar({
                     {source.domain}
                   </p>
                 </div>
-                <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-col items-center gap-2">
                   <SourceLogo label={source.logo} />
                   <ExternalLink size={14} className="text-[#98A2B3]" />
                 </div>
@@ -180,12 +180,12 @@ export default function MovieRightSidebar({
             {collections.map((collection) => (
               <div
                 key={collection.title}
-                className="relative overflow-hidden rounded-[18px] border border-[rgba(15,23,42,0.05)]"
+                className="relative overflow-hidden rounded-[14px] border border-[rgba(15,23,42,0.05)]"
               >
                 <img
                   src={collection.image}
                   alt={collection.title}
-                  className="h-[92px] w-full object-cover"
+                  className="h-[105px] w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(2,6,23,0.85),rgba(2,6,23,0.35),rgba(2,6,23,0.08))]" />
                 <div className="absolute inset-0 flex flex-col justify-center px-4">

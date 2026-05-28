@@ -92,7 +92,7 @@ export default function InsuranceSupplementalContent({
     router.push(`/?q=${encodeURIComponent(promptText)}`);
   };
 
-  if (content?.resultMode === "sponsored-picks") {
+  if (String(content?.resultMode || "").startsWith("sponsored-picks")) {
     return null;
   }
 

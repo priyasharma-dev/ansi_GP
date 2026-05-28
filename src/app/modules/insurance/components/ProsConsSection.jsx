@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import {
   BadgeCheck,
   Coins,
   MessageCircle,
   Phone,
+  PhoneCall,
   Shield,
+  ShieldCheck,
   Timer,
+  X,
 } from "lucide-react";
 
 function StarRow({ rating = 4.4, size = 14 }) {
@@ -79,7 +82,7 @@ function getQuickFactValue(provider, labelMatcher, fallback) {
   return match?.value || fallback;
 }
 
-function PhoneCallModal({
+export function PhoneCallModal({
   isOpen,
   phoneNumber,
   phoneHref,
@@ -91,15 +94,20 @@ function PhoneCallModal({
       return undefined;
     }
 
+    const previousOverflow = document.body.style.overflow;
     const handleKeyDown = (event) => {
       if (event.key === "Escape") {
         onClose();
       }
     };
 
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
 
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) {
@@ -107,62 +115,73 @@ function PhoneCallModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.42)] px-4 py-6 backdrop-blur-[2px]"
-      onClick={onClose}
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="insurance-call-now-title"
-        className="w-full max-w-[420px] rounded-[28px] border border-[#DCE5F2] bg-white p-6 shadow-[0_24px_64px_rgba(15,23,42,0.18)]"
-        onClick={(event) => event.stopPropagation()}
-      >
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            <p
-              id="insurance-call-now-title"
-              className="text-[20px] font-semibold tracking-[-0.03em] text-[#0F172A]"
+    <div className="fixed inset-0 z-50">
+      <button
+        type="button"
+        aria-label="Close call popup backdrop"
+        className="absolute inset-0 bg-[rgba(15,23,42,0.42)] backdrop-blur-md"
+        onClick={onClose}
+      />
+
+      <div className="relative z-10 flex min-h-full items-center justify-center px-4 py-6">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="insurance-call-now-title"
+          className="w-full max-w-[420px] rounded-[28px] border border-[#DCE5F2] bg-white p-5 shadow-[0_24px_64px_rgba(15,23,42,0.18)] sm:p-6"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
+                <PhoneCall size={20} strokeWidth={2.1} />
+              </div>
+              <p
+                id="insurance-call-now-title"
+                className="mt-4 text-[20px] font-semibold tracking-[-0.03em] text-[#0F172A]"
+              >
+                Call {providerName}
+              </p>
+              <p className="mt-1 text-[14px] leading-[1.6] text-[#667085]">
+                Use the number below to connect with the provider directly.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close call popup"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#98A2B3] transition hover:bg-[#F5F7FB] hover:text-[#475467]"
             >
-              Call {providerName}
-            </p>
-            <p className="mt-1 text-[14px] leading-[1.6] text-[#667085]">
-              Use the number below to connect with the provider directly.
+              <X size={18} strokeWidth={2.2} />
+            </button>
+          </div>
+
+          <div className="mt-6 rounded-[20px] border border-[#E3EBF7] bg-[#F8FAFF] px-5 py-5">
+            <div className="flex items-center gap-2 text-[#98A2B3]">
+              <ShieldCheck size={14} strokeWidth={2.1} />
+              <p className="text-[12px] font-medium uppercase tracking-[0.12em]">
+                Phone Number
+              </p>
+            </div>
+            <p className="mt-2 text-[30px] font-semibold tracking-[-0.05em] text-[#2558D8]">
+              {phoneNumber || "Phone number not available."}
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close call popup"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#98A2B3] transition hover:bg-[#F5F7FB] hover:text-[#475467]"
-          >
-            X
-          </button>
+          {phoneHref ? (
+            <a
+              href={phoneHref}
+              className="mt-5 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#2558D8] text-[15px] font-semibold text-white transition hover:bg-[#1F54D4]"
+            >
+              <PhoneCall size={16} strokeWidth={2.1} />
+              Call {phoneNumber}
+            </a>
+          ) : (
+            <p className="mt-5 rounded-[16px] border border-[#F1D7D7] bg-[#FFF8F8] px-4 py-3 text-[14px] text-[#B54747]">
+              Phone number not available.
+            </p>
+          )}
         </div>
-
-        <div className="mt-6 rounded-[20px] border border-[#E3EBF7] bg-[#F8FAFF] px-5 py-5">
-          <p className="text-[12px] font-medium uppercase tracking-[0.12em] text-[#98A2B3]">
-            Phone Number
-          </p>
-          <p className="mt-2 text-[30px] font-semibold tracking-[-0.05em] text-[#2558D8]">
-            {phoneNumber || "Phone number not available."}
-          </p>
-        </div>
-
-        {phoneHref ? (
-          <a
-            href={phoneHref}
-            className="mt-5 inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#2558D8] text-[15px] font-semibold text-white transition hover:bg-[#1F54D4]"
-          >
-            <Phone size={16} />
-            Call {phoneNumber}
-          </a>
-        ) : (
-          <p className="mt-5 rounded-[16px] border border-[#F1D7D7] bg-[#FFF8F8] px-4 py-3 text-[14px] text-[#B54747]">
-            Phone number not available.
-          </p>
-        )}
       </div>
     </div>
   );
@@ -292,69 +311,57 @@ function QuickFactsPanel({ provider }) {
   );
 }
 
-export default function ProsConsSection({ provider }) {
+export default function ProsConsSection({ provider, onOpenCallModal }) {
   const phoneNumber = getPhoneNumber(provider);
-  const phoneHref = getPhoneHref(provider);
-  const [isCallModalOpen, setIsCallModalOpen] = useState(false);
 
   return (
-    <>
-      <PhoneCallModal
-        isOpen={isCallModalOpen}
-        phoneNumber={phoneNumber}
-        phoneHref={phoneHref}
-        providerName={provider.providerName}
-        onClose={() => setIsCallModalOpen(false)}
-      />
+    <div className="space-y-4">
+      <div className="rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_52px_rgba(86,123,255,0.05)] sm:p-6">
+        <p className="text-[18px] font-semibold text-[#0F172A]">
+          Get a Quote or Call {provider.providerName}
+        </p>
 
-      <div className="space-y-4">
-        <div className="rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_52px_rgba(86,123,255,0.05)] sm:p-6">
-          <p className="text-[18px] font-semibold text-[#0F172A]">
-            Get a Quote or Call {provider.providerName}
-          </p>
-
-          <div className="mt-4 flex items-center gap-4">
-            <span className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
-              <Phone size={24} />
-            </span>
-            <div>
-              <p className="text-[20px] font-bold tracking-[-0.04em] text-[#2558D8] sm:text-[22px]">
-                {phoneNumber || "Phone number unavailable"}
-              </p>
-              <p className="mt-1 text-[12px] text-[#94A3B8]">
-                {provider.phoneHours || "Available 7 AM – 10 PM (EST)"}
-              </p>
-            </div>
+        <div className="mt-4 flex items-center gap-4">
+          <span className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
+            <Phone size={24} />
+          </span>
+          <div>
+            <p className="text-[20px] font-bold tracking-[-0.04em] text-[#2558D8] sm:text-[22px]">
+              {phoneNumber || "Phone number unavailable"}
+            </p>
+            <p className="mt-1 text-[12px] text-[#94A3B8]">
+              {provider.phoneHours || "Available 7 AM – 10 PM (EST)"}
+            </p>
           </div>
-
-          <div className="mt-5 space-y-3">
-            <button
-              type="button"
-              onClick={() => setIsCallModalOpen(true)}
-              className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#2558D8] text-[15px] font-semibold text-white transition hover:bg-[#1F54D4]"
-            >
-              <Phone size={16} />
-              Call Now
-            </button>
-            <a
-              href={provider.websiteUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[16px] border border-[#C7D7FF] bg-white text-[15px] font-medium text-[#2558D8] transition hover:bg-[#F4F7FF]"
-            >
-              <MessageCircle size={16} />
-              Talk to a {provider.providerName} Expert
-            </a>
-          </div>
-
-          <p className="mt-4 text-center text-[12px] text-[#94A3B8]">
-            No obligation · 100% free consultation
-          </p>
         </div>
 
-        <ReviewsPanel provider={provider} />
-        <QuickFactsPanel provider={provider} />
+        <div className="mt-5 space-y-3">
+          <button
+            type="button"
+            onClick={onOpenCallModal}
+            className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-[16px] bg-[#2558D8] text-[15px] font-semibold text-white transition hover:bg-[#1F54D4]"
+          >
+            <Phone size={16} />
+            Call Now
+          </button>
+          <a
+            href={provider.websiteUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[16px] border border-[#C7D7FF] bg-white text-[15px] font-medium text-[#2558D8] transition hover:bg-[#F4F7FF]"
+          >
+            <MessageCircle size={16} />
+            Talk to a {provider.providerName} Expert
+          </a>
+        </div>
+
+        <p className="mt-4 text-center text-[12px] text-[#94A3B8]">
+          No obligation · 100% free consultation
+        </p>
       </div>
-    </>
+
+      <ReviewsPanel provider={provider} />
+      <QuickFactsPanel provider={provider} />
+    </div>
   );
 }
