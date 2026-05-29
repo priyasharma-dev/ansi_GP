@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { ArrowUpRight, Globe2 } from "lucide-react";
 import SourcePreviewTooltip from "./SourcePreviewTooltip";
 
@@ -95,8 +96,27 @@ export default function AutoInsuranceWebsitesPanel({
   title = "Top Websites to Buy Auto Insurance",
   websites = [],
 }) {
+  const [showAllWebsites, setShowAllWebsites] = useState(false);
+  const rankedWebsites = useMemo(
+    () =>
+      (Array.isArray(websites) ? websites : []).map((website, index) => ({
+        ...website,
+        rank: website.rank ?? index + 1,
+      })),
+    [websites]
+  );
+  const collapsedWebsites = useMemo(() => {
+    if (rankedWebsites.length > 5) {
+      return rankedWebsites.slice(2, 7);
+    }
+
+    return rankedWebsites.slice(0, 5);
+  }, [rankedWebsites]);
+  const websitesToRender = showAllWebsites ? rankedWebsites : collapsedWebsites;
+  const canExpandWebsites = rankedWebsites.length > collapsedWebsites.length;
+
   return (
-    <div className="flex h-[432px] max-h-[calc(100vh-137px)] w-full min-w-0 flex-col rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-5 py-5 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
+    <div className="flex h-[432px] max-h-[calc(100vh-137px)] min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-5 py-5 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
       <div className="flex items-start gap-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-[#2563EB]">
           <Globe2 size={20} strokeWidth={1.9} />
@@ -113,15 +133,21 @@ export default function AutoInsuranceWebsitesPanel({
         </div>
       </div>
 
-      <div className="mt-5 flex-1 overflow-y-auto overflow-x-visible pr-1">
-        {websites.map((website, index) => (
+      <div
+        className={`mt-5 ${
+          showAllWebsites
+            ? "min-h-0 flex-1 overflow-y-auto overflow-x-visible overscroll-contain pr-1 scrollbar-none"
+            : "overflow-hidden"
+        }`}
+      >
+        {websitesToRender.map((website, index) => (
           <a
             key={`${website.rank}-${website.name}`}
             href={website.url}
             target="_blank"
             rel="noreferrer"
             className={`group relative flex items-center justify-between gap-3 py-4 ${
-              index < websites.length - 1 ? "border-b border-[#F0F2F5]" : ""
+              index < websitesToRender.length - 1 ? "border-b border-[#F0F2F5]" : ""
             }`}
           >
             <div className="flex min-w-0 items-center gap-4">
@@ -143,14 +169,15 @@ export default function AutoInsuranceWebsitesPanel({
         ))}
       </div>
 
-      <a
-        href="https://www.nerdwallet.com/insurance/auto/car-insurance"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-5 inline-flex h-[44px] w-full items-center justify-center rounded-full border border-[#D0D5DD] px-4 text-[15px] font-medium text-[#2563EB]"
-      >
-        View All Websites
-      </a>
+      {canExpandWebsites ? (
+        <button
+          type="button"
+          onClick={() => setShowAllWebsites((currentValue) => !currentValue)}
+          className="mt-5 inline-flex h-[44px] w-full items-center justify-center rounded-full border border-[#D0D5DD] px-4 text-[15px] font-medium text-[#2563EB]"
+        >
+          {showAllWebsites ? "Show Fewer Websites" : "View All Websites"}
+        </button>
+      ) : null}
     </div>
   );
 }

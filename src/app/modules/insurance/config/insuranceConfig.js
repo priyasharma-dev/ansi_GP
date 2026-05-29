@@ -5,7 +5,7 @@ const insuranceConfig = {
   workspace: {
     mainSurfaceClassName: "bg-white",
     centerContentInset: "42px",
-    threadContainerClass: "category-page-top-spacing pb-[110px] lg:pb-[132px]",
+    threadContainerClass: "category-page-top-spacing pb-[132px] lg:pb-[156px]",
     searchFeedMaxWidth: "1196px",
     searchFeedSidePadding: "clamp(22px, 2vw, 30px)",
     threadMaxWidth: "100%",

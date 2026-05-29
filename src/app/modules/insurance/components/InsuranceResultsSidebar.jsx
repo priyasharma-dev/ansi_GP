@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import { useRouter } from "next/navigation";
 
 import { useSearchUI } from "@/app/core/state/SearchUIContext";
@@ -12,19 +11,6 @@ import {
   InsuranceSponsoredDetailPanel,
 } from "./InsuranceDetailsPanel";
 import { getInsuranceDetailUrl } from "../routing/variation.js";
-
-function getDisplayWebsites(websites = []) {
-  if (!Array.isArray(websites) || websites.length === 0) {
-    return [];
-  }
-
-  const trimmedWebsites = websites.length > 5 ? websites.slice(2, 7) : websites.slice(0, 5);
-
-  return trimmedWebsites.map((website, index) => ({
-    ...website,
-    rank: index + 1,
-  }));
-}
 
 export default function InsuranceResultsSidebar({
   content,
@@ -38,10 +24,6 @@ export default function InsuranceResultsSidebar({
   } = useSearchUI();
   const isSponsoredPicks = String(content?.resultMode || "").startsWith("sponsored-picks");
   const isDetailRail = Boolean(selectedProduct) || isRightPanelLoading;
-  const displayWebsites = useMemo(
-    () => getDisplayWebsites(content?.topWebsites || []),
-    [content?.topWebsites]
-  );
 
   return (
     <aside className="hidden self-start min-[1320px]:block min-[1320px]:w-[311px] min-[1320px]:shrink-0">
@@ -83,7 +65,7 @@ export default function InsuranceResultsSidebar({
           ) : (
             <AutoInsuranceWebsitesPanel
               title={content?.websitePanelTitle}
-              websites={displayWebsites}
+              websites={content?.topWebsites || []}
             />
           )}
         </div>
