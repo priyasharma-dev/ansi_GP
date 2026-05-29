@@ -12,7 +12,10 @@ export default function DebtReliefResultsSidebar({
   const { isRightPanelLoading, selectedProduct } = useSearchUI();
 
   return (
-    <aside className="hidden self-start min-[1320px]:block min-[1320px]:w-[311px] min-[1320px]:shrink-0">
+    <aside className="hidden self-start min-[1320px]:block min-[1320px]:w-[311px] min-[1320px]:shrink-0 ">
+      
+    
+      
       <div
         className={`min-[1320px]:fixed min-[1320px]:top-[105px] min-[1320px]:z-30 min-[1320px]:w-[311px] ${
           selectedProduct || isRightPanelLoading ? "min-[1320px]:h-[calc(100vh-129px)]" : ""

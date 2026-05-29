@@ -21,7 +21,7 @@ export const DEBT_RELIEF_PROVIDERS = [
     reviews: "12K+",
     status: "Trusted",
     shortDescription:
-      "Recommended for faster settlements and lower monthly pressure on larger unsecured balances.",
+      "Recommended for faster settlements and lower monthly pressure.",
     detailSummary:
       "National Debt Relief is a strong fit for larger unsecured balances and people who want a guided settlement program with extended support hours.",
     highlights: [
@@ -68,6 +68,49 @@ export const DEBT_RELIEF_PROVIDERS = [
       { label: "Support hours", value: "7 days a week", icon: "clock" },
       { label: "Review signals", value: "Strong consumer ratings", icon: "star" },
     ],
+    
+    /* ========================================== */
+    /*  NATIONAL DEBT RELIEF DATA */
+    /* ========================================== */
+    keyInformation: {
+      founded: "2009",
+      services: "National Debt Settlement Program",
+      minimumDebt: "$7,500",
+      programLength: "24-48 months",
+      settledAmount: "Up to 50% of debt",
+      fees: "15-25% of enrolled debt",
+      accreditationText: "A+ Rating BBB, IAPDA Certified",
+    },
+    sidebarHighlights: [
+      "No upfront fees required",
+      "Over $10 Billion in debt settled since 2009",
+      "Top-tier performance-based negotiation model",
+      "Handles credit cards, personal loans, and collections",
+    ],
+    bestForTags: [
+      "Credit Card Debt", 
+      "Personal Loans", 
+      "Collections", 
+      "Unsecured Balances"
+    ],
+    reviewBreakdown: { 
+      star5: 82, 
+      star4: 11, 
+      star3: 4, 
+      star2: 2, 
+      star1: 1 
+    },
+    recentFeedback: [
+      { 
+        text: "National Debt Relief changed everything. They lowered my total credit card burden significantly.", 
+        author: "Michelle R." 
+      },
+      { 
+        text: "Helpful support team and a realistic explanation of how settlement could affect my credit.", 
+        author: "James T." 
+      },
+    ],
+
     programTypes: [
       "Credit card debt settlement",
       "Personal loan debt settlement",
@@ -178,6 +221,49 @@ export const DEBT_RELIEF_PROVIDERS = [
       { label: "Support hours", value: "Phone and online help", icon: "clock" },
       { label: "Review signals", value: "High review volume", icon: "star" },
     ],
+
+    /* ========================================== */
+    /*  FREEDOM DEBT RELIEF DATA */
+    /* ========================================== */
+    keyInformation: {
+      founded: "2002",
+      services: "Freedom Debt Settlement",
+      minimumDebt: "$7,500",
+      programLength: "24-48 months",
+      settledAmount: "Custom results vary",
+      fees: "15-25% of enrolled debt",
+      accreditationText: "IAPDA Member, AAA+ Scale Rating",
+    },
+    sidebarHighlights: [
+      "Massive national footprint with 46K+ reviews",
+      "Excellent client portal for tracking settlement progress",
+      "Includes comprehensive debt education dashboards",
+      "Structured plan to build your settlement fund quickly",
+    ],
+    bestForTags: [
+      "Comparison Shoppers", 
+      "High Volume Social Proof", 
+      "Educational Guidance", 
+      "Structured Onboarding"
+    ],
+    reviewBreakdown: { 
+      star5: 75, 
+      star4: 16, 
+      star3: 5, 
+      star2: 2, 
+      star1: 2 
+    },
+    recentFeedback: [
+      { 
+        text: "The walkthrough helped me understand the difference between settlement and consolidation clearly.", 
+        author: "Eric J." 
+      },
+      { 
+        text: "Good intake experience and plenty of educational material when I was still deciding.", 
+        author: "Monica P." 
+      },
+    ],
+
     programTypes: [
       "Debt settlement",
       "Savings estimate review",
@@ -286,6 +372,49 @@ export const DEBT_RELIEF_PROVIDERS = [
       { label: "Support hours", value: "Extended daily support", icon: "clock" },
       { label: "Review signals", value: "Strong service reputation", icon: "star" },
     ],
+
+    /* ========================================== */
+    /*  ACCREDITED DEBT RELIEF DATA */
+    /* ========================================== */
+    keyInformation: {
+      founded: "2011",
+      services: "Accredited Debt Relief Services",
+      minimumDebt: "$5,000",
+      programLength: "12-48 months",
+      settledAmount: "Highly scalable plans",
+      fees: "15-25% depending on program path",
+      accreditationText: "A+ Rated BBB, Top Support Badge",
+    },
+    sidebarHighlights: [
+      "Lower entry threshold starting at just $5,000",
+      "Award-winning customer service and guided option matching",
+      "Provides both relief evaluations and consolidation guidance",
+      "Exceptional 4.9 rating with high service satisfaction",
+    ],
+    bestForTags: [
+      "Guided Support", 
+      "Lower Minimum Debt", 
+      "Consolidation Advice", 
+      "Medical & Personal Loans"
+    ],
+    reviewBreakdown: { 
+      star5: 89, 
+      star4: 8, 
+      star3: 2, 
+      star2: 1, 
+      star1: 0 
+    },
+    recentFeedback: [
+      { 
+        text: "The rep walked me through every option and made the differences easy to understand.", 
+        author: "Ashley G." 
+      },
+      { 
+        text: "Great support team and fast follow-up when I had questions about my debt mix.", 
+        author: "Josh K." 
+      },
+    ],
+
     programTypes: [
       "Debt relief evaluation",
       "Debt consolidation guidance",

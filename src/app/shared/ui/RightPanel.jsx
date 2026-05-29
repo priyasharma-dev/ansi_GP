@@ -54,21 +54,18 @@ export default function RightPanel() {
   const categoryModule = useCategoryModule(category);
   const content = useMemo(
     () => categoryModule.getSearchExperienceContent(query, resolvedQuery),
-    [categoryModule, query, resolvedQuery]
+    [categoryModule, query, resolvedQuery],
   );
   const panelContent = useMemo(
     () => buildRightPanelContent(content),
-    [content]
+    [content],
   );
   const hasPinnedSourcesPanel =
     category !== "generic" &&
     category !== "clarification" &&
     category !== "insurance" &&
-    category !== "debt-relief";
-  const DetailSidebarComponent =
-    category === "movie"
-      ? RightSidebar
-      : categoryModule.RightSidebar || RightSidebar;
+    category !== "movie";
+  const DetailSidebarComponent = categoryModule.RightSidebar || RightSidebar;
   const detailProduct =
     category === "movie"
       ? normalizeMovieProduct(selectedProduct)
@@ -112,6 +109,7 @@ export default function RightPanel() {
       onToggleExpand={toggleRightPanelExpanded}
       selectedProduct={detailProduct}
       topRatedProducts={detailTopRatedProducts}
+      topSources={content.topSources}
       topWebsites={content.topWebsites}
       recentQueries={content.recentQueries}
       relatedSearches={content.relatedSearches}

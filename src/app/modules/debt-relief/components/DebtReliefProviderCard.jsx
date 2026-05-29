@@ -43,7 +43,7 @@ export default function DebtReliefProviderCard({
         <p className="text-[12px] font-medium text-[#98A2B3]">
           {product.metricLabel}
         </p>
-        <p className="mt-1 text-[38px] font-semibold leading-none tracking-[-0.06em] text-[#101828]">
+        <p className="mt-1 text-[35px] font-semibold leading-none tracking-[-0.06em] text-[#101828]">
           {product.metricValue}
         </p>
       </div>

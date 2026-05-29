@@ -14,10 +14,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className="min-h-screen w-full overflow-x-hidden bg-[#FAFAFC] text-gray-900 antialiased">
         <SearchUIProvider>
-          <AppShell
-            sidebar={<Sidebar />}
-            rightPanel={<InsightSidebar />}
-          >
+          <AppShell sidebar={<Sidebar />} rightPanel={<InsightSidebar />}>
             {children}
           </AppShell>
         </SearchUIProvider>

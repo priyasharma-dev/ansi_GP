@@ -105,6 +105,19 @@ export const schemaRegistry = {
             },
         ],
     },
+    games: {
+        layout: "GamesLayout",
+
+        components: [
+            {
+                type: "hero",
+            },
+
+            {
+                type: "productGrid",
+            },
+        ],
+    },
     skincare: {
         layout: "SkincareLayout",
 

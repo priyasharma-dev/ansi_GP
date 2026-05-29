@@ -9,8 +9,10 @@ import food from "./food";
 import debtRelief from "./debt-relief";
 import insurance from "./insurance";
 import movie from "./movie";
+import games from "./games";
 import news from "./news";
 import skincare from "./skincare";
+import bestHeadphones from "./bestheadphones";
 
 const genericModule = {
   id: "generic",
@@ -44,8 +46,10 @@ export const CATEGORY_REGISTRY = {
   "debt-relief": debtRelief,
   insurance,
   movie,
+  games,
   skincare,
   news,
+  bestheadphones: bestHeadphones,
 };
 
 export function getCategoryModule(category = "generic") {

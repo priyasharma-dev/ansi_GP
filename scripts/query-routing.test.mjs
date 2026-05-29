@@ -24,6 +24,9 @@ const cases = [
   { query: "compare auto insurance companies", expectedCategory: "insurance" },
   { query: "best thriller movies to watch tonight", expectedCategory: "movie" },
   { query: "psychological thriller movies", expectedCategory: "movie" },
+  { query: "best games", expectedCategory: "games" },
+  { query: "best baby shampoo for sensitive skin", expectedCategory: "baby-shampoo" },
+  { query: "babay shampoo", expectedCategory: "baby-shampoo" },
 ];
 
 const results = cases.map(({ query, expectedCategory }) => {
