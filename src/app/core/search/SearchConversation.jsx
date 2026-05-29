@@ -83,7 +83,7 @@ export default function SearchConversation({
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }}git 
             transition={{ delay: 0.05 }}
             className={`flex w-full min-w-0 flex-col ${conversationConfig.assistantStackClass || "gap-5"}`}
           >
