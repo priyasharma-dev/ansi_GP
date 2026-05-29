@@ -1,3 +1,1 @@
-import DebtReliefProviderRoute from "@/app/modules/debt-relief/routes/_providers/[provider]/page";
-
-export default DebtReliefProviderRoute;
+export { default } from "@/app/modules/debt-relief/routes/_providers/[provider]/page";

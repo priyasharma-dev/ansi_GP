@@ -450,6 +450,15 @@ const SPONSORED_V2_TRIGGER_PHRASES = [
   "sponsored auto insurance v2",
   "sponsored insurance version 2",
   "sponsored insurance v2",
+  "sponsored insurance picks version 2",
+  "sponsored insurance picks version two",
+  "sponsored insurance picks v2",
+  "sponsored auto insurance picks version 2",
+  "sponsored auto insurance picks version two",
+  "sponsored auto insurance picks v2",
+  "auto insurance sponsored picks version 2",
+  "auto insurance sponsored picks version two",
+  "auto insurance sponsored picks v2",
 ];
 
 const RELATED_INSURANCE = [
@@ -629,9 +638,14 @@ export function detectInsuranceResultMode(query = "", resolvedQuery = null) {
     resolvedQuery?.category === "insurance" ||
     /\b(?:auto|car|vehicle)\s+insurance\b/.test(normalized) ||
     /\binsurance\b/.test(normalized);
+  const hasSponsoredKeyword = normalized.includes("sponsored");
+  const hasVersion2Keyword =
+    /\bversion\s*2\b/.test(normalized) ||
+    /\bversion\s*two\b/.test(normalized) ||
+    /\bv2\b/.test(normalized);
   const hasSponsoredV2Signal = SPONSORED_V2_TRIGGER_PHRASES.some((signal) =>
     normalized.includes(signal)
-  );
+  ) || (hasInsuranceLanguage && hasSponsoredKeyword && hasVersion2Keyword);
   const hasSponsoredPickSignal = SPONSORED_TRIGGER_PHRASES.some((signal) =>
     normalized.includes(signal)
   );
@@ -685,7 +699,11 @@ const insuranceData = {
     const providers = rankedProviders.slice(0, 4);
     const sectionCopy = getInsuranceSectionCopy(focus);
     const variation = resolveInsuranceVariation(query);
-    const resultMode = detectInsuranceResultMode(query, resolvedQuery);
+    const rawResultMode = detectInsuranceResultMode(query, resolvedQuery);
+    const sponsoredPicksVariant =
+      rawResultMode === "sponsored-picks-v2" ? "v2" : null;
+    const resultMode =
+      rawResultMode === "sponsored-picks-v2" ? "sponsored-picks" : rawResultMode;
     const sponsoredTopPick = buildSponsoredTopPick(
       getInsuranceProviderById("insurance-geico") || providers[0]
     );
@@ -697,6 +715,7 @@ const insuranceData = {
       topWebsites: AUTO_INSURANCE_WEBSITES,
       providers,
       resultMode,
+      sponsoredPicksVariant,
       sponsoredTopPick,
       sponsoredOtherProviders,
       sponsoredAudienceOptions: SPONSORED_AUDIENCE_OPTIONS,

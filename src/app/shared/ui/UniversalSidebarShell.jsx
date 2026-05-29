@@ -25,7 +25,7 @@ export default function UniversalSidebarShell({
         style={{ width: `${desktopWidth}px` }}
       >
         <div
-          className={`min-[1320px]:fixed min-[1320px]:z-30 ${
+          className={`min-[1320px]:fixed min-[1320px]:z-40 ${
             fillHeight ? "min-[1320px]:h-[calc(100vh-129px)]" : ""
           }`}
           style={{

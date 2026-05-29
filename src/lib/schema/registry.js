@@ -66,6 +66,19 @@ export const schemaRegistry = {
             },
         ],
     },
+    "baby-shampoo": {
+        layout: "BabyShampooLayout",
+
+        components: [
+            {
+                type: "hero",
+            },
+
+            {
+                type: "productGrid",
+            },
+        ],
+    },
     insurance: {
         layout: "InsuranceLayout",
 

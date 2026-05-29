@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   BadgeCheck,
   Coins,
@@ -87,6 +88,7 @@ export function PhoneCallModal({
   phoneNumber,
   phoneHref,
   providerName,
+  availabilityText,
   onClose,
 }) {
   useEffect(() => {
@@ -114,16 +116,20 @@ export function PhoneCallModal({
     return null;
   }
 
-  return (
-    <div className="fixed inset-0 z-50">
+  if (typeof document === "undefined") {
+    return null;
+  }
+
+  return createPortal(
+    <div className="fixed inset-0 z-[150]">
       <button
         type="button"
         aria-label="Close call popup backdrop"
-        className="absolute inset-0 bg-[rgba(15,23,42,0.42)] backdrop-blur-md"
+        className="absolute inset-0 z-[150] bg-black/30 backdrop-blur-sm"
         onClick={onClose}
       />
 
-      <div className="relative z-10 flex min-h-full items-center justify-center px-4 py-6">
+      <div className="relative z-[151] flex min-h-full items-center justify-center px-4 py-6">
         <div
           role="dialog"
           aria-modal="true"
@@ -181,9 +187,16 @@ export function PhoneCallModal({
               Phone number not available.
             </p>
           )}
+
+          {availabilityText ? (
+            <p className="mt-3 text-center text-[12px] text-[#94A3B8]">
+              {availabilityText}
+            </p>
+          ) : null}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -288,7 +301,7 @@ function QuickFactsPanel({ provider }) {
     <div className="rounded-[24px] border border-[#E3EBF7] bg-white p-5 shadow-[0_18px_52px_rgba(86,123,255,0.05)] sm:p-6">
       <h3 className="text-[18px] font-semibold text-[#0F172A]">Quick Facts</h3>
 
-      <div className="mt-4 grid grid-cols-2 gap-4">
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {facts.map((fact) => {
           const Icon = fact.icon;
 
@@ -321,12 +334,12 @@ export default function ProsConsSection({ provider, onOpenCallModal }) {
           Get a Quote or Call {provider.providerName}
         </p>
 
-        <div className="mt-4 flex items-center gap-4">
-          <span className="flex h-[58px] w-[58px] items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8]">
+        <div className="mt-4 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <span className="flex h-[54px] w-[54px] items-center justify-center rounded-full bg-[#EEF4FF] text-[#2558D8] sm:h-[58px] sm:w-[58px]">
             <Phone size={24} />
           </span>
-          <div>
-            <p className="text-[20px] font-bold tracking-[-0.04em] text-[#2558D8] sm:text-[22px]">
+          <div className="min-w-0">
+            <p className="break-words text-[18px] font-bold tracking-[-0.04em] text-[#2558D8] sm:text-[22px]">
               {phoneNumber || "Phone number unavailable"}
             </p>
             <p className="mt-1 text-[12px] text-[#94A3B8]">

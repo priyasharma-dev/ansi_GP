@@ -43,9 +43,9 @@ export default function InsuranceDetailPage({ provider, onBack }) {
     : undefined;
 
   return (
-    <SearchAxisContainer className="min-h-0 pb-[110px] lg:pb-[132px]">
+    <SearchAxisContainer className="min-h-0 pb-[118px] sm:pb-[124px] lg:pb-[132px]">
       <div
-        className={`flex w-full min-h-0 min-w-0 flex-col gap-4 transition-[filter,opacity] duration-200 min-[1320px]:flex-row min-[1320px]:items-start min-[1320px]:gap-6 ${
+        className={`flex w-full min-h-0 min-w-0 flex-col gap-3 transition-[filter,opacity] duration-200 sm:gap-4 min-[1320px]:flex-row min-[1320px]:items-start min-[1320px]:gap-6 ${
           isCallModalOpen ? "pointer-events-none blur-[6px]" : ""
         }`}
         aria-hidden={isCallModalOpen}

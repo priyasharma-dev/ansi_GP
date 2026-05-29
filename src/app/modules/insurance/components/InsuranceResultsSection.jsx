@@ -25,7 +25,7 @@ export default function InsuranceResultsSection({
         <p className="text-[14px] leading-[21px] text-[#6A7282]">{description}</p>
       </div>
 
-      <div className="mt-5 grid min-w-0 grid-cols-1 gap-[14px] md:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-5 grid min-w-0 auto-cols-[minmax(272px,82vw)] grid-flow-col gap-[14px] overflow-x-auto overflow-y-hidden pb-2 scrollbar-none md:grid-flow-row md:auto-cols-auto md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4">
         {products.map((product, index) => (
           <InsuranceProviderCard
             key={product.id}

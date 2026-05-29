@@ -77,7 +77,7 @@ export default function ResultsPageHeader({
       <div aria-hidden="true" className="h-[74px] w-full shrink-0" />
 
       <div
-        className="fixed inset-x-0 top-0 z-30 border-b border-[rgba(9,9,11,0.10)] bg-white/95 backdrop-blur-[4px]"
+        className="fixed inset-x-0 top-0 z-[110] border-b border-[rgba(9,9,11,0.10)] bg-white/95 backdrop-blur-[4px]"
         style={{
           left: "var(--shell-left-offset, 0px)",
         }}
@@ -98,7 +98,7 @@ export default function ResultsPageHeader({
 
           <div
             ref={shareRef}
-            className="absolute right-0 top-1/2 z-10 -translate-y-1/2"
+            className="absolute right-0 top-1/2 z-[120] -translate-y-1/2"
             style={{
               right: framePadding,
             }}
@@ -113,7 +113,7 @@ export default function ResultsPageHeader({
             </button>
 
             {isShareOpen ? (
-              <div className="absolute right-0 top-[calc(100%+10px)] w-[248px] rounded-[18px] border border-[#E2E8F0] bg-white p-3 shadow-[0_18px_36px_rgba(15,23,42,0.14)]">
+              <div className="absolute right-0 top-[calc(100%+10px)] z-[120] w-[248px] rounded-[18px] border border-[#E2E8F0] bg-white p-3 shadow-[0_18px_36px_rgba(15,23,42,0.14)]">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-[14px] font-semibold text-[#101828]">Share link</p>

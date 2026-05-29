@@ -4,8 +4,8 @@ const debtReliefConfig = {
     "Debt relief contributors should keep provider ranking, resource framing, and details-panel logic inside this module.",
   workspace: {
     mainSurfaceClassName: "bg-white",
-    centerContentInset: "42px",
-    threadContainerClass: "category-page-top-spacing pb-[110px] lg:pb-[132px]",
+    centerContentInset: "clamp(0px, 4vw, 42px)",
+    threadContainerClass: "category-page-top-spacing pb-[132px] lg:pb-[156px]",
     searchFeedMaxWidth: "1196px",
     searchFeedSidePadding: "clamp(22px, 2vw, 30px)",
     threadMaxWidth: "100%",
@@ -20,7 +20,7 @@ const debtReliefConfig = {
     assistantIconClass: "mt-0.5 flex h-9 w-9",
   },
   stream: {
-    contentInset: "42px",
+    contentInset: "clamp(0px, 4vw, 42px)",
     rootGapClass: "gap-6",
     headerGapClass: "gap-3",
     introMarginTopClass: "mt-2",

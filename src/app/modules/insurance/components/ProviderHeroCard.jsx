@@ -86,11 +86,11 @@ export default function ProviderHeroCard({ provider }) {
     <section className="relative overflow-hidden rounded-[24px]  bg-white px-5 py-5  sm:px-6 sm:py-6 lg:px-7">
       <div className="pointer-events-none absolute -right-16 top-1/2 h-[260px] w-[260px] -translate-y-1/2 rounded-full  blur-2xl" />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-center xl:grid-cols-[minmax(0,1fr)_290px]">
+      <div className="grid gap-4 md:gap-5 lg:grid-cols-[minmax(0,1fr)_250px] lg:items-center xl:grid-cols-[minmax(0,1fr)_290px]">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-3">
-            <InsuranceProviderBrand provider={provider} className="sm:text-[48px]" />
-            <div className="inline-flex items-center rounded-full bg-[#ECF2FF] px-4 py-2 text-[15px] font-semibold text-[#2558D8]">
+            <InsuranceProviderBrand provider={provider} className="text-[32px] sm:text-[48px]" />
+            <div className="inline-flex items-center rounded-full bg-[#ECF2FF] px-3.5 py-1.5 text-[14px] font-semibold text-[#2558D8] sm:px-4 sm:py-2 sm:text-[15px]">
               {detailLabel}
             </div>
           </div>

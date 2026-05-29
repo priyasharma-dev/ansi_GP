@@ -107,7 +107,7 @@ function SectionHeading({ title, description, helperLabel }) {
 
 function ProviderGrid({ providers, selectedProviderId, onSelect }) {
   return (
-    <div className="mt-6 grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <div className="mt-6 grid w-full min-w-0 auto-cols-[minmax(272px,82vw)] grid-flow-col gap-4 overflow-x-auto overflow-y-hidden pb-2 scrollbar-none md:grid-flow-row md:auto-cols-auto md:grid-cols-2 md:overflow-visible md:pb-0 xl:grid-cols-4">
       {providers.map((provider, index) => (
         <InsuranceProviderCard
           key={provider.id}
@@ -133,7 +133,8 @@ export default function InsuranceVariationRouter({
   const pageMode = searchParams.get("insurancePage") || "results";
   const variation = content.variation || "comparison";
   const isSponsoredPicksResult = content.resultMode === "sponsored-picks";
-  const isSponsoredPicksV2Result = content.resultMode === "sponsored-picks-v2";
+  const isSponsoredPicksV2Result =
+    isSponsoredPicksResult && content.sponsoredPicksVariant === "v2";
 
   const providers = useMemo(() => {
     if (variation !== "preference") {
@@ -156,9 +157,9 @@ export default function InsuranceVariationRouter({
     );
   }
 
-  if (isSponsoredPicksResult) {
+  if (isSponsoredPicksV2Result) {
     return (
-      <InsuranceSponsoredPicksView
+      <InsuranceSponsoredPicksV2View
         content={content}
         query={query}
         onSearch={onSearch}
@@ -168,12 +169,14 @@ export default function InsuranceVariationRouter({
     );
   }
 
-  if (isSponsoredPicksV2Result) {
+  if (isSponsoredPicksResult) {
     return (
-      <InsuranceSponsoredPicksV2View
+      <InsuranceSponsoredPicksView
         content={content}
         query={query}
         onSearch={onSearch}
+        selectedProviderId={selectedProduct?.id || null}
+        onSelectProvider={(provider) => openRightPanel(provider, { expanded: true })}
       />
     );
   }

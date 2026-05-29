@@ -29,11 +29,13 @@ export default function FloatingBottomSearch({
       initial={{ y: 32, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.28, ease: "easeOut" }}
-      className="floating-search-anchor"
+      className="floating-search-anchor relative"
     >
+    
+
       {/* content-frame centres the pill, same cap as feed cards */}
       <div
-        className="content-frame"
+        className="relative z-10 content-frame"
         style={{
           maxWidth: alignedFrameMaxWidth,
           paddingInline: contentInset
@@ -42,7 +44,7 @@ export default function FloatingBottomSearch({
         }}
       >
         <div className="pointer-events-auto w-full">
-          <div className="flex w-full items-center gap-3 rounded-full border border-[#DFE5F0] bg-white/95 px-4 py-3 shadow-[0_20px_50px_rgba(15,23,42,0.12)] backdrop-blur-2xl sm:px-5">
+          <div className="flex w-full items-center gap-3 rounded-full border border-[#DFE5F0] bg-white px-4 py-3 shadow-[0_20px_50px_rgba(15,23,42,0.12)] backdrop-blur-2xl sm:px-5">
 
             {/* Attachment */}
             <button className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3F6FC] text-gray-500 border-none cursor-pointer">

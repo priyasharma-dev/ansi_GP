@@ -78,7 +78,7 @@ export default function CoverageSummary({ provider }) {
     <section className="space-y-4 md:space-y-6">
       <div>
         <SectionHeading>Coverage Options</SectionHeading>
-        <div className="mt-3 rounded-[24px] border border-[#E3EBF7] bg-white p-4 ">
+        <div className="mt-3 rounded-[24px]  bg-white p-4 ">
           <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-6">
             {coverageOptions.map((item) => {
               const Icon = item.icon;
@@ -117,8 +117,8 @@ export default function CoverageSummary({ provider }) {
       <div>
         <SectionHeading>Discounts You Could Get</SectionHeading>
         <div className="mt-3 rounded-[24px] border border-[#E3EBF7] bg-gray-100 p-4 shadow-[0_18px_52px_rgba(86,123,255,0.05)]">
-         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 sm:flex-nowrap">
-  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:flex-nowrap">
+         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 xl:flex-nowrap">
+  <div className="flex flex-wrap items-center gap-x-6 gap-y-3 xl:flex-nowrap">
     {discounts.map((item) => {
       const Icon = item.icon;
 
@@ -148,7 +148,7 @@ export default function CoverageSummary({ provider }) {
     href={provider.websiteUrl}
     target="_blank"
     rel="noreferrer"
-    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px] font-semibold text-[#2558D8] transition hover:text-[#1F54D4]"
+    className="inline-flex w-full items-center justify-center gap-1.5 text-[14px] font-semibold text-[#2558D8] transition hover:text-[#1F54D4] sm:w-auto sm:justify-start xl:shrink-0 xl:whitespace-nowrap"
   >
     View all discounts
     <ArrowRight size={15} />
@@ -176,7 +176,7 @@ export default function CoverageSummary({ provider }) {
           href={provider.websiteUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex h-[46px] lg:h-[50px] shrink-0 items-center justify-center gap-2 rounded-[14px] border border-[#BFD2FF] bg-[#F4F7FC] px-6 text-[15px] font-semibold text-[#2558D8] transition hover:bg-[#F6F9FF]"
+          className="inline-flex h-[46px] w-full items-center justify-center gap-2 rounded-[14px] border border-[#BFD2FF] bg-[#F4F7FC] px-6 text-[15px] font-semibold text-[#2558D8] transition hover:bg-[#F6F9FF] sm:w-auto lg:h-[50px] lg:shrink-0"
         >
           Talk to an Expert
           <ArrowRight size={16} />

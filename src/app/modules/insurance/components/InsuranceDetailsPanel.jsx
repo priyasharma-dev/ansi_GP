@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
@@ -13,6 +14,9 @@ import {
   X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+
+import { PhoneCallModal } from "./ProsConsSection";
+
 import { getInsuranceDetailUrl } from "../routing/variation.js";
 
 function ProviderLogo({ provider }) {
@@ -81,11 +85,20 @@ export function InsuranceDefaultDetailPanel({
   selectedProduct,
   onClose,
   onViewFullDetails,
+  onOpenCallModal,
+  enableHoverOverlay = false,
 }) {
   const phoneHref = getPhoneHref(selectedProduct.phoneNumber);
+  const wrapperClassName = enableHoverOverlay
+    ? "group relative overflow-hidden rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-6 py-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)]"
+    : "rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-6 py-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)]";
 
   return (
-    <div className="rounded-[32px] border border-[rgba(15,23,42,0.10)] bg-white px-6 py-6 shadow-[0_4px_20px_rgba(15,23,42,0.03)]">
+    <div className={wrapperClassName}>
+      {enableHoverOverlay ? (
+        <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_top,rgba(77,123,255,0.12),rgba(77,123,255,0.04)_42%,rgba(255,255,255,0)_74%)] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+      ) : null}
+      <div className="relative z-10">
       <div className="flex items-start justify-between gap-4">
         <ProviderLogo provider={selectedProduct} />
         <button
@@ -127,7 +140,19 @@ export function InsuranceDefaultDetailPanel({
         <p className="mt-3 text-[14px] leading-[1.55] text-[#667085]">{selectedProduct.subtitle}</p>
       </div>
 
-      {phoneHref ? (
+      {onOpenCallModal ? (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            onOpenCallModal();
+          }}
+          className="mt-6 inline-flex h-[56px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
+        >
+          <Phone size={17} />
+          {selectedProduct.callToAction}
+        </button>
+      ) : phoneHref ? (
         <a
           href={phoneHref}
           className="mt-6 inline-flex h-[56px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
@@ -206,6 +231,7 @@ export function InsuranceDefaultDetailPanel({
         View Full Details
         <ArrowRight size={16} />
       </button>
+      </div>
     </div>
   );
 }
@@ -214,11 +240,12 @@ export function InsuranceSponsoredDetailPanel({
   selectedProduct,
   onCollapse,
   onViewFullDetails,
+  onOpenCallModal,
 }) {
-  const phoneHref = getPhoneHref(selectedProduct.phoneNumber);
-
   return (
-    <div className="rounded-[24px] border border-[#E0E8F7] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:px-6">
+    <div className="group relative overflow-hidden rounded-[24px] border border-[#E0E8F7] bg-white px-5 py-5 shadow-[0_18px_50px_rgba(15,23,42,0.06)] sm:px-6">
+      <div className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[radial-gradient(circle_at_top,rgba(77,123,255,0.12),rgba(77,123,255,0.04)_42%,rgba(255,255,255,0)_74%)] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+      <div className="relative z-10">
       <div className="flex items-start justify-between gap-3">
         <ProviderLogo provider={selectedProduct} />
         <button
@@ -259,25 +286,17 @@ export function InsuranceSponsoredDetailPanel({
         </p>
       </div>
 
-      {phoneHref ? (
-        <a
-          href={phoneHref}
-          className="mt-5 inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
-        >
-          <Phone size={16} />
-          Call Now
-        </a>
-      ) : (
-        <button
-          type="button"
-          disabled
-          aria-disabled="true"
-          className="mt-5 inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#B9CCFF] px-4 text-[15px] font-semibold text-white opacity-70"
-        >
-          <Phone size={16} />
-          Call Now
-        </button>
-      )}
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          onOpenCallModal?.();
+        }}
+        className="mt-5 inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[10px] bg-[#215CFF] px-4 text-[15px] font-semibold text-white shadow-[0_16px_28px_rgba(33,92,255,0.24)] transition hover:bg-[#1A52EA]"
+      >
+        <Phone size={16} />
+        Call Now
+      </button>
 
       <p className="mt-3 text-center text-[12px] text-[#677489]">
         {selectedProduct.phoneHours || "Available 7 AM – 10 PM (EST)"}
@@ -340,6 +359,7 @@ export function InsuranceSponsoredDetailPanel({
         View Full Details
         <ExternalLink size={15} />
       </button>
+      </div>
     </div>
   );
 }
@@ -351,7 +371,19 @@ export function InsuranceProductSidebar({
   content = null,
 }) {
   const router = useRouter();
+  const [isCallModalOpen, setIsCallModalOpen] = useState(false);
   const isSponsoredPicks = String(content?.resultMode || "").startsWith("sponsored-picks");
+  const phoneNumber =
+    typeof selectedProduct?.phoneNumber === "string" && selectedProduct.phoneNumber.trim()
+      ? selectedProduct.phoneNumber.trim()
+      : null;
+  const phoneHref = getPhoneHref(phoneNumber);
+  const availabilityText =
+    selectedProduct?.phoneHours || "Available 7 AM – 10 PM (EST)";
+
+  useEffect(() => {
+    setIsCallModalOpen(false);
+  }, [selectedProduct?.id, isSponsoredPicks]);
 
   if (!selectedProduct) {
     return null;
@@ -360,7 +392,11 @@ export function InsuranceProductSidebar({
   const detailPanel = isSponsoredPicks ? (
     <InsuranceSponsoredDetailPanel
       selectedProduct={selectedProduct}
-      onCollapse={onClose}
+      onCollapse={() => {
+        setIsCallModalOpen(false);
+        onClose?.();
+      }}
+      onOpenCallModal={() => setIsCallModalOpen(true)}
       onViewFullDetails={() =>
         router.push(getInsuranceDetailUrl(query, selectedProduct.id))
       }
@@ -368,7 +404,11 @@ export function InsuranceProductSidebar({
   ) : (
     <InsuranceDefaultDetailPanel
       selectedProduct={selectedProduct}
-      onClose={onClose}
+      onClose={() => {
+        setIsCallModalOpen(false);
+        onClose?.();
+      }}
+      onOpenCallModal={() => setIsCallModalOpen(true)}
       onViewFullDetails={() =>
         router.push(getInsuranceDetailUrl(query, selectedProduct.id))
       }
@@ -376,11 +416,24 @@ export function InsuranceProductSidebar({
   );
 
   return (
-    <aside className="h-full min-h-0 overflow-hidden">
-      <div className="h-full min-h-0 overflow-y-auto overscroll-contain pr-1">
-        {detailPanel}
-      </div>
-    </aside>
+    <>
+      <aside className="h-full min-h-0 overflow-hidden">
+        <div className="h-full min-h-0 overflow-y-auto overscroll-contain pr-1">
+          {detailPanel}
+        </div>
+      </aside>
+
+      {isCallModalOpen ? (
+        <PhoneCallModal
+          isOpen={isCallModalOpen}
+          phoneNumber={phoneNumber}
+          phoneHref={phoneHref}
+          providerName={selectedProduct.providerName}
+          availabilityText={availabilityText}
+          onClose={() => setIsCallModalOpen(false)}
+        />
+      ) : null}
+    </>
   );
 }
 

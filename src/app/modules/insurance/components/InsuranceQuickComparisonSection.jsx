@@ -37,8 +37,8 @@ export default function InsuranceQuickComparisonSection({
         </a>
       </div>
 
-      <div className="mt-5 overflow-x-auto rounded-[24px] border border-[#E6EBF2] bg-white shadow-[0_6px_20px_rgba(15,23,42,0.03)]">
-        <div className="min-w-[720px]">
+      <div className="mt-5 overflow-x-auto rounded-[24px] border border-[#E6EBF2] bg-white shadow-[0_6px_20px_rgba(15,23,42,0.03)] scrollbar-none">
+        <div className="min-w-[640px] sm:min-w-[720px]">
           <div className="grid grid-cols-[1.2fr_1fr_1fr_2fr] gap-4 border-b border-[#EDF2F7] px-5 py-4 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-[#98A2B3]">
             <p>Provider</p>
             <p>Best For</p>

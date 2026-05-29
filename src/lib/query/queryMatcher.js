@@ -130,6 +130,48 @@ const CATEGORY_DICTIONARY = {
       weight: 0.9,
     },
   ],
+  "baby-shampoo": [
+    {
+      canonical: "baby shampoo",
+      aliases: [
+        "baby shampoo",
+        "best baby shampoo",
+        "baby shampoos",
+        "baby wash shampoo",
+        "baby wash and shampoo",
+      ],
+      weight: 1,
+    },
+    {
+      canonical: "newborn shampoo",
+      aliases: [
+        "newborn shampoo",
+        "newborn shampoos",
+        "newborn wash",
+        "newborn bath shampoo",
+      ],
+      weight: 0.99,
+    },
+    {
+      canonical: "tear free shampoo",
+      aliases: [
+        "tear free shampoo",
+        "tear-free shampoo",
+        "tear free baby shampoo",
+        "tear-free baby shampoo",
+      ],
+      weight: 0.98,
+    },
+    {
+      canonical: "organic baby shampoo",
+      aliases: [
+        "organic baby shampoo",
+        "natural baby shampoo",
+        "gentle baby shampoo",
+      ],
+      weight: 0.95,
+    },
+  ],
   insurance: [
     {
       canonical: "auto insurance",
@@ -379,7 +421,7 @@ const CATEGORY_DICTIONARY = {
   ],
 };
 
-const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "debt-relief", "dating", "movie", "games", "bestheadphones", "skincare", "news"];
+const CATEGORY_ORDER = ["food", "fashion", "electronics", "baby-shampoo", "insurance", "debt-relief", "dating", "movie", "games", "bestheadphones", "skincare", "news"];
 
 const TOKEN_STOP_WORDS = new Set([
   "a",

@@ -104,7 +104,7 @@ export default function InsuranceProviderCard({
         Est. monthly rate
       </p>
 
-      <div className="mt-6 w-full space-y-3">
+      <div className="py-4 w-full space-y-3">
         {(product.highlights || product.coverageHighlights || []).slice(0, 3).map((highlight) => (
           <div key={`${product.id}-${highlight}`} className="flex items-start gap-2.5 text-left">
             <span className="mt-[2px] flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#EAFBF0] text-[#22C55E]">
@@ -121,7 +121,7 @@ export default function InsuranceProviderCard({
           event.stopPropagation();
           onSelect?.(product);
         }}
-        className={`mt-2 md:mt-3 xl:mt-5 inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-[10px] border text-[15px] font-semibold transition ${
+        className={`mt-auto  inline-flex h-[42px] w-full items-center justify-center gap-2 rounded-[10px] border text-[15px] font-semibold transition ${
           isSelected
             ? "border-[#6E97FF] bg-[#F8FBFF] text-[#2563EB]"
             : "border-[#C8DAFF] bg-white text-[#2563EB] hover:bg-[#F8FBFF]"
