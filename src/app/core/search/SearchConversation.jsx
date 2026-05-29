@@ -2,7 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+
 import { useCategoryModule } from "@/app/shared/hooks/useCategoryModule";
+import RightPanel from "@/app/shared/ui/RightPanel";
 
 import AnsiTypingLoader from "./AnsiTypingLoader";
 import SearchResultStream from "./SearchResultStream";
@@ -17,11 +19,12 @@ export default function SearchConversation({
   const categoryModule = useCategoryModule(activeCategory);
   const conversationConfig = categoryModule.config?.conversation || {};
   const workspaceConfig = categoryModule.config?.workspace || {};
-  const InlineSidebarComponent = categoryModule.InlineSidebar;
+  const panelConfig = categoryModule.config?.rightPanel || {};
   const conversationRowClass = conversationConfig.rowClass || "";
   const contentColumnClass = conversationConfig.contentColumnClass || "";
   const usesIntegratedResultSidebar =
     content?.resultMode === "sponsored-picks-v2";
+  const usesInlineSidebarRail = panelConfig.useDesktopShellPanel === false;
   const shouldAlignLoaderToContent =
     activeCategory !== "generic" && activeCategory !== "clarification";
   const loaderContentInset =
@@ -48,7 +51,7 @@ export default function SearchConversation({
 
   return (
     <div
-      className={`mx-auto   flex w-full min-h-0 min-w-0 flex-col ${conversationConfig.wrapperClass || "gap-5"}`}
+      className={`mx-auto flex w-full min-h-0 min-w-0 flex-col ${conversationConfig.wrapperClass || "gap-5"}`}
     >
       <div
         className={`flex w-full min-h-0 min-w-0 flex-col min-[1320px]:flex-row min-[1320px]:items-start min-[1320px]:gap-6 ${conversationRowClass}`}
@@ -88,7 +91,7 @@ export default function SearchConversation({
 
           <motion.div
             initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}git 
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05 }}
             className={`flex w-full min-w-0 flex-col ${conversationConfig.assistantStackClass || "gap-5"}`}
           >
@@ -114,9 +117,14 @@ export default function SearchConversation({
 
         {!loading &&
         !usesIntegratedResultSidebar &&
-        InlineSidebarComponent &&
+        usesInlineSidebarRail &&
         content ? (
-          <InlineSidebarComponent content={content} query={query} />
+          <RightPanel
+            placement="inline"
+            query={query}
+            resolvedQuery={resolvedQuery}
+            content={content}
+          />
         ) : null}
       </div>
     </div>

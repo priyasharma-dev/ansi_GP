@@ -13,10 +13,6 @@ import {
   X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-
-import ExpandableRightSidebar from "@/app/shared/ui/ExpandableRightSidebar";
-
-import AutoInsuranceWebsitesPanel from "./AutoInsuranceWebsitesPanel";
 import { getInsuranceDetailUrl } from "../routing/variation.js";
 
 function ProviderLogo({ provider }) {
@@ -214,19 +210,6 @@ export function InsuranceDefaultDetailPanel({
   );
 }
 
-function CompactProviderPreview({ provider }) {
-  return (
-    <div className="flex flex-col items-center gap-3 text-center">
-      <span className="text-[11px] font-semibold leading-[1.2] text-[#3267EB]">
-        {provider.providerName}
-      </span>
-      <span className="text-[10px] font-medium text-[#7B8798]">
-        Details
-      </span>
-    </div>
-  );
-}
-
 export function InsuranceSponsoredDetailPanel({
   selectedProduct,
   onCollapse,
@@ -361,81 +344,44 @@ export function InsuranceSponsoredDetailPanel({
   );
 }
 
-export default function InsuranceDetailsPanel({
-  isOpen = false,
-  isExpanded = false,
-  isCompact = false,
+export function InsuranceProductSidebar({
   onClose,
-  onExpand,
-  onCollapse,
-  onToggleExpand,
   selectedProduct,
-  topWebsites = [],
-  websitePanelTitle = "Top Websites to Buy Auto Insurance",
   query = "",
   content = null,
 }) {
   const router = useRouter();
   const isSponsoredPicks = String(content?.resultMode || "").startsWith("sponsored-picks");
 
-  if (isSponsoredPicks && selectedProduct) {
-    return (
-      <ExpandableRightSidebar
-        isCompact={isCompact}
-        isExpanded={isExpanded}
-        onExpand={onExpand}
-        onCollapse={onCollapse}
-        onToggleExpand={onToggleExpand}
-        compactLabel={selectedProduct.providerName}
-        compactContent={<CompactProviderPreview provider={selectedProduct} />}
-        showHeader={false}
-        showCloseButton={false}
-        className="bg-transparent"
-        bodyClassName="px-3 py-4 lg:px-5"
-      >
-        <div>
-          <InsuranceSponsoredDetailPanel
-            selectedProduct={selectedProduct}
-            onCollapse={onCollapse || onClose}
-            onViewFullDetails={() =>
-              router.push(getInsuranceDetailUrl(query, selectedProduct.id))
-            }
-          />
-        </div>
-      </ExpandableRightSidebar>
-    );
+  if (!selectedProduct) {
+    return null;
   }
 
+  const detailPanel = isSponsoredPicks ? (
+    <InsuranceSponsoredDetailPanel
+      selectedProduct={selectedProduct}
+      onCollapse={onClose}
+      onViewFullDetails={() =>
+        router.push(getInsuranceDetailUrl(query, selectedProduct.id))
+      }
+    />
+  ) : (
+    <InsuranceDefaultDetailPanel
+      selectedProduct={selectedProduct}
+      onClose={onClose}
+      onViewFullDetails={() =>
+        router.push(getInsuranceDetailUrl(query, selectedProduct.id))
+      }
+    />
+  );
+
   return (
-    <ExpandableRightSidebar
-      isCompact={isCompact}
-      isExpanded={isExpanded}
-      onExpand={onExpand}
-      onCollapse={onCollapse}
-      onToggleExpand={onToggleExpand}
-      compactLabel={selectedProduct?.providerName || "Auto Insurance"}
-      compactContent={selectedProduct ? <CompactProviderPreview provider={selectedProduct} /> : null}
-      showHeader={false}
-      showCloseButton={false}
-      className="bg-transparent"
-      bodyClassName="px-3 py-4 lg:px-6 lg:py-5"
-    >
-      <div>
-        {isOpen && selectedProduct ? (
-          <InsuranceDefaultDetailPanel
-            selectedProduct={selectedProduct}
-            onClose={onClose}
-            onViewFullDetails={() =>
-              router.push(getInsuranceDetailUrl(query, selectedProduct.id))
-            }
-          />
-        ) : (
-          <AutoInsuranceWebsitesPanel
-            title={websitePanelTitle}
-            websites={topWebsites}
-          />
-        )}
+    <aside className="h-full min-h-0 overflow-hidden">
+      <div className="h-full min-h-0 overflow-y-auto overscroll-contain pr-1">
+        {detailPanel}
       </div>
-    </ExpandableRightSidebar>
+    </aside>
   );
 }
+
+export default InsuranceProductSidebar;

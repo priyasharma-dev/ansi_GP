@@ -92,6 +92,19 @@ export const schemaRegistry = {
             },
         ],
     },
+    dating: {
+        layout: "InsuranceLayout",
+
+        components: [
+            {
+                type: "hero",
+            },
+
+            {
+                type: "productGrid",
+            },
+        ],
+    },
     movie: {
         layout: "MovieLayout",
 

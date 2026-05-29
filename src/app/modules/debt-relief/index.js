@@ -1,9 +1,11 @@
 import ExpandedProductExplorer from "@/app/core/search/ExpandedProductExplorer";
 
-import DebtReliefDetailsPanel from "./components/DebtReliefDetailsPanel";
+import {
+  DebtReliefDefaultSidebar,
+  DebtReliefProductSidebar,
+} from "./components/DebtReliefDetailsPanel";
 import DebtReliefProviderCard from "./components/DebtReliefProviderCard";
 import DebtReliefResponseBlock from "./components/DebtReliefResponseBlock";
-import DebtReliefResultsSidebar from "./components/DebtReliefResultsSidebar";
 import DebtReliefSupplementalContent from "./components/DebtReliefSupplementalContent";
 import DebtReliefVariationRouter from "./components/DebtReliefVariationRouter";
 import debtReliefConfig from "./config/debtReliefConfig";
@@ -16,8 +18,8 @@ const debtReliefModule = {
   label: "Debt Relief",
   ProductCard: DebtReliefProviderCard,
   Explorer: ExpandedProductExplorer,
-  RightSidebar: DebtReliefDetailsPanel,
-  InlineSidebar: DebtReliefResultsSidebar,
+  DefaultSidebar: DebtReliefDefaultSidebar,
+  ProductSidebar: DebtReliefProductSidebar,
   ResponseComponent: DebtReliefResponseBlock,
   ContentComponent: DebtReliefVariationRouter,
   Filters: null,

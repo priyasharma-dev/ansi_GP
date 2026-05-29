@@ -10,6 +10,7 @@ import { resolveQuery } from "@/lib/query/resolver";
 
 import ProductDetailSidebarSkeleton from "./ProductDetailSidebarSkeleton";
 import RightSourcesPanel from "./RightSourcesPanel";
+import UniversalSidebarShell from "./UniversalSidebarShell";
 import { buildRightPanelContent } from "./categoryLayoutUtils";
 
 function normalizeMovieProduct(product = null) {
@@ -30,7 +31,12 @@ function normalizeMovieProducts(products = []) {
   return products.map((product) => normalizeMovieProduct(product));
 }
 
-export default function RightPanel() {
+export default function RightPanel({
+  placement = "panel",
+  query: queryProp,
+  resolvedQuery: resolvedQueryProp,
+  content: contentProp,
+}) {
   const searchParams = useSearchParams();
   const {
     selectedProduct,
@@ -39,33 +45,35 @@ export default function RightPanel() {
     isRightPanelLoading,
     closeRightPanel,
     openExplorer,
-    openRightPanel,
     toggleRightPanelExpanded,
   } = useSearchUI();
-  const query = searchParams.get("q") || searchParams.get("query") || "";
+  const query =
+    queryProp ?? searchParams.get("q") ?? searchParams.get("query") ?? "";
   const resolvedQuery = useMemo(() => {
+    if (resolvedQueryProp) {
+      return resolvedQueryProp;
+    }
+
     if (!query.trim()) {
       return null;
     }
 
     return resolveQuery(query);
-  }, [query]);
+  }, [query, resolvedQueryProp]);
   const category = resolvedQuery?.category || "generic";
   const categoryModule = useCategoryModule(category);
   const content = useMemo(
-    () => categoryModule.getSearchExperienceContent(query, resolvedQuery),
-    [categoryModule, query, resolvedQuery],
+    () =>
+      contentProp || categoryModule.getSearchExperienceContent(query, resolvedQuery),
+    [categoryModule, contentProp, query, resolvedQuery],
   );
   const panelContent = useMemo(
     () => buildRightPanelContent(content),
     [content],
   );
-  const hasPinnedSourcesPanel =
-    category !== "generic" &&
-    category !== "clarification" &&
-    category !== "insurance" &&
-    category !== "movie";
-  const DetailSidebarComponent = categoryModule.RightSidebar || RightSidebar;
+  const panelConfig = categoryModule.config?.rightPanel || {};
+  const DefaultSidebar = categoryModule.DefaultSidebar || null;
+  const ProductSidebar = categoryModule.ProductSidebar || null;
   const detailProduct =
     category === "movie"
       ? normalizeMovieProduct(selectedProduct)
@@ -74,50 +82,61 @@ export default function RightPanel() {
     category === "movie"
       ? normalizeMovieProducts(content.topRatedProducts || [])
       : content.topRatedProducts;
-
-  const handleClose = () => {
-    if (hasPinnedSourcesPanel) {
-      openRightPanel(null);
-      return;
-    }
-
-    closeRightPanel();
+  const sharedSidebarProps = {
+    isOpen: isRightPanelOpen,
+    isExpanded: isRightPanelExpanded,
+    onClose: closeRightPanel,
+    onOpenExplorer: openExplorer,
+    onToggleExpand: toggleRightPanelExpanded,
+    product: detailProduct,
+    selectedProduct: detailProduct,
+    topRatedProducts: detailTopRatedProducts,
+    topSources: content.topSources,
+    topWebsites: content.topWebsites,
+    recentQueries: content.recentQueries,
+    relatedSearches: content.relatedSearches,
+    collections: content.collections,
+    websitePanelTitle: content.websitePanelTitle,
+    query,
+    content,
+    title: panelContent.title,
+    countLabel: panelContent.countLabel,
+    items: panelContent.items,
+    questions: panelContent.questions,
+    showExpandButton: false,
   };
-
-  if (!selectedProduct && hasPinnedSourcesPanel) {
-    return (
-      <RightSourcesPanel
-        key={`${category}-${query}`}
-        title={panelContent.title}
-        countLabel={panelContent.countLabel}
-        items={panelContent.items}
-        questions={panelContent.questions}
-      />
+  const fallbackDefaultSidebar = (
+    <RightSourcesPanel
+      key={`${category}-${query}`}
+      title={panelContent.title}
+      countLabel={panelContent.countLabel}
+      items={panelContent.items}
+      questions={panelContent.questions}
+    />
+  );
+  const sidebarNode =
+    detailProduct && isRightPanelLoading ? (
+      <ProductDetailSidebarSkeleton />
+    ) : detailProduct ? (
+      ProductSidebar ? (
+        <ProductSidebar {...sharedSidebarProps} />
+      ) : (
+        <RightSidebar {...sharedSidebarProps} />
+      )
+    ) : DefaultSidebar ? (
+      <DefaultSidebar {...sharedSidebarProps} />
+    ) : (
+      fallbackDefaultSidebar
     );
-  }
-
-  if (selectedProduct && isRightPanelLoading) {
-    return <ProductDetailSidebarSkeleton />;
-  }
 
   return (
-    <DetailSidebarComponent
-      isOpen={isRightPanelOpen}
-      isExpanded={isRightPanelExpanded}
-      onClose={handleClose}
-      onOpenExplorer={openExplorer}
-      onToggleExpand={toggleRightPanelExpanded}
-      selectedProduct={detailProduct}
-      topRatedProducts={detailTopRatedProducts}
-      topSources={content.topSources}
-      topWebsites={content.topWebsites}
-      recentQueries={content.recentQueries}
-      relatedSearches={content.relatedSearches}
-      collections={content.collections}
-      websitePanelTitle={content.websitePanelTitle}
-      query={query}
-      content={content}
-      showExpandButton={false}
-    />
+    <UniversalSidebarShell
+      placement={placement}
+      desktopWidth={panelConfig.desktopWidth || 311}
+      fillHeight={Boolean(detailProduct || isRightPanelLoading)}
+      surfaceClassName="bg-transparent"
+    >
+      {sidebarNode}
+    </UniversalSidebarShell>
   );
 }

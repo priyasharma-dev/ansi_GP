@@ -11,6 +11,8 @@ const newsModule = {
   label: "News",
   ProductCard: DynamicResultCard,
   Explorer: ExpandedProductExplorer,
+  DefaultSidebar: null,
+  ProductSidebar: null,
   Filters: null,
   Layout: NewsLayout,
   RecommendationSection: null,

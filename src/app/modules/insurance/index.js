@@ -1,9 +1,9 @@
 import ExpandedProductExplorer from "@/app/core/search/ExpandedProductExplorer";
 
-import InsuranceDetailsPanel from "./components/InsuranceDetailsPanel";
+import { InsuranceProductSidebar } from "./components/InsuranceDetailsPanel";
 import InsuranceProviderCard from "./components/InsuranceProviderCard";
 import InsuranceResponseBlock from "./components/InsuranceResponseBlock";
-import InsuranceResultsSidebar from "./components/InsuranceResultsSidebar";
+import { InsuranceDefaultSidebar } from "./components/InsuranceResultsSidebar";
 import InsuranceResultsSection from "./components/InsuranceResultsSection";
 import InsuranceSupplementalContent from "./components/InsuranceSupplementalContent";
 import InsuranceVariationRouter from "./components/InsuranceVariationRouter";
@@ -17,8 +17,8 @@ const insuranceModule = {
   label: "Insurance",
   ProductCard: InsuranceProviderCard,
   Explorer: ExpandedProductExplorer,
-  RightSidebar: InsuranceDetailsPanel,
-  InlineSidebar: InsuranceResultsSidebar,
+  DefaultSidebar: InsuranceDefaultSidebar,
+  ProductSidebar: InsuranceProductSidebar,
   ResponseComponent: InsuranceResponseBlock,
   ContentComponent: InsuranceVariationRouter,
   Filters: null,

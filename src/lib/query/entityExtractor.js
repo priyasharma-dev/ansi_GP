@@ -113,6 +113,25 @@ export function entityExtractor(queryData) {
     }
   }
 
+  if (
+    matchedCategory === "dating" &&
+    (!productType || productType === "dating")
+  ) {
+    if (/\bsite\b|\bsites\b/.test(normalizedQuery)) {
+      productType = "dating sites";
+    } else if (
+      /\brelationship\b|\bmatching\b|\bmatchmaking\b|\bcompatibility\b/.test(
+        normalizedQuery
+      )
+    ) {
+      productType = "relationship matching";
+    } else if (/\bapp\b|\bapps\b|\bonline\b/.test(normalizedQuery)) {
+      productType = "dating apps";
+    } else {
+      productType = "dating";
+    }
+  }
+
   if (numericValues.length > 0) {
     priceLimit = Number(numericValues[0]);
   }

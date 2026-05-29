@@ -7,6 +7,7 @@ import electronics from "./electronics";
 import fashion from "./fashion";
 import food from "./food";
 import debtRelief from "./debt-relief";
+import dating from "./dating/datingModule";
 import insurance from "./insurance";
 import movie from "./movie";
 import games from "./games";
@@ -19,6 +20,8 @@ const genericModule = {
   label: "Generic",
   ProductCard: DynamicResultCard,
   Explorer: ExpandedProductExplorer,
+  DefaultSidebar: null,
+  ProductSidebar: null,
   Filters: null,
   Layout: DefaultLayout,
   RecommendationSection: null,
@@ -44,6 +47,7 @@ export const CATEGORY_REGISTRY = {
   food,
   electronics,
   "debt-relief": debtRelief,
+  dating,
   insurance,
   movie,
   games,

@@ -192,6 +192,12 @@ function ResourcesRail({ content }) {
   );
 }
 
+export function DebtReliefDefaultSidebar({
+  content,
+}) {
+  return <ResourcesRail content={content || {}} />;
+}
+
 function DetailActions({ provider, onViewFullDetails }) {
   const phoneHref = getPhoneHref(provider.phoneNumber);
   const [isCallModalOpen, setIsCallModalOpen] = useState(false);
@@ -466,23 +472,24 @@ function DefaultDetailPanel({ provider, onViewFullDetails }) {
   );
 }
 
-export default function DebtReliefDetailsPanel({
+export function DebtReliefProductSidebar({
   selectedProduct,
-  content,
   query = "",
 }) {
   const router = useRouter();
 
-  if (selectedProduct) {
-    return (
-      <DefaultDetailPanel
-        provider={selectedProduct}
-        onViewFullDetails={() =>
-          router.push(getDebtReliefDetailUrl(query, selectedProduct.id))
-        }
-      />
-    );
+  if (!selectedProduct) {
+    return null;
   }
 
-  return <ResourcesRail content={content || {}} />;
+  return (
+    <DefaultDetailPanel
+      provider={selectedProduct}
+      onViewFullDetails={() =>
+        router.push(getDebtReliefDetailUrl(query, selectedProduct.id))
+      }
+    />
+  );
 }
+
+export default DebtReliefProductSidebar;

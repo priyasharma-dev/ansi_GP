@@ -11,6 +11,8 @@ const foodModule = {
   label: "Food",
   ProductCard: DynamicResultCard,
   Explorer: ExpandedProductExplorer,
+  DefaultSidebar: null,
+  ProductSidebar: null,
   Filters: null,
   Layout: FoodLayout,
   RecommendationSection: null,

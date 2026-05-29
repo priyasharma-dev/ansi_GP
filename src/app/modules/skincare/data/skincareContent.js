@@ -397,6 +397,43 @@ export const skincareSections = [
   },
 ];
 
+const skincareSidebarHighlights = [
+  "Barrier-first picks keep routines effective without overloading active ingredients.",
+  "Daily sunscreen and a gentle cleanser remain the highest-impact basics for most skin types.",
+  "Serums and moisturizers in this list prioritize hydration, calming support, and glow retention.",
+];
+
+const skincareSidebarResources = [
+  {
+    title: "How to build a simple skincare routine that actually sticks",
+    source: "ANSI Editorial",
+    snippet:
+      "Start with cleanser, moisturizer, and SPF. Add a targeted serum only after the basics feel comfortable.",
+    url: "/?q=simple%20skincare%20routine",
+  },
+  {
+    title: "Picking products by skin type instead of trends",
+    source: "Product research",
+    snippet:
+      "Dry skin benefits from ceramides and humectants, while oily routines do better with lightweight, non-comedogenic textures.",
+    url: "/?q=best%20skincare%20for%20different%20skin%20types",
+  },
+  {
+    title: "Actives worth knowing before you buy another serum",
+    source: "Ingredient guide",
+    snippet:
+      "Niacinamide, vitamin C, salicylic acid, and retinol solve different problems, so matching the active to the goal matters.",
+    url: "/?q=best%20skincare%20actives%20explained",
+  },
+];
+
+const skincareFollowUpQuestions = [
+  "Best serum for acne marks under ₹1,000",
+  "Best sunscreen for oily skin under ₹500",
+  "Simple night skincare routine for dry skin",
+  "Best beginner skincare routine for combination skin",
+];
+
 export const skincareContent = {
   conversationalReply: {
     intro:
@@ -409,4 +446,10 @@ recommendations:
   skincareSections.flatMap(
     (section) => section.products
   ),
+
+  sidebarHighlights: skincareSidebarHighlights,
+
+  sidebarResources: skincareSidebarResources,
+
+  followUpQuestions: skincareFollowUpQuestions,
 };

@@ -210,6 +210,54 @@ const CATEGORY_DICTIONARY = {
       weight: 0.94,
     },
   ],
+  dating: [
+    {
+      canonical: "dating",
+      aliases: [
+        "dating",
+        "best dating",
+        "meet singles",
+        "singles dating",
+        "dating usa",
+      ],
+      weight: 1,
+    },
+    {
+      canonical: "dating apps",
+      aliases: [
+        "dating app",
+        "dating apps",
+        "online dating",
+        "online dating apps",
+        "best dating apps",
+        "dating application",
+      ],
+      weight: 1,
+    },
+    {
+      canonical: "dating sites",
+      aliases: [
+        "dating site",
+        "dating sites",
+        "best dating sites",
+        "serious dating sites",
+        "relationship dating sites",
+      ],
+      weight: 0.98,
+    },
+    {
+      canonical: "relationship matching",
+      aliases: [
+        "relationship matching",
+        "relationship match",
+        "compatibility matching",
+        "matchmaking",
+        "matchmaking app",
+        "serious relationship app",
+      ],
+      weight: 0.96,
+    },
+  ],
   movie: [
     {
       canonical: "thriller movies",
@@ -331,7 +379,7 @@ const CATEGORY_DICTIONARY = {
   ],
 };
 
-const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "debt-relief", "movie", "games", "bestheadphones", "skincare", "news"];
+const CATEGORY_ORDER = ["food", "fashion", "electronics", "insurance", "debt-relief", "dating", "movie", "games", "bestheadphones", "skincare", "news"];
 
 const TOKEN_STOP_WORDS = new Set([
   "a",
@@ -594,6 +642,41 @@ function semanticCategoryBonus(tokens, category) {
       tokenSet.has("vehicle") ||
       tokenSet.has("driver") ||
       tokenSet.has("drivers")
+    ) {
+      bonus += 0.08;
+    }
+
+    return bonus;
+  }
+
+  if (category === "dating") {
+    let bonus = 0;
+
+    if (
+      tokenSet.has("dating") ||
+      tokenSet.has("date") ||
+      tokenSet.has("dates") ||
+      tokenSet.has("single") ||
+      tokenSet.has("singles")
+    ) {
+      bonus += 0.08;
+    }
+
+    if (
+      tokenSet.has("app") ||
+      tokenSet.has("apps") ||
+      tokenSet.has("site") ||
+      tokenSet.has("sites") ||
+      tokenSet.has("online")
+    ) {
+      bonus += 0.08;
+    }
+
+    if (
+      tokenSet.has("relationship") ||
+      tokenSet.has("match") ||
+      tokenSet.has("matching") ||
+      tokenSet.has("compatibility")
     ) {
       bonus += 0.08;
     }

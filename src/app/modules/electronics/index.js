@@ -11,6 +11,8 @@ const electronicsModule = {
   label: "Electronics",
   ProductCard: DynamicResultCard,
   Explorer: ExpandedProductExplorer,
+  DefaultSidebar: null,
+  ProductSidebar: null,
   Filters: null,
   Layout: ElectronicsLayout,
   RecommendationSection: null,
